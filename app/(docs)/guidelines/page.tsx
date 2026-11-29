@@ -97,7 +97,9 @@ export default function GuidelinesPage() {
           Compose existing components before adding variants. Native elements
           and other Base UI primitives are useful when they fit the behavior
           better. Keep overlay dismissal, focus, and surface lift in the
-          primitive rather than rebuilding them in a feature.
+          primitive rather than rebuilding them in a feature — see{" "}
+          <Link href="/component/elevated#attention">Attention and focus</Link>{" "}
+          for how layers share the viewport.
         </DocsProse>
         <DocsProse>
           Exact props and examples will live on the component pages. When
