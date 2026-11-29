@@ -8,6 +8,7 @@ import {
   DocsSection,
   DocsTable,
 } from "@/components/site/docs-article"
+import { MachineSections, statesToc } from "@/components/site/machine-sections"
 import { getCatalogItem } from "@/lib/catalog"
 
 export const metadata: Metadata = {
@@ -27,7 +28,7 @@ export default function CheckboxGroupPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={toc}>
+    <DocsArticle lede={item.description} title={item.title} toc={[...toc, ...statesToc("checkbox-group")]}>
       <DocsSection id="usage" title="Usage">
         <DocsProse>
           The parent owns the checked set. Pass the whole set as{" "}
@@ -53,6 +54,7 @@ export default function CheckboxGroupPage() {
           <code>index</code>, <code>checked</code>, and <code>onToggle</code>.
         </DocsProse>
       </DocsSection>
+      <MachineSections slug="checkbox-group" />
     </DocsArticle>
   )
 }

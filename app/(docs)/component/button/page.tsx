@@ -16,6 +16,7 @@ import {
   DocsSection,
   DocsTable,
 } from "@/components/site/docs-article"
+import { MachineSections, statesToc } from "@/components/site/machine-sections"
 import { getCatalogItem } from "@/lib/catalog"
 
 export const metadata: Metadata = {
@@ -40,7 +41,7 @@ export default function ButtonPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={toc}>
+    <DocsArticle lede={item.description} title={item.title} toc={[...toc, ...statesToc("button")]}>
       <DocsSection id="variant" title="Variant">
         <DocsProse>
           Reach for Default first. It is a white surface one short shadow above
@@ -162,6 +163,7 @@ export default function ButtonPage() {
           surface only lands when you go through <code>Button</code>.
         </DocsProse>
       </DocsSection>
+      <MachineSections slug="button" />
     </DocsArticle>
   )
 }

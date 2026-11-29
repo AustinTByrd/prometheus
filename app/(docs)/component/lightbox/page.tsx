@@ -13,6 +13,7 @@ import {
   DocsSection,
   DocsTable,
 } from "@/components/site/docs-article"
+import { MachineSections, statesToc } from "@/components/site/machine-sections"
 import { PlaygroundFigure, PlaygroundStage } from "@/components/site/playground"
 import { getCatalogItem } from "@/lib/catalog"
 
@@ -115,7 +116,7 @@ export default function LightboxPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={toc}>
+    <DocsArticle lede={item.description} title={item.title} toc={[...toc, ...statesToc("lightbox")]}>
       <DocsSection id="usage" title="Usage">
         <DocsProse>
           Put one <code>LightboxTrigger</code> per thumbnail inside{" "}
@@ -253,6 +254,7 @@ export default function LightboxPage() {
           .
         </DocsProse>
       </DocsSection>
+      <MachineSections slug="lightbox" />
     </DocsArticle>
   )
 }

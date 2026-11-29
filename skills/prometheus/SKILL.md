@@ -26,7 +26,7 @@ Bare names like `button` mean official shadcn. Prometheus items use `AustinTByrd
 | App providers, isMobile, surfaces | `PrometheusProvider` + `usePrometheus()` |
 | App frame (sidebar, top bar, main, footer) | `AppShell` from `@/components/ui/app-shell` |
 | Page loading | `Skeleton` from `@/components/ui/skeleton` (Skullet) |
-| Empty view | `Empty` from `@/components/ui/empty` |
+| Empty view & fix-flow takeover | `Empty`, `EmptyState` from `@/components/ui/empty` |
 | Failed view | `ErrorState` from `@/components/ui/error` |
 | Form submit, field errors, root error | `usePrometheusForm`, `Form`, `FormInput`, `FormTextarea`, `FormField`, `FormSubmit` |
 | Nested panels / elevation | `Elevated` (`offset={2}` menus, `offset={4}` dialogs) |
@@ -34,17 +34,22 @@ Bare names like `button` mean official shadcn. Prometheus items use `AustinTByrd
 | Durations, easing, height spring | `@/lib/motion` (`duration`, `ease`, `springHeight`) |
 | Hover that glides between items | `useFluidHover`, `FluidHoverHighlight` from `@/lib/fluid-hover` |
 | Rows of links (roles, posts) | `List`, `ListItem` from `@/components/ui/list` |
+| Collapsible disclosure rows | `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionPanel` from `@/components/ui/accordion` |
+| Question-and-answer FAQ section | `Faq`, `FaqHeader`, `FaqCategories`, `FaqList`, `FaqGroup`, `FaqItem` from `@/components/ui/faq` |
 | Type ramp, prose | `text-xs` through `text-5xl`. `font-display` from `text-xl`. Long-form uses `prose`. Drop caps use `drop-cap` |
 | Viewport widths | `breakpoints` from `@/lib/breakpoints`. The mobile split is `breakpoints.md` |
 | Charts | `@/components/ui/data-display` (`BarChart`, `LineChart`, `ChartKey`, `ChartGrid`) |
 | Soft pastel labels | `Badge` from `@/components/ui/badge` (Data Foundations colors) |
+| Inline SVG text highlights | `Highlight` from `@/components/ui/highlight` (`marker`, `brush`, `underline`, `circle`) |
 | User avatars and overlapping stacks | `Avatar`, `AvatarStack` from `@/components/ui/avatar` (`--avatar-size` scales everything) |
 | Cards, stacked history deck, and card layouts | `Card`, `CardStack`, `CardGrid`, `CardBento`, `CardSplit`, `CardMetric` from `@/components/ui/card` |
 | Chart / badge colors | `chartPalette` from `@/lib/chart-palette` |
 | Centered modal | `@/components/ui/dialog` |
+| Anchored interactive panel or hover preview card | `@/components/ui/popover` (`PopoverSourceChip`, `variant="preview"`) |
 | Menu that lifts inside a dialog | `@/components/ui/select` |
 | Swipeable panel | `@/components/ui/drawer` |
 | Side panel | `@/components/ui/sheet` |
+| Transient notifications | `toast`, `ToastProvider`, `Toaster` from `@/components/ui/toast`. Mount one `ToastProvider` and `Toaster` at the root, then call `toast.success(...)` anywhere |
 
 ## Do not
 

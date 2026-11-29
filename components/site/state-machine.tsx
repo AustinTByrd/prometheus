@@ -1,7 +1,24 @@
 "use client"
 
-import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react"
-import { ChevronRightIcon } from "@heroicons/react/16/solid"
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
+} from "react"
+import {
+  ArrowPathIcon,
+  ArrowRightIcon,
+  CheckIcon,
+  ChevronRightIcon,
+  ClockIcon,
+  LinkIcon,
+  PlayIcon,
+} from "@heroicons/react/16/solid"
 
 import { Button } from "@/components/ui/button"
 import { Elevated } from "@/lib/elevated"
@@ -9,13 +26,25 @@ import { duration, ease } from "@/lib/motion"
 import type { Machine, MachineState, MachineTransition } from "@/lib/state-machines"
 import { cn } from "@/lib/utils"
 
+export type HistoryEntry = {
+  from: string
+  to: string
+  event: string
+  guard?: string
+  jumped?: boolean
+}
+
+const HISTORY_LIMIT = 6
+
 export function useMachine(
   machine: Machine,
-  options: { timers?: boolean; state?: string } = {}
+  options: { timers?: boolean; state?: string; syncUrl?: boolean } = {}
 ) {
-  const { timers = true, state: controlled } = options
+  const { timers = true, state: controlled, syncUrl = true } = options
   const [internal, setInternal] = useState(machine.initial)
   const [last, setLast] = useState<MachineTransition | null>(null)
+  const [history, setHistory] = useState<HistoryEntry[]>([])
+  const [pinned, setPinned] = useState(false)
   const state = controlled ?? internal
   const stateRef = useRef(state)
   stateRef.current = state
@@ -26,16 +55,32 @@ export function useMachine(
     const from = previous.current
     previous.current = controlled
     if (from === undefined || from === controlled) return
-    setLast(
+    const matched =
       machine.transitions.find((item) => item.from === from && item.to === controlled) ?? null
-    )
+    setLast(matched)
+    setHistory((prev) => [
+      ...prev.slice(-(HISTORY_LIMIT - 1)),
+      matched
+        ? { from: matched.from, to: matched.to, event: matched.event, guard: matched.guard }
+        : { from, to: controlled, event: "INSPECT", jumped: true },
+    ])
   }, [controlled, machine])
 
   const take = useCallback((transition: MachineTransition) => {
     if (transition.from !== stateRef.current) return
     stateRef.current = transition.to
+    setPinned(false)
     setInternal(transition.to)
     setLast(transition)
+    setHistory((prev) => [
+      ...prev.slice(-(HISTORY_LIMIT - 1)),
+      {
+        from: transition.from,
+        to: transition.to,
+        event: transition.event,
+        guard: transition.guard,
+      },
+    ])
   }, [])
 
   const send = useCallback(
@@ -52,28 +97,73 @@ export function useMachine(
     [machine, take]
   )
 
+  const select = useCallback(
+    (stateId: string) => {
+      if (!machine.states.some((item) => item.id === stateId)) return
+      if (stateId === stateRef.current) {
+        setPinned(true)
+        return
+      }
+      const from = stateRef.current
+      const direct = machine.transitions.find(
+        (item) => item.from === from && item.to === stateId
+      )
+      const hasAuto = machine.transitions.some(
+        (item) => item.from === stateId && item.after !== undefined
+      )
+      stateRef.current = stateId
+      setPinned(hasAuto)
+      setInternal(stateId)
+      setLast(direct ?? null)
+      setHistory((prev) => [
+        ...prev.slice(-(HISTORY_LIMIT - 1)),
+        direct
+          ? { from: direct.from, to: direct.to, event: direct.event, guard: direct.guard }
+          : { from, to: stateId, event: "INSPECT", jumped: true },
+      ])
+    },
+    [machine]
+  )
+
   const reset = useCallback(() => {
     stateRef.current = machine.initial
+    setPinned(false)
     setInternal(machine.initial)
     setLast(null)
+    setHistory([])
   }, [machine])
 
+  const resume = useCallback(() => {
+    setPinned(false)
+  }, [])
+
   useEffect(() => {
-    if (!timers || controlled !== undefined) return
+    if (!syncUrl || controlled !== undefined) return
+    const params = new URLSearchParams(window.location.search)
+    const targetMachine = params.get("machine")
+    const targetState = params.get("state")
+    if (!targetState) return
+    if (targetMachine && targetMachine !== machine.id) return
+    if (!machine.states.some((item) => item.id === targetState)) return
+    select(targetState)
+  }, [syncUrl, controlled, machine, select])
+
+  useEffect(() => {
+    if (!timers || pinned || controlled !== undefined) return
     const auto = machine.transitions.find(
       (item) => item.from === state && item.after !== undefined
     )
     if (!auto) return
     const timeout = window.setTimeout(() => take(auto), auto.after)
     return () => window.clearTimeout(timeout)
-  }, [state, timers, controlled, machine, take])
+  }, [state, timers, pinned, controlled, machine, take])
 
-  return { state, last, send, take, reset }
+  return { state, last, history, pinned, send, take, select, reset, resume }
 }
 
 const CELL_W = 200
 const CELL_H = 92
-const NODE_W = 112
+const NODE_W = 116
 const NODE_H = 34
 const TOP = 26
 const LINE = 11
@@ -153,6 +243,7 @@ type Edge = {
   to: MachineState
   events: string[]
   transitions: MachineTransition[]
+  timed: boolean
 }
 
 function edgesOf(machine: Machine) {
@@ -162,15 +253,28 @@ function edgesOf(machine: Machine) {
     const from = machine.states.find((state) => state.id === transition.from)
     const to = machine.states.find((state) => state.id === transition.to)
     if (!from || !to) continue
-    const edge = byKey.get(key) ?? { key, from, to, events: [], transitions: [] }
+    const edge = byKey.get(key) ?? {
+      key,
+      from,
+      to,
+      events: [],
+      transitions: [],
+      timed: false,
+    }
     if (!edge.events.includes(transition.event)) edge.events.push(transition.event)
+    if (transition.after !== undefined) edge.timed = true
     edge.transitions.push(transition)
     byKey.set(key, edge)
   }
   return [...byKey.values()]
 }
 
-type LabelSpot = { x: number; y: number; anchor: "start" | "middle" | "end"; grow: "up" | "down" | "center" }
+type LabelSpot = {
+  x: number
+  y: number
+  anchor: "start" | "middle" | "end"
+  grow: "up" | "down" | "center"
+}
 
 type Placed = { edge: Edge; d: string; label: LabelSpot }
 
@@ -179,8 +283,14 @@ type Box = { x: number; y: number; w: number; h: number }
 function boxOf(spot: LabelSpot, lines: string[]): Box {
   const w = Math.max(...lines.map((line) => line.length)) * CHAR_W
   const h = lines.length * LINE
-  const x = spot.anchor === "start" ? spot.x : spot.anchor === "end" ? spot.x - w : spot.x - w / 2
-  const y = spot.grow === "up" ? spot.y - h + 3 : spot.grow === "down" ? spot.y : spot.y - h / 2
+  const x =
+    spot.anchor === "start" ? spot.x : spot.anchor === "end" ? spot.x - w : spot.x - w / 2
+  const y =
+    spot.grow === "up"
+      ? spot.y - h + 3
+      : spot.grow === "down"
+        ? spot.y
+        : spot.y - h / 2
   return { x, y, w, h }
 }
 
@@ -209,7 +319,12 @@ function place(machine: Machine, edges: Edge[]): Placed[] {
   const keys = new Set(edges.map((edge) => edge.key))
   const taken: Box[] = machine.states.map((item) => {
     const center = centerOf(item)
-    return { x: center.x - NODE_W / 2 - 2, y: center.y - NODE_H / 2 - 2, w: NODE_W + 4, h: NODE_H + 4 }
+    return {
+      x: center.x - NODE_W / 2 - 2,
+      y: center.y - NODE_H / 2 - 2,
+      w: NODE_W + 4,
+      h: NODE_H + 4,
+    }
   })
   const settle = (lines: string[], candidates: LabelSpot[]) => {
     const spot =
@@ -234,7 +349,12 @@ function place(machine: Machine, edges: Edge[]): Placed[] {
         edge,
         d: `M ${x + side * 2} ${a.y - 8} C ${x + side * 36} ${a.y - 26}, ${x + side * 36} ${a.y + 26}, ${x + side * 4} ${a.y + 8}`,
         label: settle(edge.events, [
-          { x: x + side * 34, y: a.y, anchor: crowded ? "end" : "start", grow: "center" },
+          {
+            x: x + side * 34,
+            y: a.y,
+            anchor: crowded ? "end" : "start",
+            grow: "center",
+          },
         ]),
       }
     }
@@ -282,24 +402,31 @@ function Diagram({
   machine,
   state,
   last,
+  hoveredEdgeKey,
+  hoveredTargetId,
   onTake,
+  onSelectState,
 }: {
   machine: Machine
   state: string
   last: MachineTransition | null
+  hoveredEdgeKey: string | null
+  hoveredTargetId: string | null
   onTake?: (transition: MachineTransition) => void
+  onSelectState?: (stateId: string) => void
 }) {
   const arrow = useId().replace(/:/g, "")
   const cols = Math.max(...machine.states.map((item) => item.at[1])) + 1
   const rows = Math.max(...machine.states.map((item) => item.at[0])) + 1
-  const placed = place(machine, edgesOf(machine))
+  const placed = useMemo(() => place(machine, edgesOf(machine)), [machine])
   let minX = 0
   let maxX = cols * CELL_W
   for (const { edge, label } of placed) {
     const wide = Math.max(...edge.events.map((event) => event.length)) * CHAR_W
-    const left = label.anchor === "start" ? 0 : label.anchor === "end" ? wide : wide / 2
-    minX = Math.min(minX, label.x - left - 4)
-    maxX = Math.max(maxX, label.x - left + wide + 4)
+    const left =
+      label.anchor === "start" ? 0 : label.anchor === "end" ? wide : wide / 2
+    minX = Math.min(minX, label.x - left - 6)
+    maxX = Math.max(maxX, label.x - left + wide + 6)
   }
   const width = maxX - minX
   const height = rows * CELL_H + TOP
@@ -310,8 +437,9 @@ function Diagram({
 
   return (
     <svg
-      aria-hidden
-      className="w-full"
+      aria-label={`${machine.title} state diagram`}
+      className="w-full select-none"
+      role="img"
       style={{ maxWidth: width }}
       viewBox={`${minX} 0 ${width} ${height}`}
     >
@@ -332,7 +460,12 @@ function Diagram({
 
       {start ? (
         <g>
-          <circle cx={start.x} cy={start.y - NODE_H / 2 - 20} fill="var(--muted-foreground)" r={3.5} />
+          <circle
+            cx={start.x}
+            cy={start.y - NODE_H / 2 - 20}
+            fill="var(--muted-foreground)"
+            r={3.5}
+          />
           <line
             markerEnd={`url(#${arrow}-tip)`}
             stroke="var(--muted-foreground)"
@@ -348,31 +481,34 @@ function Diagram({
       {placed.map(({ edge, d, label }) => {
         const outgoing = edge.from.id === state
         const taken = edge.key === lastKey
-        const stroke = taken
-          ? "var(--foreground)"
-          : outgoing
-            ? "var(--muted-foreground)"
-            : "color-mix(in oklab, var(--muted-foreground) 35%, transparent)"
+        const hovered = edge.key === hoveredEdgeKey
+        const stroke =
+          hovered || taken
+            ? "var(--foreground)"
+            : outgoing
+              ? "var(--muted-foreground)"
+              : "color-mix(in oklab, var(--muted-foreground) 32%, transparent)"
         const clickable = outgoing && onTake && edge.transitions.length === 1
         const fire = () => {
           const only = edge.transitions[0]
           if (clickable && only) onTake(only)
         }
         return (
-          <g key={edge.key} onClick={fire}>
+          <g className={clickable ? "cursor-pointer" : undefined} key={edge.key} onClick={fire}>
             <path
               d={d}
               fill="none"
               markerEnd={`url(#${arrow}-tip)`}
               stroke={stroke}
-              strokeWidth={taken ? 1.75 : 1.25}
+              strokeDasharray={edge.timed ? "3.5 2.5" : undefined}
+              strokeWidth={hovered || taken ? 1.85 : 1.25}
               style={{ transition }}
             />
             <Label
               anchor={label.anchor}
               className={cn(
                 "font-mono text-[9.5px] tracking-tight",
-                taken || outgoing ? "fill-foreground" : "fill-muted-foreground",
+                hovered || taken || outgoing ? "fill-foreground" : "fill-muted-foreground",
                 clickable && "cursor-pointer"
               )}
               grow={label.grow}
@@ -387,13 +523,50 @@ function Diagram({
       {machine.states.map((item) => {
         const center = centerOf(item)
         const current = item.id === state
+        const isTarget = item.id === hoveredTargetId && !current
+        const interactive = Boolean(onSelectState)
+        const handleKey = (event: ReactKeyboardEvent<SVGGElement>) => {
+          if (!onSelectState) return
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault()
+            onSelectState(item.id)
+          }
+        }
         return (
-          <g key={item.id}>
+          <g
+            aria-label={interactive ? `Inspect ${item.label} state` : undefined}
+            className={interactive ? "cursor-pointer outline-none" : undefined}
+            key={item.id}
+            onClick={interactive ? () => onSelectState?.(item.id) : undefined}
+            onKeyDown={interactive ? handleKey : undefined}
+            role={interactive ? "button" : undefined}
+            tabIndex={interactive ? 0 : undefined}
+          >
+            {current || isTarget ? (
+              <rect
+                fill="none"
+                height={NODE_H + 6}
+                opacity={current ? 0.22 : 0.45}
+                rx={12}
+                stroke="var(--foreground)"
+                strokeDasharray={isTarget ? "3 2" : undefined}
+                strokeWidth={1.25}
+                style={{ transition }}
+                width={NODE_W + 6}
+                x={center.x - NODE_W / 2 - 3}
+                y={center.y - NODE_H / 2 - 3}
+              />
+            ) : null}
             <rect
               fill={current ? "var(--foreground)" : "var(--muted)"}
               height={NODE_H}
               rx={10}
-              stroke={current ? "var(--foreground)" : "var(--border)"}
+              stroke={
+                current || isTarget
+                  ? "var(--foreground)"
+                  : "var(--border)"
+              }
+              strokeWidth={isTarget ? 1.5 : 1}
               style={{ transition }}
               width={NODE_W}
               x={center.x - NODE_W / 2}
@@ -419,121 +592,574 @@ function Diagram({
   )
 }
 
+function GroupCornerIcon() {
+  return (
+    <svg
+      aria-hidden
+      className="size-3 shrink-0 text-muted-foreground/70"
+      fill="none"
+      viewBox="0 0 12 12"
+    >
+      <path
+        d="M2.5 2v4.5a1 1 0 0 0 1 1h6m0 0L7.25 5.25M9.5 7.5 7.25 9.75"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.25"
+      />
+    </svg>
+  )
+}
+
+function GroupedStateSwitcher({
+  machine,
+  state,
+  reachableIds,
+  onSelectState,
+}: {
+  machine: Machine
+  state: string
+  reachableIds: Set<string>
+  onSelectState: (stateId: string) => void
+}) {
+  const headingPrefix = useId()
+  const groups = useMemo(() => {
+    const map = new Map<string, MachineState[]>()
+    for (const item of machine.states) {
+      const list = map.get(item.group) ?? []
+      list.push(item)
+      map.set(item.group, list)
+    }
+    return [...map.entries()]
+  }, [machine.states])
+
+  const orderedIds = useMemo(
+    () => groups.flatMap(([, items]) => items.map((item) => item.id)),
+    [groups]
+  )
+
+  const handleKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return
+    const index = orderedIds.indexOf(state)
+    if (index === -1) return
+    let nextIndex = -1
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      nextIndex = (index + 1) % orderedIds.length
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      nextIndex = (index - 1 + orderedIds.length) % orderedIds.length
+    } else if (event.key === "Home") {
+      nextIndex = 0
+    } else if (event.key === "End") {
+      nextIndex = orderedIds.length - 1
+    } else {
+      return
+    }
+    event.preventDefault()
+    const nextId = orderedIds[nextIndex]
+    if (nextId) onSelectState(nextId)
+  }
+
+  return (
+    <div
+      aria-label={`${machine.title} states`}
+      className="flex flex-col gap-2.5"
+      onKeyDown={handleKeyDown}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-xs font-medium text-muted-foreground">
+          States ({machine.states.length})
+        </span>
+        <span className="hidden text-[11px] text-muted-foreground/80 sm:inline">
+          Click any state or use arrow keys to inspect
+        </span>
+      </div>
+
+      {/* Compact select on narrow viewports */}
+      <div className="sm:hidden">
+        <label className="sr-only" htmlFor={`${headingPrefix}-select`}>
+          Select state to inspect
+        </label>
+        <select
+          className="h-8 w-full rounded-md border border-border bg-background px-2.5 text-xs font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+          id={`${headingPrefix}-select`}
+          onChange={(event) => onSelectState(event.target.value)}
+          value={state}
+        >
+          {groups.map(([group, items]) => (
+            <optgroup key={group} label={group}>
+              {items.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.label}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+      </div>
+
+      {/* Grouped state pills on desktop/tablet */}
+      <div className="hidden flex-wrap gap-x-4 gap-y-2.5 sm:flex">
+        {groups.map(([group, items], groupIndex) => {
+          const groupId = `${headingPrefix}-group-${groupIndex}`
+          return (
+            <div
+              aria-labelledby={groupId}
+              className="flex flex-col gap-1.5"
+              key={group}
+              role="group"
+            >
+              <span
+                className="flex items-center gap-1 text-[11px] font-medium tracking-wide text-muted-foreground/85"
+                id={groupId}
+              >
+                <GroupCornerIcon />
+                {group}
+              </span>
+              <div className="flex flex-wrap gap-1">
+                {items.map((item) => {
+                  const active = item.id === state
+                  const reachable = reachableIds.has(item.id)
+                  return (
+                    <button
+                      aria-pressed={active}
+                      className={cn(
+                        "inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium outline-none",
+                        "transition-colors duration-(--duration-fast) ease-(--ease-standard)",
+                        "focus-visible:ring-2 focus-visible:ring-ring/50",
+                        active
+                          ? "border-foreground bg-foreground text-background"
+                          : reachable
+                            ? "border-border bg-card text-foreground hover:bg-hover"
+                            : "border-border/60 bg-muted/40 text-muted-foreground hover:border-border hover:bg-hover hover:text-foreground"
+                      )}
+                      key={item.id}
+                      onClick={() => onSelectState(item.id)}
+                      type="button"
+                    >
+                      {reachable && !active ? (
+                        <span
+                          aria-hidden
+                          className="size-1.5 shrink-0 rounded-full bg-foreground/45"
+                        />
+                      ) : null}
+                      {item.label}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
 export function StateMachineView({
   machine,
   state,
   last,
+  history,
+  pinned,
   onTake,
+  onSelectState,
   onReset,
+  onResume,
   children,
 }: {
   machine: Machine
   state: string
   last: MachineTransition | null
-  /** Omit when the live preview owns every transition. */
+  history?: HistoryEntry[]
+  pinned?: boolean
+  /** Trigger an outgoing transition. */
   onTake?: (transition: MachineTransition) => void
+  /** Jump directly to inspect any state (and sync the live preview). */
+  onSelectState?: (stateId: string) => void
   onReset?: () => void
+  /** Resume a paused timed transition when pinned on a transient state. */
+  onResume?: () => void
   /** Live preview driven by, and driving, the machine. */
   children?: ReactNode
 }) {
+  const [hoveredTransition, setHoveredTransition] = useState<MachineTransition | null>(null)
+  const [tableFilter, setTableFilter] = useState<"all" | "outgoing">("all")
+  const [copied, setCopied] = useState(false)
+
   const current = machine.states.find((item) => item.id === state)
-  const outgoing = machine.transitions.filter((item) => item.from === state)
-  const labelOf = (id: string) => machine.states.find((item) => item.id === id)?.label ?? id
+  const outgoing = useMemo(
+    () => machine.transitions.filter((item) => item.from === state),
+    [machine.transitions, state]
+  )
+  const reachableIds = useMemo(
+    () => new Set(outgoing.map((item) => item.to)),
+    [outgoing]
+  )
+  const autoOutgoing = useMemo(
+    () => outgoing.find((item) => item.after !== undefined),
+    [outgoing]
+  )
+  const hasTimedEdges = useMemo(
+    () => machine.transitions.some((item) => item.after !== undefined),
+    [machine.transitions]
+  )
+  const labelOf = (id: string) =>
+    machine.states.find((item) => item.id === id)?.label ?? id
+
+  const hoveredEdgeKey = hoveredTransition
+    ? `${hoveredTransition.from}->${hoveredTransition.to}`
+    : null
+  const hoveredTargetId = hoveredTransition ? hoveredTransition.to : null
+
+  const filteredTransitions =
+    tableFilter === "outgoing" ? outgoing : machine.transitions
+
+  const copyStateLink = async () => {
+    try {
+      const url = new URL(window.location.href)
+      url.searchParams.set("machine", machine.id)
+      url.searchParams.set("state", state)
+      url.hash = url.pathname === "/state-machines" ? machine.id : "states"
+      window.history.replaceState(null, "", url.toString())
+      await navigator.clipboard.writeText(url.toString())
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1600)
+    } catch {
+      // Clipboard may be unavailable in restricted contexts; URL query still updates.
+    }
+  }
 
   return (
-    <Elevated className="flex flex-col gap-5 rounded-2xl p-5" offset={2} shadowLevel={2}>
+    <Elevated className="flex flex-col gap-4 rounded-2xl p-4 sm:p-5" offset={2} shadowLevel={2}>
+      {/* Live component stage */}
       {children ? (
-        <div className="flex min-h-28 items-center justify-center rounded-xl border border-dashed border-border px-4 py-6">
+        <div className="flex min-h-24 items-center justify-center rounded-xl border border-dashed border-border bg-background/40 px-4 py-5">
           {children}
         </div>
       ) : null}
 
-      <div className="flex justify-center px-2">
-        <Diagram last={last} machine={machine} onTake={onTake} state={state} />
-      </div>
+      {/* Grouped state switcher (URL-linkable, keyboard-navigable) */}
+      {onSelectState ? (
+        <GroupedStateSwitcher
+          machine={machine}
+          onSelectState={onSelectState}
+          reachableIds={reachableIds}
+          state={state}
+        />
+      ) : null}
 
-      <div className="flex flex-col gap-4 border-t border-border pt-4">
-        {onTake ? (
-          <div className="flex flex-col gap-2">
-            <span className="text-xs text-muted-foreground">Events</span>
-            <div className="flex flex-wrap gap-1.5">
-              {outgoing.map((item) => (
-                <Button
-                  key={`${item.event}-${item.guard ?? ""}-${item.to}`}
-                  onClick={() => onTake(item)}
-                  size="sm"
-                  title={item.detail}
-                >
-                  <span className="font-mono text-xs">{item.event}</span>
-                  {item.guard ? (
-                    <span className="text-muted-foreground">{item.guard}</span>
-                  ) : null}
-                </Button>
-              ))}
-              {onReset ? (
-                <Button onClick={onReset} size="sm" variant="ghost">
-                  Reset
-                </Button>
-              ) : null}
-            </div>
-          </div>
-        ) : null}
-        <div className="flex min-w-0 flex-col gap-1">
-          <span className="text-xs text-muted-foreground">State</span>
-          <span className="text-sm font-medium">{current?.label}</span>
-          <span className="text-sm text-muted-foreground">{current?.detail}</span>
-          <p aria-live="polite" className="pt-1 text-xs text-muted-foreground">
-            {last ? (
-              <>
-                <code className="font-mono text-foreground">{last.event}</code>
-                {" took "}
-                {labelOf(last.from)} to {labelOf(last.to)}. {last.detail}
-              </>
-            ) : (
-              "Starts here."
-            )}
-          </p>
+      {/* Interactive SVG state graph */}
+      <div className="flex flex-col items-center gap-1.5 rounded-xl border border-border/60 bg-card px-3 py-3">
+        <Diagram
+          hoveredEdgeKey={hoveredEdgeKey}
+          hoveredTargetId={hoveredTargetId}
+          last={last}
+          machine={machine}
+          onSelectState={onSelectState}
+          onTake={onTake}
+          state={state}
+        />
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-muted-foreground/80">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="inline-block h-px w-4 bg-foreground/60" />
+            Event transition
+          </span>
+          {hasTimedEdges ? (
+            <span className="inline-flex items-center gap-1.5">
+              <span className="inline-block h-px w-4 border-t border-dashed border-foreground/60" />
+              Timed auto-transition
+            </span>
+          ) : null}
+          {onSelectState ? <span>Click a node to inspect</span> : null}
         </div>
       </div>
 
+      {/* State inspector */}
+      <div className="flex flex-col gap-3 border-t border-border pt-3.5">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-sm font-medium text-foreground">
+              {current?.label}
+            </span>
+            {current?.group ? (
+              <span className="rounded-md bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                {current.group}
+              </span>
+            ) : null}
+            {state === machine.initial ? (
+              <span className="rounded-md border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                initial
+              </span>
+            ) : null}
+            {pinned && autoOutgoing ? (
+              <span className="inline-flex items-center gap-1 rounded-md border border-border bg-muted/60 px-1.5 py-0.5 text-[11px] text-muted-foreground">
+                <ClockIcon className="size-3" />
+                Held for inspection
+              </span>
+            ) : null}
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            {pinned && autoOutgoing && onResume ? (
+              <Button onClick={onResume} size="xs" variant="outlined">
+                <PlayIcon className="size-3" data-icon="inline-start" />
+                Play {autoOutgoing.after}ms
+              </Button>
+            ) : null}
+            <Button
+              aria-label={`Copy link to ${current?.label ?? state} state`}
+              onClick={copyStateLink}
+              size="xs"
+              variant="ghost"
+            >
+              {copied ? (
+                <CheckIcon className="size-3" data-icon="inline-start" />
+              ) : (
+                <LinkIcon className="size-3" data-icon="inline-start" />
+              )}
+              {copied ? "Copied" : "Copy link"}
+            </Button>
+            {onReset ? (
+              <Button
+                aria-label="Reset state machine"
+                onClick={onReset}
+                size="xs"
+                variant="ghost"
+              >
+                <ArrowPathIcon className="size-3" data-icon="inline-start" />
+                Reset
+              </Button>
+            ) : null}
+          </div>
+        </div>
+
+        <p className="text-sm text-muted-foreground">{current?.detail}</p>
+
+        {/* DOM, ARIA, Focus, and Visual specification */}
+        {current && (current.attributes.length > 0 || current.focus || current.visual) ? (
+          <div className="flex flex-col gap-2.5 rounded-lg border border-border/70 bg-muted/30 p-3 text-xs">
+            {current.attributes.length > 0 ? (
+              <div className="flex flex-col gap-1.5">
+                <span className="text-[11px] font-medium text-muted-foreground">
+                  DOM &amp; ARIA contract
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {current.attributes.map((attr) => (
+                    <code
+                      className="rounded-sm border border-border/80 bg-card px-1.5 py-0.5 font-mono text-[11px] text-foreground"
+                      key={attr}
+                    >
+                      {attr}
+                    </code>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+            {current.focus || current.visual ? (
+              <dl className="grid gap-1.5 border-t border-border/60 pt-2 sm:grid-cols-2 sm:gap-3">
+                {current.focus ? (
+                  <div className="flex flex-col gap-0.5">
+                    <dt className="text-[11px] font-medium text-muted-foreground">Focus &amp; input</dt>
+                    <dd className="text-foreground/90">{current.focus}</dd>
+                  </div>
+                ) : null}
+                {current.visual ? (
+                  <div className="flex flex-col gap-0.5">
+                    <dt className="text-[11px] font-medium text-muted-foreground">Visual &amp; motion</dt>
+                    <dd className="text-foreground/90">{current.visual}</dd>
+                  </div>
+                ) : null}
+              </dl>
+            ) : null}
+          </div>
+        ) : null}
+
+        {/* Outgoing transitions from current state */}
+        {outgoing.length > 0 ? (
+          <div className="flex flex-col gap-2">
+            <span className="text-xs font-medium text-muted-foreground">
+              From {current?.label} ({outgoing.length})
+            </span>
+            <div className="flex flex-col gap-1.5">
+              {outgoing.map((item) => {
+                const interactive = Boolean(onTake)
+                return (
+                  <button
+                    className={cn(
+                      "group/tr flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg border border-border/70 bg-card px-3 py-2 text-left text-xs outline-none",
+                      "transition-colors duration-(--duration-fast) ease-(--ease-standard)",
+                      interactive
+                        ? "cursor-pointer hover:border-foreground/30 hover:bg-hover focus-visible:ring-2 focus-visible:ring-ring/50"
+                        : "cursor-default"
+                    )}
+                    disabled={!interactive}
+                    key={`${item.event}-${item.guard ?? ""}-${item.to}`}
+                    onClick={() => onTake?.(item)}
+                    onMouseEnter={() => setHoveredTransition(item)}
+                    onMouseLeave={() => setHoveredTransition(null)}
+                    title={item.detail}
+                    type="button"
+                  >
+                    <span className="flex flex-wrap items-center gap-1.5">
+                      <code className="font-mono font-medium text-foreground">
+                        {item.event}
+                      </code>
+                      {item.guard ? (
+                        <span className="rounded-sm bg-muted px-1.5 py-0.5 text-[11px] text-muted-foreground">
+                          [{item.guard}]
+                        </span>
+                      ) : null}
+                      {item.after !== undefined ? (
+                        <span className="inline-flex items-center gap-0.5 rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                          <ClockIcon className="size-2.5" />
+                          {item.after}ms
+                        </span>
+                      ) : null}
+                      <ArrowRightIcon className="size-3 text-muted-foreground/70" />
+                      <span className="font-medium text-foreground">
+                        {labelOf(item.to)}
+                      </span>
+                    </span>
+                    <span className="text-[11px] text-muted-foreground">
+                      {item.trigger}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        ) : null}
+
+        {/* Last transition & breadcrumb trace */}
+        <div className="flex flex-col gap-1.5 border-t border-border/60 pt-3">
+          <p aria-live="polite" className="text-xs text-muted-foreground">
+            {last ? (
+              <>
+                <code className="font-mono text-foreground">{last.event}</code>
+                {last.guard ? ` [${last.guard}]` : ""}
+                {" took "}
+                <span className="text-foreground">{labelOf(last.from)}</span>
+                {" to "}
+                <span className="text-foreground">{labelOf(last.to)}</span>
+                {". "}
+                {last.detail}
+                {last.effect ? ` ${last.effect}` : ""}
+              </>
+            ) : (
+              <>
+                Starts in <span className="text-foreground">{labelOf(machine.initial)}</span>.
+                Interact with the preview, pick any state above, or trigger an outgoing event.
+              </>
+            )}
+          </p>
+          {history && history.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-1 text-[11px] text-muted-foreground/85">
+              <span className="mr-1 font-medium">Trace:</span>
+              <span>{labelOf(history[0].from)}</span>
+              {history.map((entry, idx) => (
+                <span className="inline-flex items-center gap-1" key={`${entry.to}-${idx}`}>
+                  <ArrowRightIcon className="size-2.5 text-muted-foreground/60" />
+                  <span className={idx === history.length - 1 ? "font-medium text-foreground" : undefined}>
+                    {labelOf(entry.to)}
+                  </span>
+                </span>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      </div>
+
+      {/* Filterable transition reference matrix */}
       <details className="group text-sm">
         <summary className="flex w-fit cursor-pointer list-none items-center gap-1 text-xs text-muted-foreground select-none [&::-webkit-details-marker]:hidden">
           <ChevronRightIcon className="size-3.5 transition-transform duration-(--duration-fast) ease-(--ease-standard) group-open:rotate-90" />
-          All {machine.transitions.length} transitions
+          Transition table ({machine.transitions.length})
         </summary>
-        <div className="overflow-x-auto pt-3">
-          <table className="w-full text-left text-xs">
-            <thead>
-              <tr className="border-b border-border text-muted-foreground">
-                <th className="py-1.5 pr-3 font-medium" scope="col">From</th>
-                <th className="py-1.5 pr-3 font-medium" scope="col">Event</th>
-                <th className="py-1.5 pr-3 font-medium" scope="col">To</th>
-                <th className="py-1.5 font-medium" scope="col">What happens</th>
-              </tr>
-            </thead>
-            <tbody>
-              {machine.transitions.map((item, index) => (
-                <tr
-                  className={cn(
-                    "border-b border-border/60 align-top",
-                    item.from === state ? "text-foreground" : "text-muted-foreground"
-                  )}
-                  key={index}
-                >
-                  <td className="py-1.5 pr-3">{labelOf(item.from)}</td>
-                  <td className="py-1.5 pr-3">
-                    <code className="font-mono">{item.event}</code>
-                    {item.guard ? <span className="block">{item.guard}</span> : null}
-                  </td>
-                  <td className="py-1.5 pr-3">{labelOf(item.to)}</td>
-                  <td className="py-1.5">
-                    {item.detail}
-                    {item.after !== undefined ? ` Fires on its own after ${item.after}ms.` : ""}
-                  </td>
+        <div className="flex flex-col gap-2.5 pt-3">
+          <div className="flex items-center gap-1.5">
+            {(
+              [
+                ["all", `All (${machine.transitions.length})`],
+                ["outgoing", `From ${current?.label ?? state} (${outgoing.length})`],
+              ] as const
+            ).map(([mode, label]) => (
+              <button
+                aria-pressed={tableFilter === mode}
+                className={cn(
+                  "cursor-pointer rounded-md px-2 py-1 text-xs font-medium transition-colors duration-(--duration-fast)",
+                  tableFilter === mode
+                    ? "bg-muted text-foreground"
+                    : "text-muted-foreground hover:bg-hover hover:text-foreground"
+                )}
+                key={mode}
+                onClick={() => setTableFilter(mode)}
+                type="button"
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="border-b border-border text-muted-foreground">
+                  <th className="py-1.5 pr-3 font-medium" scope="col">From</th>
+                  <th className="py-1.5 pr-3 font-medium" scope="col">Event &amp; guard</th>
+                  <th className="py-1.5 pr-3 font-medium" scope="col">Trigger</th>
+                  <th className="py-1.5 pr-3 font-medium" scope="col">To</th>
+                  <th className="py-1.5 font-medium" scope="col">Behavior &amp; effect</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {filteredTransitions.map((item, index) => {
+                  const isOutgoing = item.from === state
+                  const canFire = isOutgoing && Boolean(onTake)
+                  const canJump = !isOutgoing && Boolean(onSelectState)
+                  return (
+                    <tr
+                      className={cn(
+                        "border-b border-border/60 align-top transition-colors duration-(--duration-fast)",
+                        isOutgoing ? "text-foreground" : "text-muted-foreground",
+                        (canFire || canJump) && "cursor-pointer hover:bg-hover/70"
+                      )}
+                      key={`${item.from}-${item.event}-${item.guard ?? ""}-${item.to}-${index}`}
+                      onClick={() => {
+                        if (canFire) onTake?.(item)
+                        else if (canJump) onSelectState?.(item.from)
+                      }}
+                      onMouseEnter={() => setHoveredTransition(item)}
+                      onMouseLeave={() => setHoveredTransition(null)}
+                    >
+                      <td className="py-1.5 pr-3 whitespace-nowrap">{labelOf(item.from)}</td>
+                      <td className="py-1.5 pr-3 whitespace-nowrap">
+                        <code className="font-mono">{item.event}</code>
+                        {item.guard ? (
+                          <span className="block text-[11px] text-muted-foreground">
+                            [{item.guard}]
+                          </span>
+                        ) : null}
+                      </td>
+                      <td className="py-1.5 pr-3 text-muted-foreground">{item.trigger}</td>
+                      <td className="py-1.5 pr-3 whitespace-nowrap">{labelOf(item.to)}</td>
+                      <td className="py-1.5">
+                        {item.detail}
+                        {item.effect ? (
+                          <span className="block text-[11px] text-muted-foreground">
+                            {item.effect}
+                          </span>
+                        ) : null}
+                        {item.after !== undefined ? (
+                          <span className="block font-mono text-[10px] text-muted-foreground">
+                            auto after {item.after}ms
+                          </span>
+                        ) : null}
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
       </details>
     </Elevated>
@@ -541,13 +1167,17 @@ export function StateMachineView({
 }
 
 export function ManualMachine({ machine }: { machine: Machine }) {
-  const { state, last, take, reset } = useMachine(machine)
+  const { state, last, history, pinned, take, select, reset, resume } = useMachine(machine)
   return (
     <StateMachineView
+      history={history}
       last={last}
       machine={machine}
       onReset={reset}
+      onResume={resume}
+      onSelectState={select}
       onTake={take}
+      pinned={pinned}
       state={state}
     />
   )

@@ -5,6 +5,11 @@ import * as React from "react"
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
 import { cn } from "cn"
 
+import {
+  DragHandleGrip,
+  useDragHandle,
+  type DragHandleOrientation,
+} from "@/lib/drag-handle"
 import { useElevatedLevel } from "@/lib/elevated"
 import {
   cornersCssRadius,
@@ -101,18 +106,73 @@ function DrawerOverlay({
 
 function DrawerSwipeHandle({
   className,
+  onPointerEnter,
+  onPointerMove,
+  onPointerLeave,
+  onPointerDown,
+  ref: forwardedRef,
   ...props
 }: React.ComponentProps<"div">) {
+  const { swipeDirection } = useDrawer()
+  const [dragging, setDragging] = React.useState(false)
+  const orientation: DragHandleOrientation =
+    swipeDirection === "down" || swipeDirection === "up"
+      ? "horizontal"
+      : "vertical"
+
+  React.useEffect(() => {
+    if (!dragging) return
+    const stop = () => setDragging(false)
+    window.addEventListener("pointerup", stop, { once: true })
+    window.addEventListener("pointercancel", stop, { once: true })
+    return () => {
+      window.removeEventListener("pointerup", stop)
+      window.removeEventListener("pointercancel", stop)
+    }
+  }, [dragging])
+
+  const handle = useDragHandle<HTMLDivElement>({
+    orientation,
+    dragging,
+    restVisibility: "centered",
+    inset: 28,
+    gripLength: 36,
+    ref: forwardedRef,
+  })
+
   return (
     <div
+      ref={handle.ref}
       data-slot="drawer-swipe-handle"
       aria-hidden="true"
+      {...handle.dataAttributes}
+      onPointerEnter={(event) => {
+        onPointerEnter?.(event)
+        handle.handlers.onPointerEnter(event)
+      }}
+      onPointerMove={(event) => {
+        onPointerMove?.(event)
+        handle.handlers.onPointerMove(event)
+      }}
+      onPointerLeave={(event) => {
+        onPointerLeave?.(event)
+        handle.handlers.onPointerLeave(event)
+      }}
+      onPointerDown={(event) => {
+        onPointerDown?.(event)
+        if (event.button === 0) setDragging(true)
+      }}
       className={cn(
-        "pointer-events-auto absolute z-10 flex shrink-0 cursor-grab transition-opacity duration-200 group-data-nested-drawer-open/drawer-popup:opacity-0 group-data-nested-drawer-swiping/drawer-popup:opacity-100 group-data-[swipe-axis=x]/drawer-popup:inset-y-0 group-data-[swipe-axis=x]/drawer-popup:h-full group-data-[swipe-axis=x]/drawer-popup:w-5 group-data-[swipe-axis=x]/drawer-popup:items-center group-data-[swipe-axis=x]/drawer-popup:justify-center group-data-[swipe-axis=y]/drawer-popup:inset-x-0 group-data-[swipe-axis=y]/drawer-popup:h-5 group-data-[swipe-axis=y]/drawer-popup:w-full group-data-[swipe-axis=y]/drawer-popup:items-center group-data-[swipe-axis=y]/drawer-popup:justify-center group-data-[swipe-direction=down]/drawer-popup:bottom-full group-data-[swipe-direction=up]/drawer-popup:top-full group-data-[swipe-direction=left]/drawer-popup:right-full group-data-[swipe-direction=right]/drawer-popup:left-full [--grabber-long:36px] [--grabber-short:5px] hover:[--grabber-long:44px] hover:[--grabber-short:6px] active:[--grabber-long:50px] active:[--grabber-short:7px] group-data-swiping/drawer-popup:[--grabber-long:50px] group-data-swiping/drawer-popup:[--grabber-short:7px] after:block after:shrink-0 after:rounded-full after:bg-white/60 after:backdrop-blur-xl after:backdrop-brightness-150 after:backdrop-saturate-150 after:transition-[width,height] after:duration-500 after:ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:after:transition-none group-data-[swipe-axis=x]/drawer-popup:after:h-(--grabber-long) group-data-[swipe-axis=x]/drawer-popup:after:w-(--grabber-short) group-data-[swipe-axis=y]/drawer-popup:after:h-(--grabber-short) group-data-[swipe-axis=y]/drawer-popup:after:w-(--grabber-long) active:cursor-grabbing",
+        "pointer-events-auto absolute z-10 flex shrink-0 cursor-grab transition-opacity duration-200 group-data-nested-drawer-open/drawer-popup:opacity-0 group-data-nested-drawer-swiping/drawer-popup:opacity-100 group-data-[swipe-axis=x]/drawer-popup:inset-y-0 group-data-[swipe-axis=x]/drawer-popup:h-full group-data-[swipe-axis=x]/drawer-popup:w-5 group-data-[swipe-axis=y]/drawer-popup:inset-x-0 group-data-[swipe-axis=y]/drawer-popup:h-5 group-data-[swipe-axis=y]/drawer-popup:w-full group-data-[swipe-direction=down]/drawer-popup:bottom-full group-data-[swipe-direction=up]/drawer-popup:top-full group-data-[swipe-direction=left]/drawer-popup:right-full group-data-[swipe-direction=right]/drawer-popup:left-full active:cursor-grabbing",
         className,
       )}
       {...props}
-    />
+    >
+      <DragHandleGrip
+        handle={handle}
+        className="bg-white/60 backdrop-blur-xl backdrop-brightness-150 backdrop-saturate-150 data-active:bg-white/75 data-dragging:bg-white/90"
+      />
+    </div>
   )
 }
 

@@ -121,9 +121,11 @@ export default function TypographyPage() {
           the heading font through <code>font-display</code>, Geist Serif by
           default, and follow the Heading font setting. The smaller steps
           inherit the body font, so the specimens above change with the site,
-          not with this page. Body text comes in two weights: regular (400) for
+          not with this page.           Body text comes in two weights: regular (400) for
           reading and medium (500) for labels and emphasis. Use the Weight
-          option above to compare them.
+          option above to compare them. For expressive inline SVG emphasis in
+          headings or prose, see{" "}
+          <Link href="/component/highlight">Highlight</Link>.
         </DocsProse>
       </DocsSection>
       <DocsSection id="links" title="Links">
