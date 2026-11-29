@@ -398,6 +398,44 @@ export const machines: Machine[] = [
     ],
   },
   {
+    id: "password-input",
+    title: "Password reveal",
+    summary:
+      "The native input stays the source of truth for value, caret, selection, and autofill. Toggling runs a left-to-right horizontal stretch-and-blur morph overlay while the eyelid icon flips, then hands back to the native input.",
+    source: "registry/ui/password-input.tsx, form.tsx (FormPasswordInput)",
+    drivenBy: "visible state, toggle button press, prefers-reduced-motion, and typing interruption",
+    slugs: ["password-input"],
+    initial: "hidden",
+    states: [
+      { id: "hidden", label: "Hidden", detail: "Native type=password. Eyelid curves down with three lashes.", at: [0, 0] },
+      {
+        id: "revealing",
+        label: "Revealing",
+        detail: "Left-to-right staggered overlay stretches and blurs dots into characters while sliding them into natural glyph widths.",
+        at: [1, 0],
+      },
+      { id: "revealed", label: "Revealed", detail: "Native type=text. Eyelid arches up with a solid pupil dot.", at: [2, 0] },
+      {
+        id: "hiding",
+        label: "Hiding",
+        detail: "Left-to-right staggered overlay stretches and blurs letters back into evenly spaced dots.",
+        at: [1, 1],
+      },
+    ],
+    transitions: [
+      { from: "hidden", to: "revealing", event: "TOGGLE", guard: "has value, motion allowed", detail: "Toggle pressed. Caret and selection are preserved." },
+      { from: "hidden", to: "revealed", event: "TOGGLE", guard: "empty or reduced motion", detail: "Immediate swap with a brief opacity crossfade when reduced motion is active." },
+      { from: "revealing", to: "revealed", event: "MORPH_END", detail: "Overlay unmounts and native text takes over seamlessly.", after: 360 },
+      { from: "revealing", to: "revealed", event: "TYPE", detail: "Typing or pasting cancels the overlay immediately." },
+      { from: "revealing", to: "hiding", event: "TOGGLE", detail: "Toggled again mid-wave. Restarts left-to-right toward hidden." },
+      { from: "revealed", to: "hiding", event: "TOGGLE", guard: "has value, motion allowed", detail: "Toggle pressed. Eyelid flips down and lashes draw back in." },
+      { from: "revealed", to: "hidden", event: "TOGGLE", guard: "empty or reduced motion", detail: "Immediate swap with reduced-motion crossfade." },
+      { from: "hiding", to: "hidden", event: "MORPH_END", detail: "Overlay unmounts and native masked dots take over.", after: 360 },
+      { from: "hiding", to: "hidden", event: "TYPE", detail: "Typing or pasting cancels the overlay immediately." },
+      { from: "hiding", to: "revealing", event: "TOGGLE", detail: "Toggled again mid-wave. Restarts left-to-right toward revealed." },
+    ],
+  },
+  {
     id: "textarea",
     title: "Textarea",
     summary:

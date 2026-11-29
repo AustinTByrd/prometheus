@@ -39,6 +39,7 @@ export const dedicatedSlugs = new Set([
   "switch",
   "radio-group",
   "input",
+  "password-input",
   "textarea",
   "table",
   "app-shell",
@@ -191,6 +192,13 @@ export const catalog: CatalogItem[] = [
     title: "Menu",
     description:
       "Base UI menu that lifts two surface steps off its substrate, with Lisse smooth corners, radio and checkbox items, and nested submenus.",
+    category: "Components",
+  },
+  {
+    slug: "password-input",
+    title: "Password input",
+    description:
+      "Base UI password field on Input tokens with a staggered left-to-right stretch-and-blur reveal morph, a morphing eyelid-and-pupil toggle, optional pill shape, helper text, and reduced-motion crossfade. Form wires it up as FormPasswordInput.",
     category: "Components",
   },
   {

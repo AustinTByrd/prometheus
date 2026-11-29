@@ -485,6 +485,7 @@ html[data-kit-heading="inter"] .prose.drop-cap-4 > p:first-of-type::first-letter
 
 html[data-kit-size="compact"] article [data-slot="button"],
 html[data-kit-size="compact"] article [data-slot="input"],
+html[data-kit-size="compact"] article [data-slot="password-input"],
 html[data-kit-size="compact"] article [data-slot="textarea"],
 html[data-kit-size="compact"] article [data-slot="switch"],
 html[data-kit-size="compact"] article [data-slot="checkbox"],

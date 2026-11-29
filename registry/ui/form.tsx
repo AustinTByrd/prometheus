@@ -26,6 +26,10 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input, type InputProps } from "@/components/ui/input"
+import {
+  PasswordInput,
+  type PasswordInputProps,
+} from "@/components/ui/password-input"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea, type TextareaProps } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
@@ -202,6 +206,67 @@ function FormInput<
   )
 }
 
+function FormPasswordInput<
+  TFieldValues extends FieldValues = FieldValues,
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
+>({
+  name,
+  label,
+  labelAside,
+  description,
+  orientation,
+  disabled,
+  readOnly,
+  ...props
+}: Omit<
+  PasswordInputProps,
+  | "name"
+  | "id"
+  | "value"
+  | "defaultValue"
+  | "onChange"
+  | "onBlur"
+  | "onValueChange"
+  | "invalid"
+  | "label"
+  | "labelAside"
+  | "helperText"
+> & {
+  name: TName
+  label: React.ReactNode
+  labelAside?: React.ReactNode
+  description?: React.ReactNode
+  orientation?: "vertical" | "horizontal" | "responsive"
+}) {
+  const pending = React.useContext(FormPendingContext)
+
+  return (
+    <FormField<TFieldValues, TName>
+      description={description}
+      disabled={disabled}
+      label={label}
+      labelAside={labelAside}
+      name={name}
+      orientation={orientation}
+    >
+      {(field, invalid, control) => (
+        <PasswordInput
+          {...props}
+          {...control}
+          disabled={disabled}
+          invalid={invalid}
+          name={field.name}
+          onBlur={field.onBlur}
+          onChange={field.onChange}
+          readOnly={readOnly || pending}
+          ref={field.ref}
+          value={field.value ?? ""}
+        />
+      )}
+    </FormField>
+  )
+}
+
 function FormTextarea<
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
@@ -284,6 +349,7 @@ export {
   Form,
   FormField,
   FormInput,
+  FormPasswordInput,
   FormRootError,
   FormSubmit,
   FormTextarea,

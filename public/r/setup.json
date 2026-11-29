@@ -37,6 +37,7 @@
     "AustinTByrd/prometheus/switch",
     "AustinTByrd/prometheus/radio-group",
     "AustinTByrd/prometheus/input",
+    "AustinTByrd/prometheus/password-input",
     "AustinTByrd/prometheus/textarea",
     "AustinTByrd/prometheus/dialog",
     "AustinTByrd/prometheus/select",

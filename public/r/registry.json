@@ -172,6 +172,7 @@
         "AustinTByrd/prometheus/switch",
         "AustinTByrd/prometheus/radio-group",
         "AustinTByrd/prometheus/input",
+        "AustinTByrd/prometheus/password-input",
         "AustinTByrd/prometheus/textarea",
         "AustinTByrd/prometheus/dialog",
         "AustinTByrd/prometheus/select",
@@ -344,6 +345,7 @@
         "AustinTByrd/prometheus/switch",
         "AustinTByrd/prometheus/radio-group",
         "AustinTByrd/prometheus/input",
+        "AustinTByrd/prometheus/password-input",
         "AustinTByrd/prometheus/textarea",
         "AustinTByrd/prometheus/dialog",
         "AustinTByrd/prometheus/select",
@@ -1082,6 +1084,29 @@
       "type": "registry:ui"
     },
     {
+      "name": "password-input",
+      "title": "Password input",
+      "description": "Base UI password field on Input tokens with a staggered left-to-right stretch-and-blur reveal morph, a morphing eyelid-and-pupil toggle, optional pill shape, helper text, and reduced-motion crossfade. Form wires it up as FormPasswordInput.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/prometheus/elevated",
+        "AustinTByrd/prometheus/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/password-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/password-input.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
       "name": "textarea",
       "title": "Textarea",
       "description": "Multi-line text field on the Input tokens: grows with the text between rows and maxRows, a character or word count, an optional grab handle, and invalid, read-only, and disabled states. Form wires it up as FormTextarea.",
@@ -1441,6 +1466,7 @@
       "registryDependencies": [
         "field",
         "AustinTByrd/prometheus/input",
+        "AustinTByrd/prometheus/password-input",
         "AustinTByrd/prometheus/textarea",
         "AustinTByrd/prometheus/checkbox",
         "label",

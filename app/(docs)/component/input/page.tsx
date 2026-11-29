@@ -71,7 +71,9 @@ export default function InputPage() {
           <code>start</code> and <code>end</code> hold an icon, a unit, or a
           small button. They sit inside the border, so the whole box reads as
           one control, and a press anywhere outside a button puts the caret in
-          the field. Give an icon-only action an <code>aria-label</code>.
+          the field. Give an icon-only action an <code>aria-label</code>. For
+          password fields with the morphing show/hide reveal, use{" "}
+          <Link href="/component/password-input">Password input</Link>.
         </DocsProse>
         <InputSlotDemo />
       </DocsSection>

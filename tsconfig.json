@@ -95,6 +95,9 @@
       "@/components/ui/input": [
         "./registry/ui/input.tsx"
       ],
+      "@/components/ui/password-input": [
+        "./registry/ui/password-input.tsx"
+      ],
       "@/components/ui/textarea": [
         "./registry/ui/textarea.tsx"
       ],

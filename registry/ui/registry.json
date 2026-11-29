@@ -175,6 +175,29 @@
       ]
     },
     {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "Password input",
+      "description": "Base UI password field on Input tokens with a staggered left-to-right stretch-and-blur reveal morph, a morphing eyelid-and-pupil toggle, optional pill shape, helper text, and reduced-motion crossfade. Form wires it up as FormPasswordInput.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/prometheus/elevated",
+        "AustinTByrd/prometheus/theme"
+      ],
+      "files": [
+        {
+          "path": "password-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/password-input.tsx"
+        }
+      ]
+    },
+    {
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
@@ -535,6 +558,7 @@
       "registryDependencies": [
         "field",
         "AustinTByrd/prometheus/input",
+        "AustinTByrd/prometheus/password-input",
         "AustinTByrd/prometheus/textarea",
         "AustinTByrd/prometheus/checkbox",
         "label",
