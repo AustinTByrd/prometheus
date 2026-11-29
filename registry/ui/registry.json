@@ -683,7 +683,7 @@
       "name": "faq",
       "type": "registry:ui",
       "title": "FAQ",
-      "description": "Composable Q/A FAQ block built on Prometheus Accordion with stacked and split layouts, hairline/contained/separated framing, category tabs or grouped sections, and find-in-page support via hidden=\"until-found\".",
+      "description": "Composable Q/A FAQ block built on Prometheus Accordion with hairline/contained/separated framing, category tabs or grouped sections, and find-in-page support via hidden=\"until-found\".",
       "dependencies": [],
       "registryDependencies": [
         "utils",

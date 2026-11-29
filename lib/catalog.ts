@@ -171,7 +171,7 @@ export const catalog: CatalogItem[] = [
     slug: "faq",
     title: "FAQ",
     description:
-      "Composable Q/A FAQ block built on Accordion with stacked and split layouts, hairline, contained, and separated framing, category tabs or grouped sections, and find-in-page expansion.",
+      "Composable Q/A FAQ block built on Accordion with hairline, contained, and separated framing, category tabs or grouped sections, and find-in-page expansion.",
     category: "Components",
   },
   {

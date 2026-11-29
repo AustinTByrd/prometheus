@@ -28,7 +28,6 @@ import {
   FaqList,
   FaqQuestion,
   FaqTitle,
-  type FaqLayout,
 } from "@/components/ui/faq"
 
 const CORE_FAQS = [
@@ -126,11 +125,6 @@ const CATEGORY_LIST = [
   { value: "accessibility", label: "Accessibility" },
 ] as const
 
-const LAYOUTS: { value: FaqLayout; label: string }[] = [
-  { value: "stacked", label: "stacked" },
-  { value: "split", label: "split" },
-]
-
 const VARIANTS: { value: AccordionVariant; label: string }[] = [
   { value: "default", label: "default" },
   { value: "contained", label: "contained" },
@@ -148,7 +142,6 @@ const INDICATORS: { value: AccordionIndicator; label: string }[] = [
 ]
 
 export function FaqPlaygroundDemo() {
-  const [layout, setLayout] = React.useState<FaqLayout>("stacked")
   const [variant, setVariant] = React.useState<AccordionVariant>("contained")
   const [mode, setMode] = React.useState<"single" | "multiple">("single")
   const [indicator, setIndicator] =
@@ -156,7 +149,6 @@ export function FaqPlaygroundDemo() {
 
   const multiple = mode === "multiple"
 
-  const faqProps = layout === "stacked" ? "" : ` layout="${layout}"`
   const listProps = [
     variant !== "default" ? `variant="${variant}"` : null,
     multiple ? "multiple" : null,
@@ -177,7 +169,7 @@ export function FaqPlaygroundDemo() {
   FaqTitle,
 } from "@/components/ui/faq"
 
-<Faq${faqProps}>
+<Faq>
   <FaqHeader>
     <FaqEyebrow>FAQ</FaqEyebrow>
     <FaqTitle>Frequently asked questions</FaqTitle>
@@ -202,7 +194,7 @@ export function FaqPlaygroundDemo() {
   return (
     <PlaygroundFigure code={code}>
       <PlaygroundStage className="items-stretch justify-stretch p-6 sm:p-8">
-        <Faq className="mx-auto w-full max-w-4xl" layout={layout}>
+        <Faq className="mx-auto w-full max-w-4xl">
           <FaqHeader>
             <FaqEyebrow>FAQ</FaqEyebrow>
             <FaqTitle>Frequently asked questions</FaqTitle>
@@ -248,13 +240,6 @@ export function FaqPlaygroundDemo() {
         </Faq>
       </PlaygroundStage>
       <PlaygroundRow className="flex-wrap">
-        <PlaygroundOptions
-          className="w-auto"
-          label="Layout"
-          onValueChange={setLayout}
-          options={LAYOUTS}
-          value={layout}
-        />
         <PlaygroundOptions
           className="w-auto"
           label="Variant"
@@ -316,7 +301,7 @@ export function FaqCategoriesDemo() {
     ))}
   </FaqList>
 </Faq>`
-      : `<Faq layout="split">
+      : `<Faq>
   <FaqHeader>
     <FaqTitle>Common questions</FaqTitle>
     <FaqDescription>
@@ -364,7 +349,7 @@ export function FaqCategoriesDemo() {
             </FaqList>
           </Faq>
         ) : (
-          <Faq className="mx-auto w-full max-w-4xl" layout="split">
+          <Faq className="mx-auto w-full max-w-4xl">
             <FaqHeader>
               <FaqEyebrow>Topics</FaqEyebrow>
               <FaqTitle>All categories</FaqTitle>

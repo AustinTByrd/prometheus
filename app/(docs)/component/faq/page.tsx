@@ -21,7 +21,7 @@ import { getCatalogItem } from "@/lib/catalog"
 export const metadata: Metadata = {
   title: "FAQ — Prometheus",
   description:
-    "Composable Q/A FAQ block built on Accordion with stacked and split layouts, hairline, contained, and separated framing, category tabs or grouped sections, and find-in-page expansion.",
+    "Composable Q/A FAQ block built on Accordion with hairline, contained, and separated framing, category tabs or grouped sections, and find-in-page expansion.",
 }
 
 const toc = [
@@ -43,10 +43,9 @@ export default function FaqPage() {
         <DocsProse>
           <code>Faq</code> composes a header, a list of questions built on{" "}
           <Link href="/component/accordion">Accordion</Link>, and an optional
-          footer. Switch between <code>stacked</code> and container-responsive{" "}
-          <code>split</code> layouts, pick hairline (<code>default</code>),{" "}
-          <code>contained</code>, or <code>separated</code> framing, and choose
-          single or multi-expand behavior.
+          footer. Pick hairline (<code>default</code>), <code>contained</code>,
+          or <code>separated</code> framing, and choose single or multi-expand
+          behavior.
         </DocsProse>
         <FaqPlaygroundDemo />
       </DocsSection>
@@ -89,11 +88,6 @@ export default function FaqPage() {
         <DocsTable
           headers={["Component / Prop", "Type", "Default"]}
           rows={[
-            [
-              <code key="fl">Faq · layout</code>,
-              '"stacked" | "split"',
-              '"stacked"',
-            ],
             [
               <code key="fa">Faq · align</code>,
               '"start" | "center"',

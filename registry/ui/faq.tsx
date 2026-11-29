@@ -19,72 +19,48 @@ import { Tabs, TabsItem, type TabsIcon, type TabsSize } from "@/components/ui/ta
 import { Elevated } from "@/lib/elevated"
 import { cn } from "@/lib/utils"
 
-export type FaqLayout = "stacked" | "split"
 export type FaqAlign = "start" | "center"
 
-interface FaqLayoutContextValue {
-  layout: FaqLayout
-  align: FaqAlign
-}
+const FaqAlignContext = React.createContext<FaqAlign>("start")
 
-const FaqLayoutContext = React.createContext<FaqLayoutContextValue>({
-  layout: "stacked",
-  align: "start",
-})
-
-function useFaqLayout() {
-  return React.useContext(FaqLayoutContext)
+function useFaqAlign() {
+  return React.useContext(FaqAlignContext)
 }
 
 export interface FaqProps extends React.ComponentProps<"section"> {
-  /** Header stacked above the questions, or pinned beside them in a split grid. */
-  layout?: FaqLayout
-  /** Alignment for the header in stacked layout. */
+  /** Alignment for the header and footer above and below the questions. */
   align?: FaqAlign
 }
 
 function Faq({
-  layout = "stacked",
   align = "start",
   className,
   children,
   ...props
 }: FaqProps) {
-  const contextValue = React.useMemo(() => ({ layout, align }), [layout, align])
-
   return (
-    <FaqLayoutContext.Provider value={contextValue}>
+    <FaqAlignContext.Provider value={align}>
       <section
         data-slot="faq"
-        data-layout={layout}
         data-align={align}
-        className={cn(
-          "@container/faq w-full",
-          layout === "stacked" && "flex flex-col gap-8",
-          layout === "split" &&
-            "grid grid-cols-1 gap-8 @2xl/faq:grid-cols-[minmax(0,1fr)_minmax(0,1.65fr)] @2xl/faq:items-start @2xl/faq:gap-12",
-          className,
-        )}
+        className={cn("flex w-full flex-col gap-8", className)}
         {...props}
       >
         {children}
       </section>
-    </FaqLayoutContext.Provider>
+    </FaqAlignContext.Provider>
   )
 }
 
 function FaqHeader({ className, ...props }: React.ComponentProps<"div">) {
-  const { layout, align } = useFaqLayout()
+  const align = useFaqAlign()
 
   return (
     <div
       data-slot="faq-header"
       className={cn(
         "flex flex-col gap-3",
-        layout === "stacked" &&
-          align === "center" &&
-          "mx-auto items-center text-center",
-        layout === "split" && "@2xl/faq:sticky @2xl/faq:top-8",
+        align === "center" && "mx-auto items-center text-center",
         className,
       )}
       {...props}
@@ -362,14 +338,14 @@ function FaqAnswer({ className, ...props }: FaqAnswerProps) {
 }
 
 function FaqFooter({ className, ...props }: React.ComponentProps<"div">) {
-  const { layout, align } = useFaqLayout()
+  const align = useFaqAlign()
 
   return (
     <div
       data-slot="faq-footer"
       className={cn(
         "flex flex-wrap items-center gap-3 text-sm text-muted-foreground",
-        layout === "stacked" && align === "center" && "justify-center",
+        align === "center" && "justify-center",
         className,
       )}
       {...props}
