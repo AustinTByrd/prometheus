@@ -35,6 +35,9 @@
       "@/lib/smooth-corners": [
         "./registry/lib/smooth-corners.tsx"
       ],
+      "@/lib/concentric-radius": [
+        "./registry/lib/concentric-radius.ts"
+      ],
       "@/lib/motion": [
         "./registry/lib/motion.ts"
       ],

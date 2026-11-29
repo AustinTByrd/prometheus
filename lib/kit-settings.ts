@@ -1,7 +1,7 @@
 export const REGISTRY_HOST = "https://prometheus-ui-rust.vercel.app"
 
 export const kitThemes = ["system", "light", "dark"] as const
-export const kitAccents = ["umber", "blue", "green", "violet"] as const
+export const kitAccents = ["ink", "blue", "green", "violet"] as const
 export const kitHeadingFonts = ["geist-serif", "geist", "inter"] as const
 export const kitRadii = ["sharp", "soft", "rounded"] as const
 export const kitSizes = ["default", "compact"] as const
@@ -31,7 +31,7 @@ export type KitSettings = {
 
 export const KIT_DEFAULTS: KitSettings = {
   theme: "system",
-  accent: "umber",
+  accent: "ink",
   headingFont: "geist-serif",
   radius: "soft",
   size: "default",
@@ -50,7 +50,7 @@ export const kitOptionMeta = {
   accent: {
     label: "Accent",
     labels: {
-      umber: "Umber",
+      ink: "Ink",
       blue: "Blue",
       green: "Green",
       violet: "Violet",
@@ -90,7 +90,7 @@ export const kitAccentValues: Record<
   KitAccent,
   { light: string; dark: string; label: string }
 > = {
-  umber: { light: "#73574A", dark: "#FEF1DF", label: "umber" },
+  ink: { light: "#2B2622", dark: "#FEF1DF", label: "ink" },
   blue: { light: "#3B6FE0", dark: "#6B97FF", label: "blue" },
   green: { light: "#3F6B3A", dark: "#8FA876", label: "green" },
   violet: { light: "#5B5DDF", dark: "#8B8DE8", label: "violet" },
