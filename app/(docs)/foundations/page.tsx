@@ -10,6 +10,9 @@ import {
   FoundationsDropCap,
   FoundationsFocus,
   FoundationsForegrounds,
+  FoundationsPaperPreview,
+  FoundationsPaperSwatches,
+  FoundationsPaperTokens,
   FoundationsProse,
   FoundationsRadius,
   FoundationsSpacing,
@@ -37,6 +40,7 @@ const toc = [
     items: [
       { id: "foreground", title: "Foreground" },
       { id: "accent", title: "Accent and boundaries" },
+      { id: "paper-palette", title: "Paper palette" },
     ],
   },
   {
@@ -71,9 +75,9 @@ export default function FoundationsPage() {
       <DocsSection id="color" title="Color">
         <DocsProse>
           Use semantic utilities for their role. <code>text-foreground</code>{" "}
-          marks important text; <code>bg-primary</code> is the umber accent fill
-          — not a page surface. Prefer token classes over raw colors. Light and
-          dark swap the same names. Nested panels use the{" "}
+          marks important text; <code>bg-primary</code> is the emphasis fill —
+          not a page surface. Light mode is a warm paper-and-ink palette, and
+          dark mode swaps the same token names onto warm charcoal and cream. Nested panels use the{" "}
           <Link href="/component/elevated">surface ladder</Link>.
         </DocsProse>
         <FoundationsBackgrounds />
@@ -85,11 +89,27 @@ export default function FoundationsPage() {
           <DocsSubsection id="accent" title="Accent and boundaries">
             <FoundationsAccentBoundaries />
             <DocsProse>
-              Umber <code>--primary</code> is the fixed accent.{" "}
-              <code>--ring</code> follows it for focus. <code>--border</code>{" "}
-              and <code>--input</code> are subtle divisions. Use neutral fills
-              for ordinary actions; reserve primary for emphasis.
+              <code>--primary</code> is the fixed emphasis token (sumi ink in
+              light mode, warm cream in dark mode). <code>--ring</code> follows
+              it for focus. <code>--border</code> and <code>--input</code> are
+              subtle divisions. Use neutral fills for ordinary actions; reserve
+              primary for emphasis.
             </DocsProse>
+          </DocsSubsection>
+
+          <DocsSubsection id="paper-palette" title="Paper palette">
+            <DocsProse>
+              Light mode is a single Kanso-inspired warm paper-and-ink
+              palette: archival paper surfaces (<code>#f5f2eb</code>), warm
+              ivory lifted cards (<code>#fdfcf8</code>), crisp sumi ink
+              foregrounds (<code>#1f1d1a</code>, 15.0:1 AAA), warm stone washes
+              and hairlines, and AA-verified muted copy (<code>#5f5950</code>,
+              6.2:1 AA). Dark mode keeps warm charcoal surfaces and cream
+              foregrounds.
+            </DocsProse>
+            <FoundationsPaperPreview />
+            <FoundationsPaperSwatches />
+            <FoundationsPaperTokens />
           </DocsSubsection>
         </div>
       </DocsSection>
