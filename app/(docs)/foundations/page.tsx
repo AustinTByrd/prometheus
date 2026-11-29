@@ -230,7 +230,12 @@ export default function FoundationsPage() {
               Keep the shared keyboard outline: a ring token at{" "}
               <code>ring-3 ring-ring/50</code> with <code>border-ring</code>.
               Nested panels use <code>shadow-surface-*</code> rather than a
-              separate control shadow.
+              separate control shadow. See{" "}
+              <Link href="/component/elevated#attention">
+                Attention and focus
+              </Link>{" "}
+              for how tooltips, drawers, and modal dialogs guide focus across
+              layers.
             </DocsProse>
             <FoundationsFocus />
             <CodeBlock>{`focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50`}</CodeBlock>
