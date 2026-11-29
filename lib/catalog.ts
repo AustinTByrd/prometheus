@@ -46,6 +46,7 @@ export const dedicatedSlugs = new Set([
   "empty",
   "error",
   "form",
+  "highlight",
   "tooltip",
   "lightbox",
   "menu",
@@ -165,6 +166,13 @@ export const catalog: CatalogItem[] = [
     title: "Form",
     description:
       "react-hook-form and zod. Field errors, a root error, and a submit button that shows Spinner while pending.",
+    category: "Components",
+  },
+  {
+    slug: "highlight",
+    title: "Highlight",
+    description:
+      "Inline SVG text highlights behind prose or display copy: marker, brush, underline, and circle variants. Isolated stacking keeps marks above parent backgrounds, wraps across lines, and draws in while respecting reduced motion.",
     category: "Components",
   },
   {

@@ -38,6 +38,7 @@ Bare names like `button` mean official shadcn. Prometheus items use `AustinTByrd
 | Viewport widths | `breakpoints` from `@/lib/breakpoints`. The mobile split is `breakpoints.md` |
 | Charts | `@/components/ui/data-display` (`BarChart`, `LineChart`, `ChartKey`, `ChartGrid`) |
 | Soft pastel labels | `Badge` from `@/components/ui/badge` (Data Foundations colors) |
+| Inline SVG text highlights | `Highlight` from `@/components/ui/highlight` (`marker`, `brush`, `underline`, `circle`) |
 | User avatars and overlapping stacks | `Avatar`, `AvatarStack` from `@/components/ui/avatar` (`--avatar-size` scales everything) |
 | Chart / badge colors | `chartPalette` from `@/lib/chart-palette` |
 | Centered modal | `@/components/ui/dialog` |

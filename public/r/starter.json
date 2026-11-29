@@ -56,6 +56,7 @@
     "AustinTByrd/prometheus/empty",
     "AustinTByrd/prometheus/error",
     "AustinTByrd/prometheus/form",
+    "AustinTByrd/prometheus/highlight",
     "AustinTByrd/prometheus/data-display",
     "AustinTByrd/prometheus/badge",
     "AustinTByrd/prometheus/list",

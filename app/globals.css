@@ -213,6 +213,9 @@
   --primary-foreground: #fbf9f4;
   /* Switch on-track. Keep in sync with registry/ui switch cssVars. */
   --switch-checked: var(--primary);
+  /* Highlight draw-in timing. Keep in sync with registry/ui highlight cssVars. */
+  --highlight-duration: var(--duration-considered, 480ms);
+  --highlight-stagger: 110ms;
   --button-primary: #221f1c;
   --button-primary-gradient: linear-gradient(#3f3a34 0%, #221f1c 36.79% 60.86%, #2f2b27 100%);
   --button-primary-border: rgb(24 21 18 / 0.72);

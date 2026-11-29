@@ -136,7 +136,9 @@ export default function FoundationsPage() {
           <DocsProse>
             Long-form copy uses <code>prose</code>. It sets a 65-character
             measure, the base step, and Geist Serif titles. Paragraphs, lists,
-            links, and emphasis come with it.
+            links, and emphasis come with it. Pair with{" "}
+            <Link href="/component/highlight">Highlight</Link> when an editorial
+            phrase needs an inline SVG mark behind the text.
           </DocsProse>
           <FoundationsProse />
         </DocsSubsection>

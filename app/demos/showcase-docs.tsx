@@ -18,6 +18,7 @@ import {
   CheckboxItem,
 } from "@/components/ui/checkbox-group"
 import { Empty } from "@/components/ui/empty"
+import { Highlight } from "@/components/ui/highlight"
 import { Input } from "@/components/ui/input"
 import { List, ListItem } from "@/components/ui/list"
 import {
@@ -354,6 +355,18 @@ function TooltipCard() {
   )
 }
 
+function HighlightCard() {
+  return (
+    <ShowcaseCard href="/component/highlight" title="Highlight">
+      <p className="font-display max-w-52 text-center text-lg leading-snug text-foreground">
+        Mark <Highlight color="sand">key phrases</Highlight>,{" "}
+        <Highlight color="blue" variant="underline">underline</Highlight> notes,
+        or <Highlight color="sage" variant="circle">circle</Highlight> a word.
+      </p>
+    </ShowcaseCard>
+  )
+}
+
 export function ShowcaseBento() {
   return (
     <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
@@ -368,6 +381,7 @@ export function ShowcaseBento() {
       <InputCard />
       <EmptyCard />
       <TooltipCard />
+      <HighlightCard />
     </div>
   )
 }

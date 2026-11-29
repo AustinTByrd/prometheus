@@ -684,6 +684,35 @@
           "target": "components/ui/tabs.tsx"
         }
       ]
+    },
+    {
+      "name": "highlight",
+      "type": "registry:ui",
+      "title": "Highlight",
+      "description": "Inline SVG text highlights behind prose or display copy: marker, brush, underline, and circle variants. Isolated stacking keeps marks above parent backgrounds, clones cleanly across wrapped lines, and draws in while honoring reduced motion.",
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/prometheus/chart-palette",
+        "AustinTByrd/prometheus/motion",
+        "AustinTByrd/prometheus/theme"
+      ],
+      "cssVars": {
+        "light": {
+          "highlight-duration": "var(--duration-considered, 480ms)",
+          "highlight-stagger": "110ms"
+        },
+        "dark": {
+          "highlight-duration": "var(--duration-considered, 480ms)",
+          "highlight-stagger": "110ms"
+        }
+      },
+      "files": [
+        {
+          "path": "highlight.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/highlight.tsx"
+        }
+      ]
     }
   ]
 }
