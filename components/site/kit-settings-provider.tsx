@@ -138,11 +138,17 @@ export function KitSettingsProvider({
     window.localStorage.setItem(KIT_STORAGE_KEY, JSON.stringify(settings))
   }, [ready, settings])
 
+  const { setTheme } = useTheme()
+
   const update = React.useCallback(
     <K extends keyof KitSettings>(key: K, value: KitSettings[K]) => {
+      // Apply theme straight to next-themes. Relying only on the settings
+      // effect no-ops when the stored kit theme already equals the target but
+      // next-themes has drifted (storage events, system changes, HMR).
+      if (key === "theme") setTheme(value as KitSettings["theme"])
       setSettings((current) => ({ ...current, [key]: value }))
     },
-    []
+    [setTheme]
   )
 
   const value = React.useMemo(
