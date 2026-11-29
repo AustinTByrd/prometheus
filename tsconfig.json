@@ -113,6 +113,9 @@
       "@/components/ui/menu": [
         "./registry/ui/menu.tsx"
       ],
+      "@/components/ui/popover": [
+        "./registry/ui/popover.tsx"
+      ],
       "@/components/ui/slider": [
         "./registry/ui/slider.tsx"
       ],

@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 
+import { PopoverVsTooltipDemo } from "@/app/demos/popover-docs"
 import {
   TooltipContentDemo,
   TooltipDelayDemo,
@@ -32,6 +33,7 @@ const toc = [
   { id: "content", title: "Content" },
   { id: "surfaces", title: "On surfaces" },
   { id: "delay", title: "Delay and grouping" },
+  { id: "popover-vs-tooltip", title: "Popover vs Tooltip" },
   { id: "accessibility", title: "Accessibility" },
   { id: "composition", title: "Composition" },
   { id: "api", title: "API" },
@@ -148,6 +150,47 @@ export default function TooltipPage() {
           passes with none open. Keyboard focus skips the delay.
         </DocsProse>
         <TooltipDelayDemo />
+      </DocsSection>
+
+      <DocsSection id="popover-vs-tooltip" title="Popover vs Tooltip">
+        <DocsProse>
+          Tooltips stay strictly non-interactive: plain text and an optional
+          keyboard shortcut, never links, inputs, or copy buttons. When a
+          floating surface needs interactive actions, rich source metadata, or
+          touch access, use <Link href="/component/popover">Popover</Link> (or{" "}
+          <code>PopoverSourceChip</code> for inline hover-or-click previews).
+        </DocsProse>
+        <PopoverVsTooltipDemo />
+        <DocsTable
+          headers={["Criterion", "Tooltip", "Popover"]}
+          rows={[
+            [
+              "Interactive content",
+              "None — plain text and an optional shortcut only.",
+              "Links, copy actions, inputs, pickers, and preview cards.",
+            ],
+            [
+              "Trigger",
+              "Hover and keyboard focus.",
+              "Click / keyboard by default; optional openOnHover for preview chips.",
+            ],
+            [
+              "Focus",
+              "Never steals or receives focus.",
+              "Moves focus into the popup on click; stays off the card on hover.",
+            ],
+            [
+              "Touch devices",
+              "No hover fallback — never put required info here.",
+              "Tap to toggle, tap outside or Escape to dismiss.",
+            ],
+            [
+              "Reach for it when",
+              "Naming an icon button, showing a shortcut, or revealing clipped text.",
+              "Adding an anchored picker, quick filter, or AI source-chip preview card.",
+            ],
+          ]}
+        />
       </DocsSection>
 
       <DocsSection id="accessibility" title="Accessibility">

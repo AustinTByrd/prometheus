@@ -179,6 +179,7 @@
         "AustinTByrd/prometheus/dialog",
         "AustinTByrd/prometheus/select",
         "AustinTByrd/prometheus/menu",
+        "AustinTByrd/prometheus/popover",
         "AustinTByrd/prometheus/slider",
         "AustinTByrd/prometheus/tooltip",
         "AustinTByrd/prometheus/lightbox",
@@ -353,6 +354,7 @@
         "AustinTByrd/prometheus/dialog",
         "AustinTByrd/prometheus/select",
         "AustinTByrd/prometheus/menu",
+        "AustinTByrd/prometheus/popover",
         "AustinTByrd/prometheus/slider",
         "AustinTByrd/prometheus/tooltip",
         "AustinTByrd/prometheus/lightbox",
@@ -1279,6 +1281,31 @@
           "path": "registry/ui/menu.tsx",
           "type": "registry:ui",
           "target": "components/ui/menu.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "popover",
+      "title": "Popover",
+      "description": "Base UI popover that lifts two surface steps off its substrate, with Lisse smooth corners, hover-or-click source-chip preview cards, and anchored interactive panels.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "@lisse/react",
+        "@lisse/core"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/prometheus/elevated",
+        "AustinTByrd/prometheus/smooth-corners",
+        "AustinTByrd/prometheus/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/popover.tsx"
         }
       ],
       "type": "registry:ui"
