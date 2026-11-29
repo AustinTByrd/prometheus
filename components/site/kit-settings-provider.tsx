@@ -35,11 +35,6 @@ export function useKitSettings() {
 
 function applyKitDom(settings: KitSettings, resolvedTheme: string | undefined) {
   const root = document.documentElement
-  if (settings.palette === "paper") {
-    root.dataset.palette = "paper"
-  } else {
-    delete root.dataset.palette
-  }
   root.dataset.kitAccent = settings.accent
   root.dataset.kitHeading = settings.headingFont
   root.dataset.kitRadius = settings.radius
@@ -53,8 +48,7 @@ function applyKitDom(settings: KitSettings, resolvedTheme: string | undefined) {
   const mode = resolvedTheme === "dark" ? "dark" : "light"
   const accent = kitAccentValues[settings.accent][mode]
 
-  if (settings.accent === "umber") {
-    // Let the active theme/palette stylesheet own default accent tokens.
+  if (settings.accent === "ink") {
     root.style.removeProperty("--kit-accent")
     root.style.removeProperty("--primary")
     root.style.removeProperty("--ring")
@@ -66,7 +60,7 @@ function applyKitDom(settings: KitSettings, resolvedTheme: string | undefined) {
     root.style.removeProperty("--button-primary-border")
     root.style.removeProperty("--button-primary-gradient")
   } else {
-    const fg = mode === "dark" ? "#1C1918" : "#FEF1DF"
+    const fg = mode === "dark" ? "#1C1918" : "#FBF9F4"
     root.style.setProperty("--kit-accent", accent)
     root.style.setProperty("--primary", accent)
     root.style.setProperty("--ring", accent)
@@ -94,7 +88,6 @@ function KitDomSync({ settings }: { settings: KitSettings }) {
   React.useEffect(() => {
     return () => {
       const root = document.documentElement
-      delete root.dataset.palette
       delete root.dataset.kitAccent
       delete root.dataset.kitHeading
       delete root.dataset.kitRadius

@@ -23,7 +23,6 @@ import {
   kitHovers,
   kitIcons,
   kitOptionMeta,
-  kitPalettes,
   kitRadii,
   kitSizes,
   kitThemes,
@@ -38,7 +37,6 @@ const rows: {
   values: readonly KitSettings[MenuKey][]
 }[] = [
   { key: "theme", values: kitThemes },
-  { key: "palette", values: kitPalettes },
   { key: "accent", values: kitAccents },
   { key: "headingFont", values: kitHeadingFonts },
   { key: "radius", values: kitRadii },

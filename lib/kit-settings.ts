@@ -1,8 +1,7 @@
 export const REGISTRY_HOST = "https://prometheus-ui-rust.vercel.app"
 
 export const kitThemes = ["system", "light", "dark"] as const
-export const kitPalettes = ["default", "paper"] as const
-export const kitAccents = ["umber", "blue", "green", "violet"] as const
+export const kitAccents = ["ink", "blue", "green", "violet"] as const
 export const kitHeadingFonts = ["geist-serif", "geist", "inter"] as const
 export const kitRadii = ["sharp", "soft", "rounded"] as const
 export const kitSizes = ["default", "compact"] as const
@@ -11,7 +10,6 @@ export const kitHovers = ["fluid", "instant"] as const
 export const kitPrimitives = ["base-ui"] as const
 
 export type KitTheme = (typeof kitThemes)[number]
-export type KitPalette = (typeof kitPalettes)[number]
 export type KitAccent = (typeof kitAccents)[number]
 export type KitHeadingFont = (typeof kitHeadingFonts)[number]
 export type KitRadius = (typeof kitRadii)[number]
@@ -22,7 +20,6 @@ export type KitPrimitive = (typeof kitPrimitives)[number]
 
 export type KitSettings = {
   theme: KitTheme
-  palette: KitPalette
   accent: KitAccent
   headingFont: KitHeadingFont
   radius: KitRadius
@@ -34,8 +31,7 @@ export type KitSettings = {
 
 export const KIT_DEFAULTS: KitSettings = {
   theme: "system",
-  palette: "default",
-  accent: "umber",
+  accent: "ink",
   headingFont: "geist-serif",
   radius: "soft",
   size: "default",
@@ -51,14 +47,10 @@ export const kitOptionMeta = {
     label: "Theme",
     labels: { system: "System", light: "Light", dark: "Dark" },
   },
-  palette: {
-    label: "Palette",
-    labels: { default: "Default", paper: "Paper" },
-  },
   accent: {
     label: "Accent",
     labels: {
-      umber: "Umber",
+      ink: "Ink",
       blue: "Blue",
       green: "Green",
       violet: "Violet",
@@ -98,7 +90,7 @@ export const kitAccentValues: Record<
   KitAccent,
   { light: string; dark: string; label: string }
 > = {
-  umber: { light: "#73574A", dark: "#FEF1DF", label: "umber" },
+  ink: { light: "#2B2622", dark: "#FEF1DF", label: "ink" },
   blue: { light: "#3B6FE0", dark: "#6B97FF", label: "blue" },
   green: { light: "#3F6B3A", dark: "#8FA876", label: "green" },
   violet: { light: "#5B5DDF", dark: "#8B8DE8", label: "violet" },
@@ -140,7 +132,6 @@ export function settingsSummary(settings: KitSettings) {
     `${kitOptionMeta.size.labels[settings.size].toLowerCase()} size`,
     kitOptionMeta.icons.labels[settings.icons],
     `${kitOptionMeta.theme.labels[settings.theme].toLowerCase()} theme`,
-    ...(settings.palette === "paper" ? ["warm paper light palette"] : []),
     `${kitOptionMeta.accent.labels[settings.accent].toLowerCase()} accent`,
     kitOptionMeta.headingFont.labels[settings.headingFont],
     `${kitOptionMeta.hover.labels[settings.hover].toLowerCase()} hover`,
@@ -173,11 +164,6 @@ export function buildInstallPrompt(settings: KitSettings) {
         ? "light"
         : "dark"
 
-  const paletteNote =
-    settings.palette === "paper"
-      ? `\n- Light palette is warm paper-and-ink: add \`data-palette="paper"\` on \`<html>\` (ships with \`theme\`; dark mode stays unchanged).`
-      : ""
-
   return `Start a new React app with Prometheus: every component installed, every system wired, set to ${summary}.
 
 Run (shadcn CLI, Next.js template, asks nothing):
@@ -187,7 +173,7 @@ It creates the app in ./my-app; use the project's name instead. Then run npm run
 What it sets up:
 - Every component in components/ui (Base UI), with shared libs in lib (theme, motion, elevated, fluid-hover, typography, breakpoints, smooth-corners).
 - app/layout.tsx loads Geist (+ Geist Serif); headings use ${heading}. Set --radius to ${radius}.
-- components/providers.tsx (or PrometheusProvider in the root layout) holds the settings: next-themes (default ${themeDefault}), size="${settings.size}", shape="${kitRadiusToShape[settings.radius]}", and SurfaceProvider. Change a value there and every component follows.${paletteNote}
+- components/providers.tsx (or PrometheusProvider in the root layout) holds the settings: next-themes (default ${themeDefault}), size="${settings.size}", shape="${kitRadiusToShape[settings.radius]}", and SurfaceProvider. Change a value there and every component follows.
 - Accent is ${accent.label} (${accent.light} light / ${accent.dark} dark): set --primary, --ring, and related emphasis tokens so focus rings and accented details read it.
 - Control size step: ${settings.size}. Icons: ${icons}. Hover: ${hover}.
 - app/page.tsx: an AppShell (sidebar and top bar) around a home screen to replace.
@@ -208,8 +194,6 @@ export function parseKitSettings(value: unknown): KitSettings | null {
   const raw = value as Partial<KitSettings>
   const next: KitSettings = { ...KIT_DEFAULTS }
   if (kitThemes.includes(raw.theme as KitTheme)) next.theme = raw.theme as KitTheme
-  if (kitPalettes.includes(raw.palette as KitPalette))
-    next.palette = raw.palette as KitPalette
   if (kitAccents.includes(raw.accent as KitAccent))
     next.accent = raw.accent as KitAccent
   if (kitHeadingFonts.includes(raw.headingFont as KitHeadingFont))

@@ -11,7 +11,7 @@ import {
   FoundationsForegrounds,
   FoundationsPaperPreview,
   FoundationsPaperSwatches,
-  FoundationsPaperTokenDiff,
+  FoundationsPaperTokens,
   FoundationsProse,
   FoundationsRadius,
   FoundationsSpacing,
@@ -73,9 +73,10 @@ export default function FoundationsPage() {
       <DocsSection id="color" title="Color">
         <DocsProse>
           Use semantic utilities for their role. <code>text-foreground</code>{" "}
-          marks important text; <code>bg-primary</code> is the umber accent fill
-          — not a page surface. Prefer token classes over raw colors. Light and
-          dark swap the same names. Nested panels use the{" "}
+          marks important text; <code>bg-primary</code> is the emphasis fill —
+          not a page surface. Light mode ships a warm paper-and-ink palette by
+          default, and dark mode swaps the same token names onto warm charcoal
+          and cream. Nested panels use the{" "}
           <Link href="/component/elevated">surface ladder</Link>.
         </DocsProse>
         <FoundationsBackgrounds />
@@ -87,30 +88,27 @@ export default function FoundationsPage() {
           <DocsSubsection id="accent" title="Accent and boundaries">
             <FoundationsAccentBoundaries />
             <DocsProse>
-              Umber <code>--primary</code> is the fixed accent.{" "}
-              <code>--ring</code> follows it for focus. <code>--border</code>{" "}
-              and <code>--input</code> are subtle divisions. Use neutral fills
-              for ordinary actions; reserve primary for emphasis.
+              <code>--primary</code> is the fixed emphasis token (sumi ink in
+              light mode, warm cream in dark mode). <code>--ring</code> follows
+              it for focus. <code>--border</code> and <code>--input</code> are
+              subtle divisions. Use neutral fills for ordinary actions; reserve
+              primary for emphasis.
             </DocsProse>
           </DocsSubsection>
 
           <DocsSubsection id="paper-palette" title="Paper palette">
             <DocsProse>
-              An opt-in Kanso-inspired light mode preset ships with{" "}
-              <code>theme</code>. Default tokens stay unchanged; add{" "}
-              <code>data-palette=&quot;paper&quot;</code> on <code>&lt;html&gt;</code>{" "}
-              or a scoped container for warm archival paper surfaces, crisp sumi
-              ink foregrounds (AAA), and AA-verified muted copy. Dark mode stays
-              untouched.
+              Light mode defaults to a Kanso-inspired warm paper-and-ink
+              palette: archival paper surfaces (<code>#f5f2eb</code>), warm
+              ivory lifted cards (<code>#fdfcf8</code>), crisp sumi ink
+              foregrounds (<code>#1f1d1a</code>, 15.0:1 AAA), warm stone washes
+              and hairlines, and AA-verified muted copy (<code>#5f5950</code>,
+              6.2:1 AA). Dark mode keeps warm charcoal surfaces and cream
+              foregrounds.
             </DocsProse>
             <FoundationsPaperPreview />
             <FoundationsPaperSwatches />
-            <FoundationsPaperTokenDiff />
-            <CodeBlock>{`<!-- App-wide opt-in (light mode only; dark mode stays unchanged) -->
-<html data-palette="paper">
-
-<!-- Or scoped to a single preview region -->
-<section data-palette="paper">…</section>`}</CodeBlock>
+            <FoundationsPaperTokens />
           </DocsSubsection>
         </div>
       </DocsSection>
