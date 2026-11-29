@@ -472,10 +472,48 @@
   .prose :where(p, ul, ol) {
     text-wrap: pretty;
   }
+  /* Body link. Keep in sync with registry/lib (typography) css. */
+  .link-body,
+  .link-body-scope :where(a),
   .prose :where(a) {
+    color: inherit;
     text-decoration-line: underline;
-    text-decoration-color: color-mix(in oklab, var(--foreground) 40%, transparent);
-    text-underline-offset: 0.15em;
+    text-decoration-color: color-mix(in oklab, var(--foreground) 32%, transparent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 2px;
+    word-break: break-word;
+  }
+  .link-body:hover,
+  .link-body-scope :where(a):hover,
+  .prose :where(a):hover {
+    color: var(--foreground);
+  }
+  /* Marker highlight. Set --highlight to change the color. Keep in sync with
+     registry/lib (typography) css. Three translucent layers: the body, and a
+     cap at each end that overlaps it, so the start and end read darker like a
+     marker stroke. clone repeats this on every wrapped line. */
+  .highlight,
+  .highlight-scope :where(mark),
+  .prose :where(mark) {
+    --_highlight: color-mix(
+      in oklab,
+      var(--highlight, oklch(0.88 0.17 95)) 38%,
+      transparent
+    );
+    color: inherit;
+    margin-inline: -0.3em;
+    padding-inline: 0.3em;
+    border-radius: 0.35em 0.2em 0.3em 0.25em;
+    background-color: transparent;
+    background-image:
+      linear-gradient(var(--_highlight), var(--_highlight)),
+      linear-gradient(var(--_highlight), var(--_highlight)),
+      linear-gradient(var(--_highlight), var(--_highlight));
+    background-repeat: no-repeat;
+    background-size: 100% 100%, 0.55em 100%, 0.55em 100%;
+    background-position: 0 0, 0 0, 100% 0;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
   .prose :where(strong) {
     font-weight: 500;
