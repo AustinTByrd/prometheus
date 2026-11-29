@@ -157,6 +157,9 @@
       ],
       "@/components/ui/tabs": [
         "./registry/ui/tabs.tsx"
+      ],
+      "@/components/ui/highlight": [
+        "./registry/ui/highlight.tsx"
       ]
     }
   },

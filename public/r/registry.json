@@ -188,6 +188,7 @@
         "AustinTByrd/prometheus/empty",
         "AustinTByrd/prometheus/error",
         "AustinTByrd/prometheus/form",
+        "AustinTByrd/prometheus/highlight",
         "AustinTByrd/prometheus/data-display",
         "AustinTByrd/prometheus/badge",
         "AustinTByrd/prometheus/list",
@@ -360,6 +361,7 @@
         "AustinTByrd/prometheus/empty",
         "AustinTByrd/prometheus/error",
         "AustinTByrd/prometheus/form",
+        "AustinTByrd/prometheus/highlight",
         "AustinTByrd/prometheus/data-display",
         "AustinTByrd/prometheus/badge",
         "AustinTByrd/prometheus/list",
@@ -1562,6 +1564,35 @@
           "target": "components/ui/tabs.tsx"
         }
       ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "highlight",
+      "title": "Highlight",
+      "description": "Inline SVG text highlights behind prose or display copy: marker, brush, underline, and circle variants. Isolated stacking keeps marks above parent backgrounds, clones cleanly across wrapped lines, and draws in while honoring reduced motion.",
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/prometheus/chart-palette",
+        "AustinTByrd/prometheus/motion",
+        "AustinTByrd/prometheus/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/highlight.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/highlight.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "highlight-duration": "var(--duration-considered, 480ms)",
+          "highlight-stagger": "110ms"
+        },
+        "dark": {
+          "highlight-duration": "var(--duration-considered, 480ms)",
+          "highlight-stagger": "110ms"
+        }
+      },
       "type": "registry:ui"
     },
     {
