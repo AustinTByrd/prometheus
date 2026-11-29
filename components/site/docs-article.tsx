@@ -121,7 +121,7 @@ export function DocsExample({
 
 export function DocsProse({ children }: { children: ReactNode }) {
   return (
-    <p className="text-base text-foreground/80">{children}</p>
+    <p className="link-body-scope highlight-scope text-base text-foreground/80">{children}</p>
   )
 }
 
