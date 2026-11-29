@@ -343,12 +343,13 @@
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
-      "description": "Base UI drawer that lifts on the same surface ladder as Dialog, with Lisse smooth corners on the free edge.",
+      "description": "Base UI drawer that lifts on the same surface ladder as Dialog, with Lisse smooth corners on the free edge and a cursor-following swipe handle.",
       "dependencies": [
         "@lisse/react",
         "@lisse/core"
       ],
       "registryDependencies": [
+        "AustinTByrd/prometheus/drag-handle",
         "AustinTByrd/prometheus/elevated",
         "AustinTByrd/prometheus/smooth-corners",
         "AustinTByrd/prometheus/typography",
@@ -366,7 +367,7 @@
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
-      "description": "Base UI sheet that lifts four surface steps off its substrate, inset 8px from the window edge with Lisse smooth corners all round.",
+      "description": "Base UI sheet that lifts four surface steps off its substrate, inset 8px from the window edge with Lisse smooth corners all round and an optional cursor-following drag handle for resizing or dismissing.",
       "dependencies": [
         "@lisse/react",
         "@lisse/core",
@@ -374,6 +375,7 @@
       ],
       "registryDependencies": [
         "AustinTByrd/prometheus/button",
+        "AustinTByrd/prometheus/drag-handle",
         "AustinTByrd/prometheus/elevated",
         "AustinTByrd/prometheus/smooth-corners",
         "AustinTByrd/prometheus/typography",
@@ -428,6 +430,7 @@
         "AustinTByrd/prometheus/button",
         "AustinTByrd/prometheus/sheet",
         "AustinTByrd/prometheus/prometheus-provider",
+        "AustinTByrd/prometheus/drag-handle",
         "AustinTByrd/prometheus/fluid-hover",
         "AustinTByrd/prometheus/theme"
       ],

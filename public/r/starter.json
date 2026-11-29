@@ -23,6 +23,7 @@
     "AustinTByrd/prometheus/breakpoints",
     "AustinTByrd/prometheus/smooth-corners",
     "AustinTByrd/prometheus/elevated",
+    "AustinTByrd/prometheus/drag-handle",
     "AustinTByrd/prometheus/fluid-hover",
     "AustinTByrd/prometheus/springs",
     "AustinTByrd/prometheus/omit",

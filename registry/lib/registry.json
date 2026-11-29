@@ -376,6 +376,24 @@
       ]
     },
     {
+      "name": "drag-handle",
+      "type": "registry:lib",
+      "title": "Drag Handle",
+      "description": "Pointer-following grip indicator for resize rails and sheet or drawer edges. Clamps smoothly along the track on hover and drag, falls back to a centered grip on touch/coarse pointers and keyboard focus, and respects reduced motion.",
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/prometheus/motion",
+        "AustinTByrd/prometheus/theme"
+      ],
+      "files": [
+        {
+          "path": "drag-handle.tsx",
+          "type": "registry:lib",
+          "target": "lib/drag-handle.tsx"
+        }
+      ]
+    },
+    {
       "name": "springs",
       "type": "registry:lib",
       "title": "Springs",
