@@ -26,9 +26,9 @@ const DARK_HEX = [
 ] as const
 
 const LIGHT_HEX = [
-  "#F7F6F2",
-  "#FBFBF9",
-  "#FFFFFF",
+  "#F5F2EB",
+  "#FAF8F3",
+  "#FDFCF8",
   "#FFFFFF",
   "#FFFFFF",
   "#FFFFFF",
