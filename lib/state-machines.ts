@@ -759,6 +759,94 @@ export const machines: Machine[] = [
       { from: "split", to: "merged", event: "JUMP", detail: "A change over 480px, or reduced motion, lands without the lean." },
     ],
   },
+  {
+    id: "accordion",
+    title: "Accordion disclosure",
+    summary:
+      "Each item opens smoothly to its measured height, closes on toggle or sibling open in single mode, and keeps closed answers searchable with hidden=\"until-found\" so browser ⌘F expands a match on the spot.",
+    source: "registry/ui/accordion.tsx",
+    drivenBy:
+      "Base UI Accordion, hidden=\"until-found\" + beforematch, --accordion-panel-height, and prefers-reduced-motion",
+    slugs: ["accordion", "faq"],
+    initial: "closed",
+    states: [
+      {
+        id: "closed",
+        label: "Closed",
+        detail:
+          "Panel stays in the DOM with hidden=\"until-found\" and height 0. Text stays searchable by browser find-in-page.",
+        at: [0, 0],
+      },
+      {
+        id: "opening",
+        label: "Opening",
+        detail:
+          "Height expands from 0 to --accordion-panel-height over 220ms ease-enter while the indicator rotates.",
+        at: [1, 0],
+      },
+      {
+        id: "open",
+        label: "Open",
+        detail:
+          "data-open and aria-expanded=\"true\". Panel sits at natural height and receives focus normally.",
+        at: [2, 0],
+      },
+      {
+        id: "closing",
+        label: "Closing",
+        detail:
+          "Height returns to 0 over 220ms ease-enter before hidden=\"until-found\" is restored.",
+        at: [1, 1],
+      },
+    ],
+    transitions: [
+      {
+        from: "closed",
+        to: "opening",
+        event: "TOGGLE",
+        detail: "Trigger click, Enter, or Space.",
+      },
+      {
+        from: "closed",
+        to: "open",
+        event: "BEFOREMATCH",
+        detail:
+          "Browser ⌘F matched text inside the collapsed panel. Opens immediately with transition-duration: 0s so the scroll target lands cleanly.",
+      },
+      {
+        from: "opening",
+        to: "open",
+        event: "TRANSITION_END",
+        detail: "Height transition settles.",
+        after: 220,
+      },
+      {
+        from: "opening",
+        to: "closing",
+        event: "TOGGLE",
+        detail: "Closed mid-flight, or another item opened in single mode.",
+      },
+      {
+        from: "open",
+        to: "closing",
+        event: "TOGGLE",
+        detail: "Trigger click, Enter, Space, or a sibling item opening when multiple is false.",
+      },
+      {
+        from: "closing",
+        to: "closed",
+        event: "TRANSITION_END",
+        detail: "Height reaches 0 and hidden=\"until-found\" returns.",
+        after: 220,
+      },
+      {
+        from: "closing",
+        to: "opening",
+        event: "TOGGLE",
+        detail: "Re-opened before the close finishes.",
+      },
+    ],
+  },
 ]
 
 export function getMachine(id: string) {

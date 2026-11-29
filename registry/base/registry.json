@@ -197,6 +197,8 @@
         "AustinTByrd/prometheus/badge",
         "AustinTByrd/prometheus/list",
         "AustinTByrd/prometheus/tabs",
+        "AustinTByrd/prometheus/accordion",
+        "AustinTByrd/prometheus/faq",
         "AustinTByrd/prometheus/agent",
         "AustinTByrd/prometheus/changelog"
       ],
@@ -373,6 +375,8 @@
         "AustinTByrd/prometheus/badge",
         "AustinTByrd/prometheus/list",
         "AustinTByrd/prometheus/tabs",
+        "AustinTByrd/prometheus/accordion",
+        "AustinTByrd/prometheus/faq",
         "AustinTByrd/prometheus/agent",
         "AustinTByrd/prometheus/changelog"
       ],

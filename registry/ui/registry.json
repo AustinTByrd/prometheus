@@ -696,6 +696,50 @@
       ]
     },
     {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Base UI accordion on Prometheus tokens with single or multi-expand, smooth height and indicator motion, reduced-motion snap, keyboard navigation, and hidden=\"until-found\" enabled by default so browser find-in-page opens matching answers.",
+      "dependencies": [
+        "@base-ui/react",
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/prometheus/elevated",
+        "AustinTByrd/prometheus/theme"
+      ],
+      "files": [
+        {
+          "path": "accordion.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/accordion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "faq",
+      "type": "registry:ui",
+      "title": "FAQ",
+      "description": "Composable Q/A FAQ block built on Prometheus Accordion with hairline/contained/separated framing, category tabs or grouped sections, and find-in-page support via hidden=\"until-found\".",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/prometheus/accordion",
+        "AustinTByrd/prometheus/elevated",
+        "AustinTByrd/prometheus/tabs",
+        "AustinTByrd/prometheus/typography",
+        "AustinTByrd/prometheus/theme"
+      ],
+      "files": [
+        {
+          "path": "faq.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/faq.tsx"
+        }
+      ]
+    },
+    {
       "name": "highlight",
       "type": "registry:ui",
       "title": "Highlight",

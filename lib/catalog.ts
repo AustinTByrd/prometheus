@@ -31,6 +31,8 @@ export const dedicatedSlugs = new Set([
   "smooth-corners",
   "motion",
   "fluid-hover",
+  "accordion",
+  "faq",
   "list",
   "button",
   "toggle-button",
@@ -113,6 +115,13 @@ export const catalog: CatalogItem[] = [
     category: "System",
   },
   {
+    slug: "accordion",
+    title: "Accordion",
+    description:
+      "Base UI accordion with single or multi-expand, smooth height and indicator motion, keyboard navigation, and hidden=\"until-found\" enabled by default so browser find-in-page opens matching answers.",
+    category: "Components",
+  },
+  {
     slug: "button",
     title: "Button",
     description:
@@ -159,6 +168,13 @@ export const catalog: CatalogItem[] = [
     title: "Error",
     description:
       "Error state with an icon slot, a title, one sentence, and actions.",
+    category: "Components",
+  },
+  {
+    slug: "faq",
+    title: "FAQ",
+    description:
+      "Composable Q/A FAQ block built on Accordion with hairline, contained, and separated framing, category tabs or grouped sections, and find-in-page expansion.",
     category: "Components",
   },
   {
