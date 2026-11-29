@@ -495,6 +495,7 @@ export function PopoverSourceChipDemo() {
                         )}
                       </Button>
                       <Button
+                        nativeButton={false}
                         render={
                           <a
                             href={payload.href}
@@ -741,6 +742,7 @@ export function PopoverVsTooltipDemo() {
                           )}
                         </Button>
                         <Button
+                          nativeButton={false}
                           render={<a href="#surfaces" />}
                           size="xs"
                           variant="link"
