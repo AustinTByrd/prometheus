@@ -12,6 +12,7 @@ import {
   DocsSection,
   DocsTable,
 } from "@/components/site/docs-article"
+import { MachineSections, statesToc } from "@/components/site/machine-sections"
 import { getCatalogItem } from "@/lib/catalog"
 
 export const metadata: Metadata = {
@@ -34,7 +35,7 @@ export default function TabsPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={toc}>
+    <DocsArticle lede={item.description} title={item.title} toc={[...toc, ...statesToc("tabs")]}>
       <DocsSection id="default" title="Default">
         <DocsProse>
           The selected tab wears the default Button surface and tactile shadow
@@ -113,6 +114,7 @@ export default function TabsPage() {
           ]}
         />
       </DocsSection>
+      <MachineSections slug="tabs" />
     </DocsArticle>
   )
 }

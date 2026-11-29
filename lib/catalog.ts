@@ -31,6 +31,8 @@ export const dedicatedSlugs = new Set([
   "smooth-corners",
   "motion",
   "fluid-hover",
+  "accordion",
+  "faq",
   "list",
   "button",
   "toggle-button",
@@ -46,10 +48,12 @@ export const dedicatedSlugs = new Set([
   "empty",
   "error",
   "form",
+  "highlight",
   "tooltip",
   "toast",
   "lightbox",
   "menu",
+  "popover",
   "slider",
   "tabs",
   "bar-chart",
@@ -57,6 +61,7 @@ export const dedicatedSlugs = new Set([
   "badge",
   "avatar",
   "data-foundations",
+  "sheet",
   "sidebar",
 ])
 
@@ -111,6 +116,13 @@ export const catalog: CatalogItem[] = [
     category: "System",
   },
   {
+    slug: "accordion",
+    title: "Accordion",
+    description:
+      "Base UI accordion with single or multi-expand, smooth height and indicator motion, keyboard navigation, and hidden=\"until-found\" enabled by default so browser find-in-page opens matching answers.",
+    category: "Components",
+  },
+  {
     slug: "button",
     title: "Button",
     description:
@@ -149,7 +161,7 @@ export const catalog: CatalogItem[] = [
     slug: "empty",
     title: "Empty",
     description:
-      "Empty state with an icon slot, a title, one sentence, and actions.",
+      "Static empty views and composable fix-flow takeovers that move from idle through loading, syncing, and success into the revealed content.",
     category: "Components",
   },
   {
@@ -160,10 +172,24 @@ export const catalog: CatalogItem[] = [
     category: "Components",
   },
   {
+    slug: "faq",
+    title: "FAQ",
+    description:
+      "Composable Q/A FAQ block built on Accordion with hairline, contained, and separated framing, category tabs or grouped sections, and find-in-page expansion.",
+    category: "Components",
+  },
+  {
     slug: "form",
     title: "Form",
     description:
       "react-hook-form and zod. Field errors, a root error, and a submit button that shows Spinner while pending.",
+    category: "Components",
+  },
+  {
+    slug: "highlight",
+    title: "Highlight",
+    description:
+      "Inline SVG text highlights behind prose or display copy: marker, brush, underline, and circle variants. Isolated stacking keeps marks above parent backgrounds, wraps across lines, and draws in while respecting reduced motion.",
     category: "Components",
   },
   {
@@ -195,6 +221,13 @@ export const catalog: CatalogItem[] = [
     category: "Components",
   },
   {
+    slug: "popover",
+    title: "Popover",
+    description:
+      "Base UI popover that lifts two surface steps off its substrate, with Lisse smooth corners, hover-or-click source-chip preview cards, and anchored interactive panels.",
+    category: "Components",
+  },
+  {
     slug: "radio-group",
     title: "Radio group",
     description:
@@ -212,7 +245,7 @@ export const catalog: CatalogItem[] = [
     slug: "sheet",
     title: "Sheet",
     description:
-      "Base UI sheet that lifts four surface steps off its substrate, inset 8px from the window edge with smooth corners all round.",
+      "Base UI sheet that lifts four surface steps off its substrate, inset 8px from the window edge with smooth corners all round and an optional cursor-following drag handle.",
     category: "Components",
   },
   {

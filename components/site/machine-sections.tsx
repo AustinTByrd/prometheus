@@ -15,22 +15,30 @@ export function MachineSections({ slug }: { slug: string }) {
   return (
     <DocsSection id="states" title="States">
       <DocsProse>
-        The states this component moves through, and the events that move it.
-        The full set is on <Link href="/state-machines">State machines</Link>.
+        Inspect any state, its DOM and ARIA attributes, and the events that move
+        between them. The full inventory is on{" "}
+        <Link href="/state-machines">State machines</Link>.
       </DocsProse>
-      {found.map((machine) =>
-        found.length > 1 ? (
+      {found.map((machine) => {
+        const meta = (
+          <p className="text-xs text-muted-foreground">
+            Source: <code>{machine.source}</code> · Driven by {machine.drivenBy}.
+          </p>
+        )
+        return found.length > 1 ? (
           <DocsSubsection id={`states-${machine.id}`} key={machine.id} title={machine.title}>
             <DocsProse>{machine.summary}</DocsProse>
             <MachineDemo id={machine.id} slug={slug} />
+            {meta}
           </DocsSubsection>
         ) : (
           <div className="flex flex-col gap-4" key={machine.id}>
             <DocsProse>{machine.summary}</DocsProse>
             <MachineDemo id={machine.id} slug={slug} />
+            {meta}
           </div>
         )
-      )}
+      })}
     </DocsSection>
   )
 }

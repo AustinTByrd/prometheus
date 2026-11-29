@@ -2,14 +2,15 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "theme",
   "title": "Theme",
-  "description": "Portable Prometheus extension tokens derived from the host theme. Ships --hover / --hover-light / --active / --selected and Tailwind color bridges so Fluid Hover, Slider fills, and controls work without this app’s globals.css. Depends on motion.",
+  "description": "Portable Prometheus extension tokens derived from the host theme. Ships --hover / --hover-light / --active / --selected and Tailwind color bridges so Fluid Hover, Slider fills, and controls work without this app’s globals.css. Depends on motion and concentric-radius.",
   "registryDependencies": [
-    "AustinTByrd/prometheus/motion"
+    "AustinTByrd/prometheus/motion",
+    "AustinTByrd/prometheus/concentric-radius"
   ],
   "files": [
     {
       "path": "registry/lib/theme.ts",
-      "content": "/**\n * Portable Prometheus theme extensions.\n *\n * Values live in this item’s `cssVars` (installed into the consumer CSS).\n * `--hover` / `--hover-light` derive from the host `--foreground` so Fluid Hover\n * and controls adopt the consumer palette without this app’s globals.css.\n */\nexport const themeTokens = {\n  hover: \"bg-hover\",\n  hoverLight: \"bg-hover-light\",\n  active: \"bg-active\",\n  selected: \"bg-selected\",\n} as const\n",
+      "content": "// @prometheus 0.2.0\n\n/**\n * Portable Prometheus theme extensions.\n *\n * Values live in this item’s `cssVars` (installed into the consumer CSS).\n * `--hover` / `--hover-light` derive from the host `--foreground` so Fluid Hover\n * and controls adopt the consumer palette without this app’s globals.css.\n */\nexport const themeTokens = {\n  hover: \"bg-hover\",\n  hoverLight: \"bg-hover-light\",\n  active: \"bg-active\",\n  selected: \"bg-selected\",\n} as const\n",
       "type": "registry:lib",
       "target": "lib/theme.ts"
     }
