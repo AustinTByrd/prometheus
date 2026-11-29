@@ -8,6 +8,7 @@ import {
   DocsSection,
   DocsTable,
 } from "@/components/site/docs-article"
+import { MachineSections, statesToc } from "@/components/site/machine-sections"
 import { getCatalogItem } from "@/lib/catalog"
 
 export const metadata: Metadata = {
@@ -27,7 +28,7 @@ export default function RadioGroupPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={toc}>
+    <DocsArticle lede={item.description} title={item.title} toc={[...toc, ...statesToc("radio-group")]}>
       <DocsSection id="usage" title="Usage">
         <DocsProse>
           A muted fill glides to the selected row. The control fills with
@@ -56,6 +57,7 @@ export default function RadioGroupPage() {
           <code>value</code> when the group is value-controlled.
         </DocsProse>
       </DocsSection>
+      <MachineSections slug="radio-group" />
     </DocsArticle>
   )
 }

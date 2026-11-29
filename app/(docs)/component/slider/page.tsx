@@ -19,6 +19,7 @@ import {
   DocsSection,
   DocsTable,
 } from "@/components/site/docs-article"
+import { MachineSections, statesToc } from "@/components/site/machine-sections"
 import { getCatalogItem } from "@/lib/catalog"
 
 export const metadata: Metadata = {
@@ -51,7 +52,7 @@ export default function SliderPage() {
     <DocsArticle
       lede="One slider, two ladder steps: the default step's pip/scrubber design, and the compact step's dense design with track fill, range mode, and value display."
       title={item.title}
-      toc={toc}
+      toc={[...toc, ...statesToc("slider")]}
     >
       <DocsSection id="compact" title="Compact">
         <DocsProse>
@@ -176,6 +177,7 @@ export default function SliderPage() {
           ]}
         />
       </DocsSection>
+      <MachineSections slug="slider" />
     </DocsArticle>
   )
 }
