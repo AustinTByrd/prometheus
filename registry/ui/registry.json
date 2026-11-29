@@ -656,6 +656,32 @@
           "target": "components/ui/tabs.tsx"
         }
       ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Composable elevated Card primitives and layout blocks: macOS history-deck CardStack with configurable depth and spring fan-out, plus CardGrid, CardBento, CardSplit, and CardMetric.",
+      "dependencies": [
+        "@heroicons/react",
+        "class-variance-authority",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/prometheus/button",
+        "AustinTByrd/prometheus/elevated",
+        "AustinTByrd/prometheus/smooth-corners",
+        "AustinTByrd/prometheus/springs",
+        "AustinTByrd/prometheus/theme"
+      ],
+      "files": [
+        {
+          "path": "card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/card.tsx"
+        }
+      ]
     }
   ]
 }
