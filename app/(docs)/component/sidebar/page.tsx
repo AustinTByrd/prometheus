@@ -36,11 +36,14 @@ export default function SidebarPage() {
       <DocsSection id="resize" title="Resize">
         <DocsProse>
           Set <code>resize</code> on <code>SidebarProvider</code> and the{" "}
-          <code>SidebarRail</code> on the sidebar edge becomes a drag handle. A
-          click still toggles the sidebar. A drag past 3px resizes it, and width
-          transitions turn off until you let go so the edge stays under the
-          pointer. Drag the edge in the demo, let go, and do it again: the chart
-          above the content draws every width you settled on.
+          <code>SidebarRail</code> on the sidebar edge becomes a drag handle.
+          Hovering the edge reveals a grip pill that glides along the rail under
+          the pointer, clamped inside the edge bounds. On touch and coarse
+          pointers the grip stays centered and visible; with keyboard focus, use{" "}
+          <code>ArrowLeft</code> / <code>ArrowRight</code> (<code>Shift</code>{" "}
+          for 8px steps), <code>Home</code>, <code>End</code>, or{" "}
+          <code>Enter</code> to toggle. A click still toggles the sidebar, a
+          drag past 3px resizes it, and width transitions pause until release.
         </DocsProse>
         <SidebarResizeDemo />
       </DocsSection>

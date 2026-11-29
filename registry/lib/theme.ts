@@ -1,3 +1,5 @@
+// @prometheus 0.2.0
+
 /**
  * Portable Prometheus theme extensions.
  *

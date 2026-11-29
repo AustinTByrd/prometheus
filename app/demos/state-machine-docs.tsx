@@ -5,6 +5,7 @@ import {
   AtSymbolIcon,
   Bars3Icon,
   BriefcaseIcon,
+  CalendarDaysIcon,
   CheckIcon,
   ClockIcon,
   CurrencyDollarIcon,
@@ -12,6 +13,7 @@ import {
   HomeIcon,
   InboxIcon as InboxSolidIcon,
   Cog6ToothIcon,
+  SparklesIcon,
   StarIcon,
 } from "@heroicons/react/16/solid"
 import { ExclamationCircleIcon, InboxIcon } from "@heroicons/react/24/outline"
@@ -41,7 +43,19 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@/components/ui/drawer"
-import { Empty } from "@/components/ui/empty"
+import {
+  Empty,
+  EmptyState,
+  EmptyStateAction,
+  EmptyStateActions,
+  EmptyStateBridge,
+  EmptyStateContent,
+  EmptyStateDescription,
+  EmptyStateHeader,
+  EmptyStateStage,
+  EmptyStateTitle,
+  type EmptyStateStatus,
+} from "@/components/ui/empty"
 import { ErrorState } from "@/components/ui/error"
 import { Field, FieldLabel } from "@/components/ui/field"
 import {
@@ -1874,6 +1888,8 @@ export function MachineDemo({ id, slug }: { id: string; slug?: string }) {
       return <FormDemo machine={machine} />
     case "reveal":
       return <RevealDemo machine={machine} />
+    case "empty-fix-flow":
+      return <EmptyFixFlowMachineDemo machine={machine} />
     case "data-view":
       return <DataViewDemo machine={machine} />
     case "column-split":
@@ -1881,4 +1897,85 @@ export function MachineDemo({ id, slug }: { id: string; slug?: string }) {
     default:
       return null
   }
+}
+
+const EMPTY_MACHINE_COPY: Record<
+  Exclude<EmptyStateStatus, "revealed">,
+  { title: string; description: string }
+> = {
+  idle: {
+    title: "Connect your calendar",
+    description: "Meetings appear here once synced.",
+  },
+  loading: {
+    title: "Connect your calendar",
+    description: "Meetings appear here once synced.",
+  },
+  syncing: {
+    title: "Syncing your calendar",
+    description: "Fetching upcoming meetings.",
+  },
+  success: {
+    title: "Calendar synced",
+    description: "Your meetings are ready.",
+  },
+}
+
+function EmptyFixFlowMachineDemo({ machine }: { machine: Machine }) {
+  const { state, last, send, take, reset } = useMachine(machine)
+  const status = state as EmptyStateStatus
+  const copy =
+    status === "revealed" ? EMPTY_MACHINE_COPY.success : EMPTY_MACHINE_COPY[status]
+
+  return (
+    <StateMachineView
+      last={last}
+      machine={machine}
+      onReset={reset}
+      onTake={take}
+      state={state}
+    >
+      <div className="w-full max-w-sm">
+        <EmptyState className="min-h-56" status={status}>
+          <EmptyStateStage className="min-h-56 px-4 py-6">
+            <EmptyStateBridge
+              from={<CalendarDaysIcon />}
+              to={<SparklesIcon />}
+            />
+            <EmptyStateHeader>
+              <EmptyStateTitle render={<h3 />}>{copy.title}</EmptyStateTitle>
+              <EmptyStateDescription>{copy.description}</EmptyStateDescription>
+            </EmptyStateHeader>
+            <EmptyStateActions>
+              <EmptyStateAction
+                loadingLabel="Connecting calendar"
+                onClick={() => send("START")}
+                size="sm"
+              >
+                Connect calendar
+              </EmptyStateAction>
+            </EmptyStateActions>
+          </EmptyStateStage>
+          <EmptyStateContent className="flex min-h-56 flex-col justify-center gap-2 px-4 py-6 text-sm">
+            <div className="flex items-center justify-between border-b border-border pb-2">
+              <span className="font-medium text-foreground">Design system review</span>
+              <span className="text-muted-foreground">2:00 PM</span>
+            </div>
+            <div className="flex items-center justify-between pb-2">
+              <span className="font-medium text-foreground">Registry tokens sync</span>
+              <span className="text-muted-foreground">4:30 PM</span>
+            </div>
+            <Button
+              className="self-start"
+              onClick={() => send("RESET")}
+              size="xs"
+              variant="ghost"
+            >
+              Reset
+            </Button>
+          </EmptyStateContent>
+        </EmptyState>
+      </div>
+    </StateMachineView>
+  )
 }
