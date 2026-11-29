@@ -1,6 +1,6 @@
 "use client"
 
-import type { ReactNode } from "react"
+import { Children, type ReactNode } from "react"
 
 import { CodeBlock } from "@/components/site/code-block"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -80,6 +80,36 @@ export function PlaygroundRow({
         </span>
       ) : null}
       {children}
+    </div>
+  )
+}
+
+/**
+ * Lays several option groups out in one wrapping row with a hairline between
+ * neighbours that share a line. Each group carries its own leading divider and
+ * the list is pulled left by the same amount, so the divider of whichever group
+ * starts a line lands outside the clipped wrapper instead of dangling.
+ */
+export function PlaygroundGroups({
+  children,
+  className,
+}: {
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <div className={cn("-m-1 min-w-0 flex-1 overflow-hidden p-1", className)}>
+      <div className="-ml-2 flex flex-wrap items-center gap-x-2 gap-y-3">
+        {Children.toArray(children).map((child, index) => (
+          <div className="relative flex items-center pl-2" key={index}>
+            <span
+              aria-hidden="true"
+              className="absolute top-1/2 left-0 h-4 w-px -translate-y-1/2 bg-border"
+            />
+            {child}
+          </div>
+        ))}
+      </div>
     </div>
   )
 }

@@ -6,6 +6,7 @@ import { MagnifyingGlassIcon } from "@heroicons/react/16/solid"
 
 import {
   PlaygroundFigure,
+  PlaygroundGroups,
   PlaygroundOptions,
   PlaygroundRow,
   PlaygroundStage,
@@ -239,28 +240,30 @@ export function FaqPlaygroundDemo() {
           </FaqFooter>
         </Faq>
       </PlaygroundStage>
-      <PlaygroundRow className="flex-wrap">
-        <PlaygroundOptions
-          className="w-auto"
-          label="Variant"
-          onValueChange={setVariant}
-          options={VARIANTS}
-          value={variant}
-        />
-        <PlaygroundOptions
-          className="w-auto"
-          label="Expand"
-          onValueChange={setMode}
-          options={MODES}
-          value={mode}
-        />
-        <PlaygroundOptions
-          className="w-auto"
-          label="Indicator"
-          onValueChange={setIndicator}
-          options={INDICATORS}
-          value={indicator}
-        />
+      <PlaygroundRow>
+        <PlaygroundGroups>
+          <PlaygroundOptions
+            className="w-auto"
+            label="Variant"
+            onValueChange={setVariant}
+            options={VARIANTS}
+            value={variant}
+          />
+          <PlaygroundOptions
+            className="w-auto"
+            label="Expand"
+            onValueChange={setMode}
+            options={MODES}
+            value={mode}
+          />
+          <PlaygroundOptions
+            className="w-auto"
+            label="Indicator"
+            onValueChange={setIndicator}
+            options={INDICATORS}
+            value={indicator}
+          />
+        </PlaygroundGroups>
       </PlaygroundRow>
     </PlaygroundFigure>
   )
