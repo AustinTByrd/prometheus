@@ -60,6 +60,7 @@ export const dedicatedSlugs = new Set([
   "line-chart",
   "badge",
   "avatar",
+  "card",
   "data-foundations",
   "sheet",
   "sidebar",
@@ -127,6 +128,13 @@ export const catalog: CatalogItem[] = [
     title: "Button",
     description:
       "Base UI button on Prometheus tokens: an elevated default plus five fallback variants, control-height sizes, inline icons, and the shared focus ring.",
+    category: "Components",
+  },
+  {
+    slug: "card",
+    title: "Card",
+    description:
+      "Composable elevated Card primitives and layout blocks: a macOS history-deck CardStack with configurable depth, cycling, and spring fan-out, plus CardGrid, CardBento, CardSplit, and CardMetric.",
     category: "Components",
   },
   {

@@ -173,6 +173,9 @@
       "@/components/ui/avatar": [
         "./registry/ui/avatar.tsx"
       ],
+      "@/components/ui/card": [
+        "./registry/ui/card.tsx"
+      ],
       "@/components/ui/tabs": [
         "./registry/ui/tabs.tsx"
       ],

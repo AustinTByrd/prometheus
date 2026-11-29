@@ -42,6 +42,7 @@ Bare names like `button` mean official shadcn. Prometheus items use `AustinTByrd
 | Soft pastel labels | `Badge` from `@/components/ui/badge` (Data Foundations colors) |
 | Inline SVG text highlights | `Highlight` from `@/components/ui/highlight` (`marker`, `brush`, `underline`, `circle`) |
 | User avatars and overlapping stacks | `Avatar`, `AvatarStack` from `@/components/ui/avatar` (`--avatar-size` scales everything) |
+| Cards, stacked history deck, and card layouts | `Card`, `CardStack`, `CardGrid`, `CardBento`, `CardSplit`, `CardMetric` from `@/components/ui/card` |
 | Chart / badge colors | `chartPalette` from `@/lib/chart-palette` |
 | Centered modal | `@/components/ui/dialog` |
 | Anchored interactive panel or hover preview card | `@/components/ui/popover` (`PopoverSourceChip`, `variant="preview"`) |

@@ -1821,6 +1821,32 @@
       "type": "registry:ui"
     },
     {
+      "name": "card",
+      "title": "Card",
+      "description": "Composable elevated Card primitives and layout blocks: macOS history-deck CardStack with configurable depth and spring fan-out, plus CardGrid, CardBento, CardSplit, and CardMetric.",
+      "dependencies": [
+        "@heroicons/react",
+        "class-variance-authority",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/prometheus/button",
+        "AustinTByrd/prometheus/elevated",
+        "AustinTByrd/prometheus/smooth-corners",
+        "AustinTByrd/prometheus/springs",
+        "AustinTByrd/prometheus/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/card.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
       "name": "prometheus-provider",
       "title": "Prometheus Provider",
       "description": "App provider for Prometheus. Supplies isMobile, next-themes, size/shape ladders, TooltipProvider, and SurfaceProvider (substrate 1) once at the root. Use usePrometheus() instead of adding a second breakpoint hook beside every dialog or menu.",
