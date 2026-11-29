@@ -74,9 +74,8 @@ export default function FoundationsPage() {
         <DocsProse>
           Use semantic utilities for their role. <code>text-foreground</code>{" "}
           marks important text; <code>bg-primary</code> is the emphasis fill —
-          not a page surface. Light mode ships a warm paper-and-ink palette by
-          default, and dark mode swaps the same token names onto warm charcoal
-          and cream. Nested panels use the{" "}
+          not a page surface. Light mode is a warm paper-and-ink palette, and
+          dark mode swaps the same token names onto warm charcoal and cream. Nested panels use the{" "}
           <Link href="/component/elevated">surface ladder</Link>.
         </DocsProse>
         <FoundationsBackgrounds />
@@ -98,7 +97,7 @@ export default function FoundationsPage() {
 
           <DocsSubsection id="paper-palette" title="Paper palette">
             <DocsProse>
-              Light mode defaults to a Kanso-inspired warm paper-and-ink
+              Light mode is a single Kanso-inspired warm paper-and-ink
               palette: archival paper surfaces (<code>#f5f2eb</code>), warm
               ivory lifted cards (<code>#fdfcf8</code>), crisp sumi ink
               foregrounds (<code>#1f1d1a</code>, 15.0:1 AAA), warm stone washes

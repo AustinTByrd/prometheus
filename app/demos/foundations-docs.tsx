@@ -160,7 +160,7 @@ export function FoundationsAccentBoundaries() {
 const PALETTE_SWATCH_SPECIMENS = [
   {
     id: "light" as const,
-    name: "Light (Paper)",
+    name: "Light",
     selector: ":root",
     summary: "15.0:1 AAA ink · 6.2:1 AA muted · 5.4:1 AA danger",
     canvas: "#f5f2eb",
@@ -454,8 +454,8 @@ export function FoundationsPaperPreview() {
   const { resolvedTheme } = useTheme()
   const [mounted, setMounted] = React.useState(false)
   const [tab, setTab] = React.useState(0)
-  const [warmEnabled, setWarmEnabled] = React.useState(true)
-  const [preserveDark, setPreserveDark] = React.useState(true)
+  const [notify, setNotify] = React.useState(true)
+  const [drafts, setDrafts] = React.useState(true)
   const [query, setQuery] = React.useState("")
 
   React.useEffect(() => {
@@ -519,16 +519,16 @@ export function FoundationsPaperPreview() {
 
                 <div className="flex flex-col gap-1 rounded-lg bg-muted/60 px-3 py-1.5">
                   <Switch
-                    checked={warmEnabled}
-                    label="Warm paper canvas and ivory cards"
-                    onToggle={() => setWarmEnabled((value) => !value)}
+                    checked={notify}
+                    label="Email me when a release ships"
+                    onToggle={() => setNotify((value) => !value)}
                   />
                   <label className="flex cursor-pointer items-center gap-2.5 px-1 py-1.5 text-sm text-foreground select-none">
                     <Checkbox
-                      checked={preserveDark}
-                      onCheckedChange={setPreserveDark}
+                      checked={drafts}
+                      onCheckedChange={setDrafts}
                     />
-                    <span>Swap automatically onto warm charcoal in dark mode</span>
+                    <span>Include draft notes</span>
                   </label>
                 </div>
 
@@ -550,7 +550,7 @@ export function FoundationsPaperPreview() {
           label="Preview theme mode"
           onValueChange={(next) => update("theme", next)}
           options={[
-            { value: "light", label: "Light (Paper)" },
+            { value: "light", label: "Light" },
             { value: "dark", label: "Dark" },
           ]}
           value={activeMode}
@@ -563,7 +563,7 @@ export function FoundationsPaperPreview() {
 export function FoundationsPaperTokens() {
   return (
     <DocsTable
-      headers={["Token", "Light (Paper)", "Dark", "Contrast & role"]}
+      headers={["Token", "Light", "Dark", "Contrast & role"]}
       rows={PAPER_TOKEN_TABLE.map((row) => [
         <code className="font-mono text-xs text-foreground" key="token">
           {row.token}
