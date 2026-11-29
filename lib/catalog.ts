@@ -47,6 +47,7 @@ export const dedicatedSlugs = new Set([
   "error",
   "form",
   "tooltip",
+  "toast",
   "lightbox",
   "menu",
   "slider",
@@ -275,6 +276,13 @@ export const catalog: CatalogItem[] = [
     title: "Tooltip",
     description:
       "Base UI tooltip that lifts two surface steps off its substrate, with Lisse smooth corners, collision-aware positioning, and composable parts for custom layouts.",
+    category: "Components",
+  },
+  {
+    slug: "toast",
+    title: "Toast",
+    description:
+      "Base UI toast stack on the surface ladder: a deck that fans out on hover, four variants, optional description, action, and dismiss, swipe to close, and a live region screen readers announce.",
     category: "Components",
   },
   {

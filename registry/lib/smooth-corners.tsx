@@ -49,6 +49,7 @@ export type CornerSize = keyof typeof CORNERS
 export const OVERLAY_CORNERS = {
   menu: CORNERS.lg,
   tooltip: CORNERS.sm,
+  toast: CORNERS.lg,
   dialog: CORNERS.xl,
   panel: CORNERS.xl,
 } as const

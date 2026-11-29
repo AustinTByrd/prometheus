@@ -43,6 +43,7 @@
     "AustinTByrd/prometheus/menu",
     "AustinTByrd/prometheus/slider",
     "AustinTByrd/prometheus/tooltip",
+    "AustinTByrd/prometheus/toast",
     "AustinTByrd/prometheus/lightbox",
     "AustinTByrd/prometheus/drawer",
     "AustinTByrd/prometheus/sheet",

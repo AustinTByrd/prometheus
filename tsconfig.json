@@ -119,6 +119,9 @@
       "@/components/ui/tooltip": [
         "./registry/ui/tooltip.tsx"
       ],
+      "@/components/ui/toast": [
+        "./registry/ui/toast.tsx"
+      ],
       "@/components/ui/list": [
         "./registry/ui/list.tsx"
       ],
