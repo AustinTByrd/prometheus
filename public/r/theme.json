@@ -2,9 +2,10 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "theme",
   "title": "Theme",
-  "description": "Portable Prometheus extension tokens derived from the host theme. Ships --hover / --hover-light / --active / --selected and Tailwind color bridges so Fluid Hover, Slider fills, and controls work without this app’s globals.css. Depends on motion.",
+  "description": "Portable Prometheus extension tokens derived from the host theme. Ships --hover / --hover-light / --active / --selected and Tailwind color bridges so Fluid Hover, Slider fills, and controls work without this app’s globals.css. Depends on motion and concentric-radius.",
   "registryDependencies": [
-    "AustinTByrd/prometheus/motion"
+    "AustinTByrd/prometheus/motion",
+    "AustinTByrd/prometheus/concentric-radius"
   ],
   "files": [
     {

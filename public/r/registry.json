@@ -21,6 +21,7 @@
         "font-geist",
         "AustinTByrd/prometheus/typography",
         "AustinTByrd/prometheus/breakpoints",
+        "AustinTByrd/prometheus/concentric-radius",
         "AustinTByrd/prometheus/agent",
         "AustinTByrd/prometheus/elevated",
         "AustinTByrd/prometheus/prometheus-provider",
@@ -156,6 +157,7 @@
         "AustinTByrd/prometheus/motion",
         "AustinTByrd/prometheus/typography",
         "AustinTByrd/prometheus/breakpoints",
+        "AustinTByrd/prometheus/concentric-radius",
         "AustinTByrd/prometheus/smooth-corners",
         "AustinTByrd/prometheus/elevated",
         "AustinTByrd/prometheus/fluid-hover",
@@ -328,6 +330,7 @@
         "AustinTByrd/prometheus/motion",
         "AustinTByrd/prometheus/typography",
         "AustinTByrd/prometheus/breakpoints",
+        "AustinTByrd/prometheus/concentric-radius",
         "AustinTByrd/prometheus/smooth-corners",
         "AustinTByrd/prometheus/elevated",
         "AustinTByrd/prometheus/fluid-hover",
@@ -484,9 +487,10 @@
     {
       "name": "theme",
       "title": "Theme",
-      "description": "Portable Prometheus extension tokens derived from the host theme. Ships --hover / --hover-light / --active / --selected and Tailwind color bridges so Fluid Hover, Slider fills, and controls work without this app’s globals.css. Depends on motion.",
+      "description": "Portable Prometheus extension tokens derived from the host theme. Ships --hover / --hover-light / --active / --selected and Tailwind color bridges so Fluid Hover, Slider fills, and controls work without this app’s globals.css. Depends on motion and concentric-radius.",
       "registryDependencies": [
-        "AustinTByrd/prometheus/motion"
+        "AustinTByrd/prometheus/motion",
+        "AustinTByrd/prometheus/concentric-radius"
       ],
       "files": [
         {
@@ -683,6 +687,71 @@
           "breakpoint-md": "48rem",
           "breakpoint-lg": "64rem",
           "breakpoint-xl": "80rem"
+        }
+      },
+      "type": "registry:lib"
+    },
+    {
+      "name": "concentric-radius",
+      "title": "Concentric Radius",
+      "description": "Concentric nested corner radius tokens and Tailwind v4 utilities computing inner = max(0px, outer - padding - border) across nested cards, inputs, media, and popovers.",
+      "files": [
+        {
+          "path": "registry/lib/concentric-radius.ts",
+          "type": "registry:lib",
+          "target": "lib/concentric-radius.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "radius-concentric": "max(0px, calc(var(--concentric-radius, var(--radius)) - var(--concentric-padding, 0px) - var(--concentric-border, 0px)))"
+        }
+      },
+      "css": {
+        "@property --concentric-p-scale": {
+          "syntax": "\"*\"",
+          "inherits": "false"
+        },
+        "@property --concentric-p-length": {
+          "syntax": "\"*\"",
+          "inherits": "false"
+        },
+        "@property --concentric-b-width": {
+          "syntax": "\"*\"",
+          "inherits": "false"
+        },
+        "@property --concentric-b-length": {
+          "syntax": "\"*\"",
+          "inherits": "false"
+        },
+        "@utility concentric-radius-*": {
+          "--concentric-radius": "--value(--radius-*, [length])",
+          "border-radius": "var(--concentric-radius)"
+        },
+        "@utility concentric-radius-none": {
+          "--concentric-radius": "0px",
+          "border-radius": "0px"
+        },
+        "@utility concentric-p-*": {
+          "--concentric-p-scale": "calc(var(--spacing) * --value(number))",
+          "--concentric-p-length": "--value([length])",
+          "--concentric-padding": "var(--concentric-p-length, var(--concentric-p-scale))",
+          "padding": "var(--concentric-padding)"
+        },
+        "@utility concentric-inset-*": {
+          "--concentric-p-scale": "calc(var(--spacing) * --value(number))",
+          "--concentric-p-length": "--value([length])",
+          "--concentric-padding": "var(--concentric-p-length, var(--concentric-p-scale))"
+        },
+        "@utility concentric-border-*": {
+          "--concentric-b-width": "calc(--value(number) * 1px)",
+          "--concentric-b-length": "--value([length])",
+          "--concentric-border": "var(--concentric-b-length, var(--concentric-b-width))"
+        },
+        "@layer utilities": {
+          ".rounded-concentric": {
+            "border-radius": "max(0px, calc(var(--concentric-radius, var(--radius)) - var(--concentric-padding, 0px) - var(--concentric-border, 0px)))"
+          }
         }
       },
       "type": "registry:lib"

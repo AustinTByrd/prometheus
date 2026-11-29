@@ -64,6 +64,15 @@
   --radius-xl: calc(var(--radius) + 2px);
   --radius-2xl: calc(var(--radius) + 6px);
   --radius-3xl: calc(var(--radius) + 10px);
+  /* Concentric nested radius. Keep in sync with registry/lib (concentric-radius). */
+  --radius-concentric: max(
+    0px,
+    calc(
+      var(--concentric-radius, var(--radius)) -
+        var(--concentric-padding, 0px) -
+        var(--concentric-border, 0px)
+    )
+  );
   --duration-instant: 120ms;
   --duration-fast: 160ms;
   --duration-exit: 180ms;
@@ -447,7 +456,68 @@
   }
 }
 
+/* Concentric nested radius utilities. Keep in sync with registry/lib (concentric-radius). */
+@property --concentric-p-scale {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --concentric-p-length {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --concentric-b-width {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --concentric-b-length {
+  syntax: "*";
+  inherits: false;
+}
+
+@utility concentric-radius-* {
+  --concentric-radius: --value(--radius-*, [length]);
+  border-radius: var(--concentric-radius);
+}
+
+@utility concentric-radius-none {
+  --concentric-radius: 0px;
+  border-radius: 0px;
+}
+
+@utility concentric-p-* {
+  --concentric-p-scale: calc(var(--spacing) * --value(number));
+  --concentric-p-length: --value([length]);
+  --concentric-padding: var(--concentric-p-length, var(--concentric-p-scale));
+  padding: var(--concentric-padding);
+}
+
+@utility concentric-inset-* {
+  --concentric-p-scale: calc(var(--spacing) * --value(number));
+  --concentric-p-length: --value([length]);
+  --concentric-padding: var(--concentric-p-length, var(--concentric-p-scale));
+}
+
+@utility concentric-border-* {
+  --concentric-b-width: calc(--value(number) * 1px);
+  --concentric-b-length: --value([length]);
+  --concentric-border: var(--concentric-b-length, var(--concentric-b-width));
+}
+
 @layer utilities {
+  /* Ensure rounded-concentric overrides component default rounded-xs / rounded-sm classes. */
+  .rounded-concentric {
+    border-radius: max(
+      0px,
+      calc(
+        var(--concentric-radius, var(--radius)) -
+          var(--concentric-padding, 0px) -
+          var(--concentric-border, 0px)
+      )
+    );
+  }
   /* Beat Tailwind rounded-* and React style re-applies once Lisse clips. */
   [data-slot="smooth-corners"][data-state="ready"] {
     border-radius: 0 !important;

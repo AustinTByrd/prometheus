@@ -21,6 +21,7 @@
     "AustinTByrd/prometheus/motion",
     "AustinTByrd/prometheus/typography",
     "AustinTByrd/prometheus/breakpoints",
+    "AustinTByrd/prometheus/concentric-radius",
     "AustinTByrd/prometheus/smooth-corners",
     "AustinTByrd/prometheus/elevated",
     "AustinTByrd/prometheus/fluid-hover",
