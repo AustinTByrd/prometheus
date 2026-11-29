@@ -89,16 +89,18 @@ export function PlaygroundOptions<T extends string>({
   options,
   value,
   onValueChange,
+  className,
 }: {
   label: string
   options: readonly { value: T; label: string }[]
   value: T
   onValueChange: (value: T) => void
+  className?: string
 }) {
   return (
     <ToggleGroup
       aria-label={label}
-      className="w-full flex-wrap"
+      className={cn("w-full flex-wrap", className)}
       spacing={1}
       value={[value]}
       onValueChange={(next) => {

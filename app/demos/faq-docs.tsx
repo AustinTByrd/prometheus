@@ -247,26 +247,30 @@ export function FaqPlaygroundDemo() {
           </FaqFooter>
         </Faq>
       </PlaygroundStage>
-      <PlaygroundRow>
+      <PlaygroundRow className="flex-wrap">
         <PlaygroundOptions
+          className="w-auto"
           label="Layout"
           onValueChange={setLayout}
           options={LAYOUTS}
           value={layout}
         />
         <PlaygroundOptions
+          className="w-auto"
           label="Variant"
           onValueChange={setVariant}
           options={VARIANTS}
           value={variant}
         />
         <PlaygroundOptions
+          className="w-auto"
           label="Expand"
           onValueChange={setMode}
           options={MODES}
           value={mode}
         />
         <PlaygroundOptions
+          className="w-auto"
           label="Indicator"
           onValueChange={setIndicator}
           options={INDICATORS}
