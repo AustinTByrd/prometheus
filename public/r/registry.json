@@ -21,6 +21,7 @@
         "font-geist",
         "AustinTByrd/prometheus/typography",
         "AustinTByrd/prometheus/breakpoints",
+        "AustinTByrd/prometheus/concentric-radius",
         "AustinTByrd/prometheus/agent",
         "AustinTByrd/prometheus/elevated",
         "AustinTByrd/prometheus/prometheus-provider",
@@ -37,38 +38,38 @@
           "color-hover-light": "var(--hover-light)"
         },
         "light": {
-          "background": "#F7F6F2",
-          "foreground": "#73574A",
-          "card": "#FFFFFF",
-          "card-foreground": "#73574A",
-          "popover": "#FFFFFF",
-          "popover-foreground": "#73574A",
-          "primary": "#73574A",
-          "primary-foreground": "#FEF1DF",
-          "secondary": "#EDECE8",
-          "secondary-foreground": "#73574A",
-          "muted": "#EDECE8",
-          "muted-foreground": "#7E756C",
+          "background": "#f5f2eb",
+          "foreground": "#1f1d1a",
+          "card": "#fdfcf8",
+          "card-foreground": "#1f1d1a",
+          "popover": "#fdfcf8",
+          "popover-foreground": "#1f1d1a",
+          "primary": "#2b2622",
+          "primary-foreground": "#fbf9f4",
+          "secondary": "#eae5dc",
+          "secondary-foreground": "#1f1d1a",
+          "muted": "#eae5dc",
+          "muted-foreground": "#5f5950",
           "hover": "rgb(from var(--foreground) r g b / 8%)",
-          "accent": "#EDECE8",
-          "accent-foreground": "#73574A",
-          "destructive": "oklch(0.577 0.245 27.325)",
-          "border": "#E6E4DE",
-          "input": "#E0DDD6",
-          "ring": "#73574A",
-          "chart-1": "#73574A",
-          "chart-2": "#5B793F",
-          "chart-3": "#5B5DDF",
-          "chart-4": "#7E756C",
-          "chart-5": "#9A918A",
-          "sidebar": "#F7F6F2",
-          "sidebar-foreground": "#73574A",
-          "sidebar-primary": "#73574A",
-          "sidebar-primary-foreground": "#FEF1DF",
-          "sidebar-accent": "#EDECE8",
-          "sidebar-accent-foreground": "#73574A",
-          "sidebar-border": "#E6E4DE",
-          "sidebar-ring": "#7E756C",
+          "accent": "#eae5dc",
+          "accent-foreground": "#1f1d1a",
+          "destructive": "#b43427",
+          "border": "#ddd7cb",
+          "input": "#cfc8ba",
+          "ring": "#2b2622",
+          "chart-1": "#2b2622",
+          "chart-2": "#4a6741",
+          "chart-3": "#3e568a",
+          "chart-4": "#8f5a38",
+          "chart-5": "#6f685e",
+          "sidebar": "#f5f2eb",
+          "sidebar-foreground": "#1f1d1a",
+          "sidebar-primary": "#2b2622",
+          "sidebar-primary-foreground": "#fbf9f4",
+          "sidebar-accent": "#eae5dc",
+          "sidebar-accent-foreground": "#1f1d1a",
+          "sidebar-border": "#ddd7cb",
+          "sidebar-ring": "#5f5950",
           "hover-light": "rgb(from var(--foreground) r g b / 4%)"
         },
         "dark": {
@@ -137,7 +138,7 @@
     {
       "name": "starter",
       "title": "Prometheus starter",
-      "description": "A Next.js app with every Prometheus component installed and the system wired: Base UI, soft radius, default size, Heroicons, system theme, umber accent. Configure further from the docs Make them yours panel.",
+      "description": "A Next.js app with every Prometheus component installed and the system wired: Base UI, soft radius, default size, Heroicons, system theme, ink accent. Configure further from the docs Make them yours panel.",
       "dependencies": [
         "class-variance-authority",
         "clsx",
@@ -156,8 +157,10 @@
         "AustinTByrd/prometheus/motion",
         "AustinTByrd/prometheus/typography",
         "AustinTByrd/prometheus/breakpoints",
+        "AustinTByrd/prometheus/concentric-radius",
         "AustinTByrd/prometheus/smooth-corners",
         "AustinTByrd/prometheus/elevated",
+        "AustinTByrd/prometheus/drag-handle",
         "AustinTByrd/prometheus/fluid-hover",
         "AustinTByrd/prometheus/springs",
         "AustinTByrd/prometheus/omit",
@@ -176,6 +179,7 @@
         "AustinTByrd/prometheus/dialog",
         "AustinTByrd/prometheus/select",
         "AustinTByrd/prometheus/menu",
+        "AustinTByrd/prometheus/popover",
         "AustinTByrd/prometheus/slider",
         "AustinTByrd/prometheus/tooltip",
         "AustinTByrd/prometheus/lightbox",
@@ -222,38 +226,38 @@
           "color-hover-light": "var(--hover-light)"
         },
         "light": {
-          "background": "#F7F6F2",
-          "foreground": "#73574A",
-          "card": "#FFFFFF",
-          "card-foreground": "#73574A",
-          "popover": "#FFFFFF",
-          "popover-foreground": "#73574A",
-          "primary": "#73574A",
-          "primary-foreground": "#FEF1DF",
-          "secondary": "#EDECE8",
-          "secondary-foreground": "#73574A",
-          "muted": "#EDECE8",
-          "muted-foreground": "#7E756C",
+          "background": "#f5f2eb",
+          "foreground": "#1f1d1a",
+          "card": "#fdfcf8",
+          "card-foreground": "#1f1d1a",
+          "popover": "#fdfcf8",
+          "popover-foreground": "#1f1d1a",
+          "primary": "#2b2622",
+          "primary-foreground": "#fbf9f4",
+          "secondary": "#eae5dc",
+          "secondary-foreground": "#1f1d1a",
+          "muted": "#eae5dc",
+          "muted-foreground": "#5f5950",
           "hover": "rgb(from var(--foreground) r g b / 8%)",
-          "accent": "#EDECE8",
-          "accent-foreground": "#73574A",
-          "destructive": "oklch(0.577 0.245 27.325)",
-          "border": "#E6E4DE",
-          "input": "#E0DDD6",
-          "ring": "#73574A",
-          "chart-1": "#73574A",
-          "chart-2": "#5B793F",
-          "chart-3": "#5B5DDF",
-          "chart-4": "#7E756C",
-          "chart-5": "#9A918A",
-          "sidebar": "#F7F6F2",
-          "sidebar-foreground": "#73574A",
-          "sidebar-primary": "#73574A",
-          "sidebar-primary-foreground": "#FEF1DF",
-          "sidebar-accent": "#EDECE8",
-          "sidebar-accent-foreground": "#73574A",
-          "sidebar-border": "#E6E4DE",
-          "sidebar-ring": "#7E756C",
+          "accent": "#eae5dc",
+          "accent-foreground": "#1f1d1a",
+          "destructive": "#b43427",
+          "border": "#ddd7cb",
+          "input": "#cfc8ba",
+          "ring": "#2b2622",
+          "chart-1": "#2b2622",
+          "chart-2": "#4a6741",
+          "chart-3": "#3e568a",
+          "chart-4": "#8f5a38",
+          "chart-5": "#6f685e",
+          "sidebar": "#f5f2eb",
+          "sidebar-foreground": "#1f1d1a",
+          "sidebar-primary": "#2b2622",
+          "sidebar-primary-foreground": "#fbf9f4",
+          "sidebar-accent": "#eae5dc",
+          "sidebar-accent-foreground": "#1f1d1a",
+          "sidebar-border": "#ddd7cb",
+          "sidebar-ring": "#5f5950",
           "hover-light": "rgb(from var(--foreground) r g b / 4%)"
         },
         "dark": {
@@ -329,8 +333,10 @@
         "AustinTByrd/prometheus/motion",
         "AustinTByrd/prometheus/typography",
         "AustinTByrd/prometheus/breakpoints",
+        "AustinTByrd/prometheus/concentric-radius",
         "AustinTByrd/prometheus/smooth-corners",
         "AustinTByrd/prometheus/elevated",
+        "AustinTByrd/prometheus/drag-handle",
         "AustinTByrd/prometheus/fluid-hover",
         "AustinTByrd/prometheus/springs",
         "AustinTByrd/prometheus/omit",
@@ -349,6 +355,7 @@
         "AustinTByrd/prometheus/dialog",
         "AustinTByrd/prometheus/select",
         "AustinTByrd/prometheus/menu",
+        "AustinTByrd/prometheus/popover",
         "AustinTByrd/prometheus/slider",
         "AustinTByrd/prometheus/tooltip",
         "AustinTByrd/prometheus/lightbox",
@@ -385,38 +392,38 @@
           "color-hover-light": "var(--hover-light)"
         },
         "light": {
-          "background": "#F7F6F2",
-          "foreground": "#73574A",
-          "card": "#FFFFFF",
-          "card-foreground": "#73574A",
-          "popover": "#FFFFFF",
-          "popover-foreground": "#73574A",
-          "primary": "#73574A",
-          "primary-foreground": "#FEF1DF",
-          "secondary": "#EDECE8",
-          "secondary-foreground": "#73574A",
-          "muted": "#EDECE8",
-          "muted-foreground": "#7E756C",
+          "background": "#f5f2eb",
+          "foreground": "#1f1d1a",
+          "card": "#fdfcf8",
+          "card-foreground": "#1f1d1a",
+          "popover": "#fdfcf8",
+          "popover-foreground": "#1f1d1a",
+          "primary": "#2b2622",
+          "primary-foreground": "#fbf9f4",
+          "secondary": "#eae5dc",
+          "secondary-foreground": "#1f1d1a",
+          "muted": "#eae5dc",
+          "muted-foreground": "#5f5950",
           "hover": "rgb(from var(--foreground) r g b / 8%)",
-          "accent": "#EDECE8",
-          "accent-foreground": "#73574A",
-          "destructive": "oklch(0.577 0.245 27.325)",
-          "border": "#E6E4DE",
-          "input": "#E0DDD6",
-          "ring": "#73574A",
-          "chart-1": "#73574A",
-          "chart-2": "#5B793F",
-          "chart-3": "#5B5DDF",
-          "chart-4": "#7E756C",
-          "chart-5": "#9A918A",
-          "sidebar": "#F7F6F2",
-          "sidebar-foreground": "#73574A",
-          "sidebar-primary": "#73574A",
-          "sidebar-primary-foreground": "#FEF1DF",
-          "sidebar-accent": "#EDECE8",
-          "sidebar-accent-foreground": "#73574A",
-          "sidebar-border": "#E6E4DE",
-          "sidebar-ring": "#7E756C",
+          "accent": "#eae5dc",
+          "accent-foreground": "#1f1d1a",
+          "destructive": "#b43427",
+          "border": "#ddd7cb",
+          "input": "#cfc8ba",
+          "ring": "#2b2622",
+          "chart-1": "#2b2622",
+          "chart-2": "#4a6741",
+          "chart-3": "#3e568a",
+          "chart-4": "#8f5a38",
+          "chart-5": "#6f685e",
+          "sidebar": "#f5f2eb",
+          "sidebar-foreground": "#1f1d1a",
+          "sidebar-primary": "#2b2622",
+          "sidebar-primary-foreground": "#fbf9f4",
+          "sidebar-accent": "#eae5dc",
+          "sidebar-accent-foreground": "#1f1d1a",
+          "sidebar-border": "#ddd7cb",
+          "sidebar-ring": "#5f5950",
           "hover-light": "rgb(from var(--foreground) r g b / 4%)"
         },
         "dark": {
@@ -486,9 +493,10 @@
     {
       "name": "theme",
       "title": "Theme",
-      "description": "Portable Prometheus extension tokens derived from the host theme. Ships --hover / --hover-light / --active / --selected and Tailwind color bridges so Fluid Hover, Slider fills, and controls work without this app’s globals.css. Depends on motion.",
+      "description": "Portable Prometheus extension tokens derived from the host theme. Ships --hover / --hover-light / --active / --selected and Tailwind color bridges so Fluid Hover, Slider fills, and controls work without this app’s globals.css. Depends on motion and concentric-radius.",
       "registryDependencies": [
-        "AustinTByrd/prometheus/motion"
+        "AustinTByrd/prometheus/motion",
+        "AustinTByrd/prometheus/concentric-radius"
       ],
       "files": [
         {
@@ -524,7 +532,7 @@
     {
       "name": "typography",
       "title": "Typography",
-      "description": "Type ramp from text-xs through text-5xl. Each step sets size, line-height, and tracking. Titles from text-xl use font-display. Long-form copy uses prose. Drop caps use drop-cap (2 lines), drop-cap-3, or drop-cap-4.",
+      "description": "Type ramp from text-xs through text-5xl. Each step sets size, line-height, and tracking. Titles from text-xl use font-display. Long-form copy uses prose. Links in text use link-body (or link-body-scope on the parent). Marker highlights use highlight on a span or mark, with --highlight to set the color. Drop caps use drop-cap (2 lines), drop-cap-3, or drop-cap-4.",
       "files": [
         {
           "path": "registry/lib/typography.ts",
@@ -617,10 +625,30 @@
           ".prose :where(p, ul, ol)": {
             "text-wrap": "pretty"
           },
-          ".prose :where(a)": {
+          ".link-body, .link-body-scope :where(a), .prose :where(a)": {
+            "color": "inherit",
             "text-decoration-line": "underline",
-            "text-decoration-color": "color-mix(in oklab, var(--foreground) 40%, transparent)",
-            "text-underline-offset": "0.15em"
+            "text-decoration-color": "color-mix(in oklab, var(--foreground) 32%, transparent)",
+            "text-decoration-thickness": "2px",
+            "text-underline-offset": "2px",
+            "word-break": "break-word"
+          },
+          ".link-body:hover, .link-body-scope :where(a):hover, .prose :where(a):hover": {
+            "color": "var(--foreground)"
+          },
+          ".highlight, .highlight-scope :where(mark), .prose :where(mark)": {
+            "--_highlight": "color-mix(in oklab, var(--highlight, oklch(0.88 0.17 95)) 38%, transparent)",
+            "color": "inherit",
+            "margin-inline": "-0.3em",
+            "padding-inline": "0.3em",
+            "border-radius": "0.35em 0.2em 0.3em 0.25em",
+            "background-color": "transparent",
+            "background-image": "linear-gradient(var(--_highlight), var(--_highlight)), linear-gradient(var(--_highlight), var(--_highlight)), linear-gradient(var(--_highlight), var(--_highlight))",
+            "background-repeat": "no-repeat",
+            "background-size": "100% 100%, 0.55em 100%, 0.55em 100%",
+            "background-position": "0 0, 0 0, 100% 0",
+            "-webkit-box-decoration-break": "clone",
+            "box-decoration-break": "clone"
           },
           ".prose :where(strong)": {
             "font-weight": "500"
@@ -685,6 +713,71 @@
           "breakpoint-md": "48rem",
           "breakpoint-lg": "64rem",
           "breakpoint-xl": "80rem"
+        }
+      },
+      "type": "registry:lib"
+    },
+    {
+      "name": "concentric-radius",
+      "title": "Concentric Radius",
+      "description": "Concentric nested corner radius tokens and Tailwind v4 utilities computing inner = max(0px, outer - padding - border) across nested cards, inputs, media, and popovers.",
+      "files": [
+        {
+          "path": "registry/lib/concentric-radius.ts",
+          "type": "registry:lib",
+          "target": "lib/concentric-radius.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "radius-concentric": "max(0px, calc(var(--concentric-radius, var(--radius)) - var(--concentric-padding, 0px) - var(--concentric-border, 0px)))"
+        }
+      },
+      "css": {
+        "@property --concentric-p-scale": {
+          "syntax": "\"*\"",
+          "inherits": "false"
+        },
+        "@property --concentric-p-length": {
+          "syntax": "\"*\"",
+          "inherits": "false"
+        },
+        "@property --concentric-b-width": {
+          "syntax": "\"*\"",
+          "inherits": "false"
+        },
+        "@property --concentric-b-length": {
+          "syntax": "\"*\"",
+          "inherits": "false"
+        },
+        "@utility concentric-radius-*": {
+          "--concentric-radius": "--value(--radius-*, [length])",
+          "border-radius": "var(--concentric-radius)"
+        },
+        "@utility concentric-radius-none": {
+          "--concentric-radius": "0px",
+          "border-radius": "0px"
+        },
+        "@utility concentric-p-*": {
+          "--concentric-p-scale": "calc(var(--spacing) * --value(number))",
+          "--concentric-p-length": "--value([length])",
+          "--concentric-padding": "var(--concentric-p-length, var(--concentric-p-scale))",
+          "padding": "var(--concentric-padding)"
+        },
+        "@utility concentric-inset-*": {
+          "--concentric-p-scale": "calc(var(--spacing) * --value(number))",
+          "--concentric-p-length": "--value([length])",
+          "--concentric-padding": "var(--concentric-p-length, var(--concentric-p-scale))"
+        },
+        "@utility concentric-border-*": {
+          "--concentric-b-width": "calc(--value(number) * 1px)",
+          "--concentric-b-length": "--value([length])",
+          "--concentric-border": "var(--concentric-b-length, var(--concentric-b-width))"
+        },
+        "@layer utilities": {
+          ".rounded-concentric": {
+            "border-radius": "max(0px, calc(var(--concentric-radius, var(--radius)) - var(--concentric-padding, 0px) - var(--concentric-border, 0px)))"
+          }
         }
       },
       "type": "registry:lib"
@@ -763,19 +856,19 @@
           "shadow-surface-8": "var(--shadow-8)"
         },
         "light": {
-          "surface-1": "#F7F6F2",
-          "surface-2": "#FBFBF9",
-          "surface-3": "#FFFFFF",
-          "surface-4": "#FFFFFF",
-          "surface-5": "#FFFFFF",
-          "surface-6": "#FFFFFF",
-          "surface-7": "#FFFFFF",
-          "surface-8": "#FFFFFF",
-          "background": "#F7F6F2",
-          "card": "#FFFFFF",
-          "popover": "#FFFFFF",
-          "shadow-color": "#77777714",
-          "shadow-inset-hi": "inset 0 1px 0 0 rgba(255, 255, 255, 0.08)",
+          "surface-1": "#f5f2eb",
+          "surface-2": "#faf8f3",
+          "surface-3": "#fdfcf8",
+          "surface-4": "#ffffff",
+          "surface-5": "#ffffff",
+          "surface-6": "#ffffff",
+          "surface-7": "#ffffff",
+          "surface-8": "#ffffff",
+          "background": "#f5f2eb",
+          "card": "#fdfcf8",
+          "popover": "#fdfcf8",
+          "shadow-color": "rgb(31 29 26 / 0.08)",
+          "shadow-inset-hi": "inset 0 1px 0 0 rgba(255, 255, 255, 0.45)",
           "shadow-1": "var(--shadow-inset-hi), 0 0 0 1px var(--shadow-color)",
           "shadow-2": "var(--shadow-inset-hi), 0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color)",
           "shadow-3": "var(--shadow-inset-hi), 0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color), 0 3px 3px -1.5px var(--shadow-color)",
@@ -828,6 +921,24 @@
           "path": "registry/lib/fluid-hover.tsx",
           "type": "registry:lib",
           "target": "lib/fluid-hover.tsx"
+        }
+      ],
+      "type": "registry:lib"
+    },
+    {
+      "name": "drag-handle",
+      "title": "Drag Handle",
+      "description": "Pointer-following grip indicator for resize rails and sheet or drawer edges. Clamps smoothly along the track on hover and drag, falls back to a centered grip on touch/coarse pointers and keyboard focus, and respects reduced motion.",
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/prometheus/motion",
+        "AustinTByrd/prometheus/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/drag-handle.tsx",
+          "type": "registry:lib",
+          "target": "lib/drag-handle.tsx"
         }
       ],
       "type": "registry:lib"
@@ -932,10 +1043,10 @@
       ],
       "cssVars": {
         "light": {
-          "button-primary": "#3b2a21",
-          "button-primary-gradient": "linear-gradient(#665146 0%, #3b2a21 36.79% 60.86%, #503d33 100%)",
-          "button-primary-border": "rgb(31 18 12 / 0.68)",
-          "button-primary-foreground": "#fef1df"
+          "button-primary": "#221f1c",
+          "button-primary-gradient": "linear-gradient(#3f3a34 0%, #221f1c 36.79% 60.86%, #2f2b27 100%)",
+          "button-primary-border": "rgb(24 21 18 / 0.72)",
+          "button-primary-foreground": "#fbf9f4"
         },
         "dark": {
           "button-primary": "#f4e2c8",
@@ -1177,6 +1288,31 @@
       "type": "registry:ui"
     },
     {
+      "name": "popover",
+      "title": "Popover",
+      "description": "Base UI popover that lifts two surface steps off its substrate, with Lisse smooth corners, hover-or-click source-chip preview cards, and anchored interactive panels.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "@lisse/react",
+        "@lisse/core"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/prometheus/elevated",
+        "AustinTByrd/prometheus/smooth-corners",
+        "AustinTByrd/prometheus/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/popover.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
       "name": "slider",
       "title": "Slider",
       "description": "One slider, two ladder steps: the default pip/scrubber design and the compact design with range mode and value display. Built on Base UI with spring motion.",
@@ -1251,12 +1387,13 @@
     {
       "name": "drawer",
       "title": "Drawer",
-      "description": "Base UI drawer that lifts on the same surface ladder as Dialog, with Lisse smooth corners on the free edge.",
+      "description": "Base UI drawer that lifts on the same surface ladder as Dialog, with Lisse smooth corners on the free edge and a cursor-following swipe handle.",
       "dependencies": [
         "@lisse/react",
         "@lisse/core"
       ],
       "registryDependencies": [
+        "AustinTByrd/prometheus/drag-handle",
         "AustinTByrd/prometheus/elevated",
         "AustinTByrd/prometheus/smooth-corners",
         "AustinTByrd/prometheus/typography",
@@ -1274,7 +1411,7 @@
     {
       "name": "sheet",
       "title": "Sheet",
-      "description": "Base UI sheet that lifts four surface steps off its substrate, inset 8px from the window edge with Lisse smooth corners all round.",
+      "description": "Base UI sheet that lifts four surface steps off its substrate, inset 8px from the window edge with Lisse smooth corners all round and an optional cursor-following drag handle for resizing or dismissing.",
       "dependencies": [
         "@lisse/react",
         "@lisse/core",
@@ -1282,6 +1419,7 @@
       ],
       "registryDependencies": [
         "AustinTByrd/prometheus/button",
+        "AustinTByrd/prometheus/drag-handle",
         "AustinTByrd/prometheus/elevated",
         "AustinTByrd/prometheus/smooth-corners",
         "AustinTByrd/prometheus/typography",
@@ -1336,6 +1474,7 @@
         "AustinTByrd/prometheus/button",
         "AustinTByrd/prometheus/sheet",
         "AustinTByrd/prometheus/prometheus-provider",
+        "AustinTByrd/prometheus/drag-handle",
         "AustinTByrd/prometheus/fluid-hover",
         "AustinTByrd/prometheus/theme"
       ],

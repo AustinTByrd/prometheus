@@ -42,6 +42,7 @@ Bare names like `button` mean official shadcn. Prometheus items use `AustinTByrd
 | User avatars and overlapping stacks | `Avatar`, `AvatarStack` from `@/components/ui/avatar` (`--avatar-size` scales everything) |
 | Chart / badge colors | `chartPalette` from `@/lib/chart-palette` |
 | Centered modal | `@/components/ui/dialog` |
+| Anchored interactive panel or hover preview card | `@/components/ui/popover` (`PopoverSourceChip`, `variant="preview"`) |
 | Menu that lifts inside a dialog | `@/components/ui/select` |
 | Swipeable panel | `@/components/ui/drawer` |
 | Side panel | `@/components/ui/sheet` |

@@ -70,6 +70,7 @@ function DialogContent({
 }) {
   const level = useElevatedLevel(SURFACE_OFFSET.dialog)
   const surfaceRef = useCornerRef(OVERLAY_CORNERS.dialog)
+  const cssRadius = cornersCssRadius(OVERLAY_CORNERS.dialog)
 
   return (
     <DialogPortal>
@@ -84,13 +85,14 @@ function DialogContent({
           ref={surfaceRef}
           data-slot="dialog-surface"
           className={cn(
-            "relative grid w-full gap-4 p-4 text-sm text-foreground",
+            "relative grid w-full gap-4 p-4 concentric-inset-4 text-sm text-foreground",
             surfaceClasses(level, SURFACE_SHADOW_LEVEL.dialog),
             className,
           )}
           style={{
-            borderRadius: cornersCssRadius(OVERLAY_CORNERS.dialog),
-            ...style,
+            ...({ "--concentric-radius": cssRadius } as React.CSSProperties),
+            borderRadius: cssRadius,
+            ...(typeof style === "object" ? style : undefined),
           }}
         >
           <SurfaceProvider value={level}>

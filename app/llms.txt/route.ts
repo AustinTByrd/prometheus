@@ -14,7 +14,7 @@ function llmsTxt() {
     "Wrap the app in PrometheusProvider.",
     "Surfaces: eight nested elevation levels. Dialogs lift 4 steps, select menus lift 2, with a fixed shadow so a menu still reads as a menu inside a dialog. Use Elevated for custom panels.",
     "Smooth corners: Lisse squircles on Elevated and overlays. Presets in @/lib/smooth-corners match --radius* tokens (squircle, smoothing 1). Controls use CSS rounded-*; pill and circle stay CSS rounded-full. Use useCornerRef for custom Base UI popups.",
-    "Color: shadcn semantic roles, warm umber primary on paper surfaces. text-primary is emphasis, not body copy — use text-foreground.",
+    "Color: shadcn semantic roles, warm paper surfaces with sumi ink in light mode and warm charcoal with cream in dark mode. text-primary is emphasis, not body copy — use text-foreground.",
     "",
     "## Documentation",
     "",
