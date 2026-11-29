@@ -162,7 +162,6 @@ export function FaqPlaygroundDemo() {
   const code = `import {
   Faq,
   FaqDescription,
-  FaqEyebrow,
   FaqFooter,
   FaqHeader,
   FaqItem,
@@ -172,7 +171,6 @@ export function FaqPlaygroundDemo() {
 
 <Faq>
   <FaqHeader>
-    <FaqEyebrow>FAQ</FaqEyebrow>
     <FaqTitle>Frequently asked questions</FaqTitle>
     <FaqDescription>
       Answers on installing components, portable tokens, and find-in-page behavior.
@@ -197,7 +195,6 @@ export function FaqPlaygroundDemo() {
       <PlaygroundStage className="items-stretch justify-stretch p-6 sm:p-8">
         <Faq className="mx-auto w-full max-w-4xl">
           <FaqHeader>
-            <FaqEyebrow>FAQ</FaqEyebrow>
             <FaqTitle>Frequently asked questions</FaqTitle>
             <FaqDescription>
               How Prometheus components install, adapt to your theme tokens, and
