@@ -28,7 +28,7 @@ const menuSlideClassName =
   "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2"
 
 const menuSurfaceClassName =
-  "relative max-h-(--available-height) w-max overflow-x-hidden overflow-y-auto p-1 text-foreground"
+  "relative max-h-(--available-height) w-max overflow-x-hidden overflow-y-auto concentric-p-1 text-foreground"
 
 function MenuPopup({
   className,
@@ -45,6 +45,7 @@ function MenuPopup({
 }) {
   const level = useElevatedLevel(SURFACE_OFFSET.menu)
   const ref = useCornerRef(OVERLAY_CORNERS.menu)
+  const cssRadius = cornersCssRadius(OVERLAY_CORNERS.menu)
 
   return (
     <MenuPrimitive.Popup
@@ -62,7 +63,12 @@ function MenuPopup({
           surfaceClasses(level, SURFACE_SHADOW_LEVEL.menu),
           className
         )}
-        style={{ borderRadius: cornersCssRadius(OVERLAY_CORNERS.menu) }}
+        style={
+          {
+            "--concentric-radius": cssRadius,
+            borderRadius: cssRadius,
+          } as React.CSSProperties
+        }
       >
         <SurfaceProvider value={level}>{children}</SurfaceProvider>
       </div>
@@ -153,7 +159,7 @@ function MenuItem({
       data-inset={inset ? "" : undefined}
       data-variant={variant}
       className={cn(
-        "relative flex cursor-default items-center gap-1.5 rounded-sm px-1.5 py-1 text-sm outline-hidden select-none focus:bg-hover data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-hover data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-inset:pl-7 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex cursor-default items-center gap-1.5 rounded-concentric px-1.5 py-1 text-sm outline-hidden select-none focus:bg-hover data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-hover data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-inset:pl-7 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -172,7 +178,7 @@ function MenuCheckboxItem({
       data-slot="menu-checkbox-item"
       checked={checked}
       className={cn(
-        "relative flex cursor-default items-center gap-1.5 rounded-sm py-1 pr-1.5 pl-7 text-sm outline-hidden select-none focus:bg-hover data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-hover [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex cursor-default items-center gap-1.5 rounded-concentric py-1 pr-1.5 pl-7 text-sm outline-hidden select-none focus:bg-hover data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-hover [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -209,7 +215,7 @@ function MenuRadioItem({
     <MenuPrimitive.RadioItem
       data-slot="menu-radio-item"
       className={cn(
-        "relative flex cursor-default items-center gap-1.5 rounded-sm py-1 pr-1.5 pl-7 text-sm outline-hidden select-none focus:bg-hover data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-hover [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex cursor-default items-center gap-1.5 rounded-concentric py-1 pr-1.5 pl-7 text-sm outline-hidden select-none focus:bg-hover data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-hover [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -268,7 +274,7 @@ function MenuSubTrigger({
       data-slot="menu-sub-trigger"
       data-inset={inset ? "" : undefined}
       className={cn(
-        "flex cursor-default items-center gap-1.5 rounded-sm px-1.5 py-1 text-sm outline-hidden select-none focus:bg-hover data-highlighted:bg-hover data-open:bg-hover data-inset:pl-7 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "flex cursor-default items-center gap-1.5 rounded-concentric px-1.5 py-1 text-sm outline-hidden select-none focus:bg-hover data-highlighted:bg-hover data-open:bg-hover data-inset:pl-7 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

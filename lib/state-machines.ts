@@ -231,6 +231,110 @@ export const machines: Machine[] = [
     ],
   },
   {
+    id: "popover",
+    title: "Popover presence",
+    summary:
+      "Click or keyboard opens immediately and can move focus into the popup for links, inputs, and actions. When a trigger sets openOnHover (as PopoverSourceChip does), hover waits on delay and closes after closeDelay so the pointer can cross into the preview card without losing it.",
+    source: "registry/ui/popover.tsx",
+    drivenBy:
+      "Base UI Popover, Trigger openOnHover, delay, and closeDelay, createPopoverHandle, data-open and data-closed, onOpenChangeComplete",
+    slugs: ["popover"],
+    initial: "closed",
+    states: [
+      {
+        id: "closed",
+        label: "Closed",
+        detail: "Popup is unmounted. Focus and pointer rest on the page or the trigger.",
+        at: [0, 0],
+      },
+      {
+        id: "delayed",
+        label: "Delayed",
+        detail:
+          "Hover intent on an openOnHover trigger. The delay timer is running before the popup mounts.",
+        at: [1, 0],
+      },
+      {
+        id: "entering",
+        label: "Entering",
+        detail:
+          "Popup mounted with data-open. Fade and zoom over --duration-fast from the anchor edge.",
+        at: [2, 0],
+      },
+      {
+        id: "open",
+        label: "Open",
+        detail:
+          "Interactive beside the anchor. Holds links, filters, or forms. Click-opened popovers stay open until Escape, close press, or an outside press.",
+        at: [2, 1],
+      },
+      {
+        id: "exiting",
+        label: "Exiting",
+        detail: "data-closed. Exit transition over --duration-exit, then the portal unmounts.",
+        at: [1, 1],
+      },
+    ],
+    transitions: [
+      {
+        from: "closed",
+        to: "entering",
+        event: "PRESS",
+        detail: "Trigger clicked, tapped, or activated with Enter/Space. Opens immediately.",
+      },
+      {
+        from: "closed",
+        to: "delayed",
+        event: "HOVER",
+        guard: "openOnHover with delay",
+        detail: "Pointer entered a hover-enabled trigger such as PopoverSourceChip.",
+      },
+      {
+        from: "delayed",
+        to: "entering",
+        event: "DELAY_END",
+        detail: "Hover delay elapsed. The preview card mounts without stealing focus.",
+        after: 180,
+      },
+      {
+        from: "delayed",
+        to: "closed",
+        event: "UNHOVER",
+        detail: "Pointer left before the hover delay finished.",
+      },
+      {
+        from: "entering",
+        to: "open",
+        event: "ANIMATION_END",
+        detail: "onOpenChangeComplete(true).",
+        after: 160,
+      },
+      {
+        from: "open",
+        to: "exiting",
+        event: "UNHOVER",
+        guard: "opened by hover",
+        detail: "Pointer left both trigger and popup after closeDelay.",
+      },
+      { from: "open", to: "exiting", event: "ESCAPE", detail: "Escape key. Focus returns to the trigger." },
+      { from: "open", to: "exiting", event: "OUTSIDE_PRESS", detail: "Press outside the popup." },
+      { from: "open", to: "exiting", event: "CLOSE", detail: "PopoverClose press, trigger toggle, or open set to false." },
+      {
+        from: "exiting",
+        to: "closed",
+        event: "ANIMATION_END",
+        detail: "onOpenChangeComplete(false). The popup unmounts.",
+        after: 180,
+      },
+      {
+        from: "exiting",
+        to: "entering",
+        event: "OPEN",
+        detail: "Reopened during the exit transition.",
+      },
+    ],
+  },
+  {
     id: "drawer",
     title: "Drawer swipe",
     summary:
