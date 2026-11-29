@@ -49,6 +49,7 @@ export const dedicatedSlugs = new Set([
   "tooltip",
   "lightbox",
   "menu",
+  "popover",
   "slider",
   "tabs",
   "bar-chart",
@@ -56,6 +57,7 @@ export const dedicatedSlugs = new Set([
   "badge",
   "avatar",
   "data-foundations",
+  "sheet",
   "sidebar",
 ])
 
@@ -194,6 +196,13 @@ export const catalog: CatalogItem[] = [
     category: "Components",
   },
   {
+    slug: "popover",
+    title: "Popover",
+    description:
+      "Base UI popover that lifts two surface steps off its substrate, with Lisse smooth corners, hover-or-click source-chip preview cards, and anchored interactive panels.",
+    category: "Components",
+  },
+  {
     slug: "radio-group",
     title: "Radio group",
     description:
@@ -211,7 +220,7 @@ export const catalog: CatalogItem[] = [
     slug: "sheet",
     title: "Sheet",
     description:
-      "Base UI sheet that lifts four surface steps off its substrate, inset 8px from the window edge with smooth corners all round.",
+      "Base UI sheet that lifts four surface steps off its substrate, inset 8px from the window edge with smooth corners all round and an optional cursor-following drag handle.",
     category: "Components",
   },
   {

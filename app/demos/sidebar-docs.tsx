@@ -269,9 +269,9 @@ function ResizeStatus() {
   const live = drag ? Math.round(drag.width) : open ? width : 0
   const message =
     resize === "fixed"
-      ? `Drag the edge in past ${width / 2}px to hide it. Drag it out to open at ${width}px.`
+      ? `Hover the rail to track the grip, or drag past ${width / 2}px to hide.`
       : preferredWidth === null
-        ? `Drag the edge and let go. ${3 - samples.length} more to learn a width.`
+        ? `Hover the edge and drag to resize. ${3 - samples.length} more to learn a width.`
         : drag?.snapped
           ? `Snapped to ${preferredWidth}px. Slow down to place it precisely.`
           : `Learned ${preferredWidth}px from ${samples.length} widths.`

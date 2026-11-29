@@ -90,8 +90,8 @@ export default function GuidelinesPage() {
       <DocsSection id="defaults" title="Component defaults">
         <DocsProse>
           Start with shared styles and match sizes on adjacent controls. Neutral
-          actions suit most cases; use the umber primary when an action needs
-          an accent. Destructive variants belong to destructive actions.
+          actions suit most cases; use the primary variant when an action needs
+          emphasis. Destructive variants belong to destructive actions.
         </DocsProse>
         <DocsProse>
           Compose existing components before adding variants. Native elements
@@ -116,7 +116,7 @@ export default function GuidelinesPage() {
           <li>
             <code>text-foreground</code> for important text,{" "}
             <code>text-muted-foreground</code> for supporting text.{" "}
-            <code>text-primary</code> is umber emphasis — not body copy.
+            <code>text-primary</code> is emphasis — not body copy.
           </li>
           <li>
             <code>bg-background</code> for the page,{" "}
