@@ -49,6 +49,7 @@ export const dedicatedSlugs = new Set([
   "tooltip",
   "lightbox",
   "menu",
+  "popover",
   "slider",
   "tabs",
   "bar-chart",
@@ -191,6 +192,13 @@ export const catalog: CatalogItem[] = [
     title: "Menu",
     description:
       "Base UI menu that lifts two surface steps off its substrate, with Lisse smooth corners, radio and checkbox items, and nested submenus.",
+    category: "Components",
+  },
+  {
+    slug: "popover",
+    title: "Popover",
+    description:
+      "Base UI popover that lifts two surface steps off its substrate, with Lisse smooth corners, hover-or-click source-chip preview cards, and anchored interactive panels.",
     category: "Components",
   },
   {
