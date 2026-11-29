@@ -4,6 +4,7 @@
 import {
   forwardRef,
   type ComponentPropsWithoutRef,
+  type CSSProperties,
   type ReactNode,
 } from "react"
 
@@ -66,6 +67,10 @@ const Elevated = forwardRef<HTMLDivElement, ElevatedProps>(
   ) => {
     const level = useElevatedLevel(offset)
     const ref = useCornerRef(corners, forwardedRef)
+    const cssRadius = cornersCssRadius(corners)
+    const concentricVars = !cssRadius.includes(" ")
+      ? ({ "--concentric-radius": cssRadius } as CSSProperties)
+      : undefined
 
     return (
       <SurfaceProvider value={level}>
@@ -73,7 +78,7 @@ const Elevated = forwardRef<HTMLDivElement, ElevatedProps>(
           ref={ref}
           className={cn(surfaceClasses(level, shadowLevel ?? level), className)}
           {...props}
-          style={{ borderRadius: cornersCssRadius(corners), ...style }}
+          style={{ ...concentricVars, borderRadius: cssRadius, ...style }}
         >
           {children}
         </div>

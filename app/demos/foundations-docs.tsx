@@ -21,6 +21,12 @@ import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
 import { Tabs, TabsItem } from "@/components/ui/tabs"
 import { breakpoints } from "@/lib/breakpoints"
+import {
+  concentricRadius,
+  concentricStyle,
+  RADIUS_TOKENS,
+  type RadiusToken,
+} from "@/lib/concentric-radius"
 import { Elevated } from "@/lib/elevated"
 import { SurfaceProvider } from "@/lib/surface-context"
 import { dropCapClass, typeRamp, type TypeStep } from "@/lib/typography"
@@ -790,6 +796,303 @@ export function FoundationsRadius() {
         </div>
       ))}
     </PreviewWell>
+  )
+}
+
+const CONCENTRIC_CONTEXTS = [
+  { value: "card", label: "Card" },
+  { value: "input", label: "Input" },
+  { value: "media", label: "Media" },
+  { value: "popover", label: "Popover" },
+] as const
+
+type ConcentricContext = (typeof CONCENTRIC_CONTEXTS)[number]["value"]
+
+const CONCENTRIC_TOKEN_PRESETS: readonly {
+  value: RadiusToken
+  label: string
+  px: number
+}[] = [
+  { value: "lg", label: "lg · 12", px: RADIUS_TOKENS.lg.px },
+  { value: "xl", label: "xl · 14", px: RADIUS_TOKENS.xl.px },
+  { value: "2xl", label: "2xl · 18", px: RADIUS_TOKENS["2xl"].px },
+  { value: "3xl", label: "3xl · 22", px: RADIUS_TOKENS["3xl"].px },
+]
+
+function radiusUtilityFor(px: number): string {
+  const match = (
+    Object.entries(RADIUS_TOKENS) as [
+      RadiusToken,
+      (typeof RADIUS_TOKENS)[RadiusToken],
+    ][]
+  ).find(([, token]) => token.px === px)
+  return match ? match[1].className : `concentric-radius-[${px}px]`
+}
+
+function paddingUtilityFor(px: number): string {
+  if (px % 2 === 0) return `concentric-p-${px / 4}`
+  return `concentric-p-[${px}px]`
+}
+
+function ConcentricSpecimen({
+  mode,
+  context,
+  outer,
+  padding,
+}: {
+  mode: "naive" | "concentric"
+  context: ConcentricContext
+  outer: number
+  padding: number
+}) {
+  const isConcentric = mode === "concentric"
+  const inner = isConcentric ? concentricRadius(outer, padding) : outer
+  const outerStyle: CSSProperties = isConcentric
+    ? concentricStyle({ radius: outer, padding, applyPadding: true })
+    : ({
+        "--demo-naive-radius": `${outer}px`,
+        borderRadius: `${outer}px`,
+        padding: `${padding}px`,
+      } as CSSProperties)
+  const innerStyle: CSSProperties | undefined = isConcentric
+    ? undefined
+    : { borderRadius: `${outer}px` }
+  const controlRadiusClass = isConcentric
+    ? "rounded-concentric"
+    : "rounded-[length:var(--demo-naive-radius)]"
+
+  return (
+    <div className="flex min-w-0 flex-col gap-2.5">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <span
+          className={cn(
+            "text-xs font-medium",
+            isConcentric ? "text-foreground" : "text-muted-foreground"
+          )}
+        >
+          {isConcentric ? "Concentric" : "Naive (matching)"}
+        </span>
+        <span className="font-mono text-xs text-muted-foreground tabular-nums">
+          {isConcentric
+            ? `max(0, ${outer} − ${padding}) = ${inner}px`
+            : `inner = ${outer}px`}
+        </span>
+      </div>
+
+      <div
+        className="w-full bg-surface-3 shadow-surface-3 transition-[border-radius,padding] duration-(--duration-instant) ease-(--ease-standard)"
+        data-concentric-demo={`${mode}-outer`}
+        style={outerStyle}
+      >
+        {context === "card" ? (
+          <div
+            className={cn(
+              "flex min-h-32 flex-col justify-between gap-4 border border-border/70 bg-muted/80 p-4",
+              isConcentric && "rounded-concentric"
+            )}
+            data-concentric-demo={`${mode}-inner`}
+            style={innerStyle}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-sm font-medium text-foreground">
+                Nested panel
+              </span>
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "size-2 rounded-full",
+                  isConcentric ? "bg-primary" : "bg-muted-foreground/40"
+                )}
+              />
+            </div>
+            <p className="font-mono text-xs text-muted-foreground tabular-nums">
+              {isConcentric
+                ? inner === 0
+                  ? "Clamped to 0px when padding ≥ outer."
+                  : `Even ${padding}px band around every corner.`
+                : "Corner gap thins along the 45° diagonal."}
+            </p>
+          </div>
+        ) : context === "input" ? (
+          <div className="flex flex-col gap-2">
+            <Input
+              aria-label={isConcentric ? "Concentric input" : "Naive input"}
+              className={controlRadiusClass}
+              defaultValue="prometheus.dev"
+              readOnly
+            />
+            <div className="flex items-center justify-end gap-2">
+              <Button
+                className={controlRadiusClass}
+                size="sm"
+                variant="primary"
+              >
+                Save
+              </Button>
+            </div>
+          </div>
+        ) : context === "media" ? (
+          <div className="flex flex-col gap-2.5">
+            <div
+              className={cn(
+                "overflow-hidden border border-border/60 bg-muted",
+                isConcentric && "rounded-concentric"
+              )}
+              data-concentric-demo={`${mode}-inner`}
+              style={innerStyle}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                alt="Coastal cliff preview"
+                className="aspect-[16/10] w-full object-cover"
+                src="/lightbox/coast-thumb.jpg"
+              />
+            </div>
+            <div className="flex items-center justify-between px-1 text-xs text-muted-foreground">
+              <span className="font-medium text-foreground">Coastline</span>
+              <span className="font-mono tabular-nums">{inner}px</span>
+            </div>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-0.5">
+            <div
+              className={cn(
+                "flex items-center justify-between bg-hover px-2.5 py-1.5 text-sm font-medium text-foreground",
+                isConcentric && "rounded-concentric"
+              )}
+              data-concentric-demo={`${mode}-inner`}
+              style={innerStyle}
+            >
+              <span>Duplicate</span>
+              <span className="font-mono text-xs text-muted-foreground">⌘D</span>
+            </div>
+            <div
+              className={cn(
+                "flex items-center justify-between px-2.5 py-1.5 text-sm text-muted-foreground",
+                isConcentric && "rounded-concentric"
+              )}
+              style={innerStyle}
+            >
+              <span>Move to archive</span>
+              <span className="font-mono text-xs">⌘E</span>
+            </div>
+            <div
+              className={cn(
+                "flex items-center justify-between px-2.5 py-1.5 text-sm text-destructive",
+                isConcentric && "rounded-concentric"
+              )}
+              style={innerStyle}
+            >
+              <span>Delete</span>
+              <span className="font-mono text-xs">⌫</span>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export function FoundationsConcentricRadius() {
+  const [outer, setOuter] = React.useState(22)
+  const [padding, setPadding] = React.useState(10)
+  const [context, setContext] = React.useState<ConcentricContext>("card")
+
+  const radiusClass = radiusUtilityFor(outer)
+  const paddingClass = paddingUtilityFor(padding)
+  const matchedPreset = CONCENTRIC_TOKEN_PRESETS.find((p) => p.px === outer)
+
+  const code =
+    context === "card"
+      ? `<div className="${radiusClass} ${paddingClass} bg-surface-3 shadow-surface-3">
+  <div className="rounded-concentric bg-muted p-4">Nested panel</div>
+</div>`
+      : context === "input"
+        ? `<div className="${radiusClass} ${paddingClass} bg-surface-3 shadow-surface-3">
+  <Input className="rounded-concentric" placeholder="prometheus.dev" />
+</div>`
+        : context === "media"
+          ? `<div className="${radiusClass} ${paddingClass} bg-surface-3 shadow-surface-3">
+  <img className="rounded-concentric w-full object-cover" src="/photo.jpg" alt="" />
+</div>`
+          : `<div className="${radiusClass} ${paddingClass} bg-surface-3 shadow-surface-3">
+  <button className="rounded-concentric px-2.5 py-1.5 hover:bg-hover">Duplicate</button>
+</div>`
+
+  return (
+    <PlaygroundFigure code={code}>
+      <PlaygroundStage className="items-stretch justify-start bg-surface-1/60">
+        <div className="grid w-full gap-6 sm:grid-cols-2">
+          <ConcentricSpecimen
+            context={context}
+            mode="naive"
+            outer={outer}
+            padding={padding}
+          />
+          <ConcentricSpecimen
+            context={context}
+            mode="concentric"
+            outer={outer}
+            padding={padding}
+          />
+        </div>
+      </PlaygroundStage>
+      <div className="grid gap-3 border-t border-border p-3 sm:grid-cols-2">
+        <Slider
+          formatValue={(v) => `${v}px`}
+          label="Outer radius"
+          max={36}
+          min={0}
+          onChange={(v) => {
+            if (typeof v === "number") setOuter(v)
+          }}
+          step={1}
+          value={outer}
+        />
+        <Slider
+          formatValue={(v) => `${v}px`}
+          label="Padding"
+          max={28}
+          min={0}
+          onChange={(v) => {
+            if (typeof v === "number") setPadding(v)
+          }}
+          step={1}
+          value={padding}
+        />
+      </div>
+      <PlaygroundRow label="Token">
+        <div className="flex w-full flex-wrap gap-1">
+          {CONCENTRIC_TOKEN_PRESETS.map((preset) => {
+            const active = matchedPreset?.value === preset.value
+            return (
+              <button
+                aria-pressed={active}
+                className={cn(
+                  "flex-1 cursor-pointer rounded-sm px-2.5 py-1 font-mono text-xs transition-colors duration-(--duration-instant)",
+                  active
+                    ? "bg-secondary font-medium text-foreground shadow-surface-1"
+                    : "text-muted-foreground hover:bg-hover hover:text-foreground"
+                )}
+                key={preset.value}
+                onClick={() => setOuter(preset.px)}
+                type="button"
+              >
+                {preset.label}
+              </button>
+            )
+          })}
+        </div>
+      </PlaygroundRow>
+      <PlaygroundRow label="Surface">
+        <PlaygroundOptions
+          label="Surface context"
+          onValueChange={setContext}
+          options={CONCENTRIC_CONTEXTS}
+          value={context}
+        />
+      </PlaygroundRow>
+    </PlaygroundFigure>
   )
 }
 

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "concentric-radius",
+  "title": "Concentric Radius",
+  "description": "Concentric nested corner radius tokens and Tailwind v4 utilities computing inner = max(0px, outer - padding - border) across nested cards, inputs, media, and popovers.",
+  "files": [
+    {
+      "path": "registry/lib/concentric-radius.ts",
+      "content": "// @prometheus 0.2.0\n\nimport type { CSSProperties } from \"react\"\n\n/**\n * Prometheus radius tokens (`--radius: 0.75rem` → `lg` = 12px).\n * Keep in sync with `@theme inline` in `app/globals.css`.\n */\nexport const RADIUS_TOKENS = {\n  xs: { cssVar: \"var(--radius-xs)\", px: 6, className: \"concentric-radius-xs\" },\n  sm: { cssVar: \"var(--radius-sm)\", px: 8, className: \"concentric-radius-sm\" },\n  md: { cssVar: \"var(--radius-md)\", px: 10, className: \"concentric-radius-md\" },\n  lg: { cssVar: \"var(--radius-lg)\", px: 12, className: \"concentric-radius-lg\" },\n  xl: { cssVar: \"var(--radius-xl)\", px: 14, className: \"concentric-radius-xl\" },\n  \"2xl\": {\n    cssVar: \"var(--radius-2xl)\",\n    px: 18,\n    className: \"concentric-radius-2xl\",\n  },\n  \"3xl\": {\n    cssVar: \"var(--radius-3xl)\",\n    px: 22,\n    className: \"concentric-radius-3xl\",\n  },\n} as const\n\nexport type RadiusToken = keyof typeof RADIUS_TOKENS\n\nexport type ConcentricLength = number | RadiusToken | (string & {})\n\n/** Utility class that applies `max(0px, outer - padding - border)` to a nested element. */\nexport const concentricInner = \"rounded-concentric\" as const\n\nfunction resolveRadiusValue(value: ConcentricLength): string {\n  if (typeof value === \"number\") return `${value}px`\n  if (value in RADIUS_TOKENS) {\n    return RADIUS_TOKENS[value as RadiusToken].cssVar\n  }\n  return value\n}\n\nfunction resolveLengthValue(value: number | string): string {\n  return typeof value === \"number\" ? `${value}px` : value\n}\n\n/**\n * Concentric inner corner radius in pixels: `max(0, outer - padding - border)`.\n */\nexport function concentricRadius(\n  outer: number,\n  padding: number,\n  border = 0\n): number {\n  return Math.max(0, outer - padding - border)\n}\n\n/**\n * CSS `max(0px, calc(...))` expression for a concentric inner corner radius.\n */\nexport function concentricCssRadius(\n  outer: ConcentricLength,\n  padding: number | string,\n  border: number | string = 0\n): string {\n  const outerValue = resolveRadiusValue(outer)\n  const paddingValue = resolveLengthValue(padding)\n  const borderValue = resolveLengthValue(border)\n\n  if (border === 0 || borderValue === \"0px\") {\n    return `max(0px, calc(${outerValue} - ${paddingValue}))`\n  }\n\n  return `max(0px, calc(${outerValue} - ${paddingValue} - ${borderValue}))`\n}\n\nexport type ConcentricStyleOptions = {\n  /** Outer radius as px, a Prometheus token (`\"lg\"`, `\"2xl\"`), or any CSS length. */\n  radius?: ConcentricLength\n  /** Inset or padding subtracted from the outer radius (px or CSS length). */\n  padding?: number | string\n  /** Optional outer border width subtracted from the outer radius (px or CSS length). */\n  border?: number | string\n  /** Also apply `borderRadius` from `--concentric-radius`. Defaults to `true` when `radius` is passed. */\n  applyRadius?: boolean\n  /** Also apply `padding` from `--concentric-padding`. Defaults to `false`. */\n  applyPadding?: boolean\n}\n\n/**\n * Inline CSS custom properties for an outer concentric container.\n * Descendants using `rounded-concentric` (or directional `rounded-t-concentric`, etc.)\n * compute `max(0px, outer - padding - border)`.\n */\nexport function concentricStyle({\n  radius,\n  padding,\n  border,\n  applyRadius = radius !== undefined,\n  applyPadding = false,\n}: ConcentricStyleOptions): CSSProperties {\n  const style: Record<string, string> = {}\n\n  if (radius !== undefined) {\n    style[\"--concentric-radius\"] = resolveRadiusValue(radius)\n    if (applyRadius) {\n      style.borderRadius = \"var(--concentric-radius)\"\n    }\n  }\n\n  if (padding !== undefined) {\n    style[\"--concentric-padding\"] = resolveLengthValue(padding)\n    if (applyPadding) {\n      style.padding = \"var(--concentric-padding)\"\n    }\n  }\n\n  if (border !== undefined) {\n    style[\"--concentric-border\"] = resolveLengthValue(border)\n  }\n\n  return style as CSSProperties\n}\n",
+      "type": "registry:lib",
+      "target": "lib/concentric-radius.ts"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "radius-concentric": "max(0px, calc(var(--concentric-radius, var(--radius)) - var(--concentric-padding, 0px) - var(--concentric-border, 0px)))"
+    }
+  },
+  "css": {
+    "@property --concentric-p-scale": {
+      "syntax": "\"*\"",
+      "inherits": "false"
+    },
+    "@property --concentric-p-length": {
+      "syntax": "\"*\"",
+      "inherits": "false"
+    },
+    "@property --concentric-b-width": {
+      "syntax": "\"*\"",
+      "inherits": "false"
+    },
+    "@property --concentric-b-length": {
+      "syntax": "\"*\"",
+      "inherits": "false"
+    },
+    "@utility concentric-radius-*": {
+      "--concentric-radius": "--value(--radius-*, [length])",
+      "border-radius": "var(--concentric-radius)"
+    },
+    "@utility concentric-radius-none": {
+      "--concentric-radius": "0px",
+      "border-radius": "0px"
+    },
+    "@utility concentric-p-*": {
+      "--concentric-p-scale": "calc(var(--spacing) * --value(number))",
+      "--concentric-p-length": "--value([length])",
+      "--concentric-padding": "var(--concentric-p-length, var(--concentric-p-scale))",
+      "padding": "var(--concentric-padding)"
+    },
+    "@utility concentric-inset-*": {
+      "--concentric-p-scale": "calc(var(--spacing) * --value(number))",
+      "--concentric-p-length": "--value([length])",
+      "--concentric-padding": "var(--concentric-p-length, var(--concentric-p-scale))"
+    },
+    "@utility concentric-border-*": {
+      "--concentric-b-width": "calc(--value(number) * 1px)",
+      "--concentric-b-length": "--value([length])",
+      "--concentric-border": "var(--concentric-b-length, var(--concentric-b-width))"
+    },
+    "@layer utilities": {
+      ".rounded-concentric": {
+        "border-radius": "max(0px, calc(var(--concentric-radius, var(--radius)) - var(--concentric-padding, 0px) - var(--concentric-border, 0px)))"
+      }
+    }
+  },
+  "type": "registry:lib"
+}

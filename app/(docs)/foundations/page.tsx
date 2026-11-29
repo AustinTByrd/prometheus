@@ -5,6 +5,7 @@ import {
   FoundationsAccentBoundaries,
   FoundationsBackgrounds,
   FoundationsBreakpoints,
+  FoundationsConcentricRadius,
   FoundationsControlSizes,
   FoundationsDropCap,
   FoundationsFocus,
@@ -58,6 +59,7 @@ const toc = [
       { id: "spacing", title: "Spacing" },
       { id: "controls", title: "Control sizes" },
       { id: "radius", title: "Radius" },
+      { id: "concentric-radius", title: "Concentric radius" },
       { id: "focus", title: "Focus" },
     ],
   },
@@ -201,6 +203,26 @@ export default function FoundationsPage() {
               presets (<code>lg</code> menus, <code>xl</code> dialogs).
             </DocsProse>
             <FoundationsRadius />
+          </DocsSubsection>
+
+          <DocsSubsection id="concentric-radius" title="Concentric radius">
+            <DocsProse>
+              Nested surfaces keep an even visual gap around every corner when{" "}
+              <code>inner = max(0px, outer − padding)</code>. Put{" "}
+              <code>concentric-radius-*</code> (matching any{" "}
+              <code>--radius-*</code> token or arbitrary length) and{" "}
+              <code>concentric-p-*</code> (or <code>concentric-inset-*</code>{" "}
+              with custom padding, plus <code>concentric-border-*</code> for
+              bordered containers) on the outer frame, then apply{" "}
+              <code>rounded-concentric</code> (or directional variants like{" "}
+              <code>rounded-t-concentric</code>) on nested cards, inputs, media,
+              and popover rows. <code>Elevated</code>, <code>Menu</code>,{" "}
+              <code>Select</code>, and <code>Dialog</code> publish their outer
+              radius automatically; dynamic layouts can also use{" "}
+              <code>concentricStyle</code> and <code>concentricRadius</code>{" "}
+              from <code>@/lib/concentric-radius</code>.
+            </DocsProse>
+            <FoundationsConcentricRadius />
           </DocsSubsection>
 
           <DocsSubsection id="focus" title="Focus">
