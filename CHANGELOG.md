@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Switching theme no longer flashes. `PrometheusProvider` sets next-themes' `disableTransitionOnChange`, so inputs, buttons, and other controls that transition `background-color` snap to the new palette with the page instead of fading over 160ms (which showed as light shapes on a dark page).
 - Light mode is now a single warm paper-and-ink palette (there is no alternate light theme). Surfaces are archival paper (`#f5f2eb`) with ivory cards (`#fdfcf8`), text is sumi ink (`#1f1d1a`, 15.0:1 AAA) with AA muted copy (`#5f5950`), and the primary, ring, chart, destructive, border, and shadow tokens follow. The tokens ship on the `theme` and `elevated` items, so installing them updates `:root`. Dark mode is unchanged.
 - Tabs drop the hover pill. Hovering (or keyboard-focusing) an unselected tab now fades its label and icon to the selected tab's text color, and the selected pill only moves on click. Hover is plain CSS (`group-hover/tab`), so there is no pointer tracking and it stays off for touch.
 - Input gains `variant="filled"`: a muted wash with no border, deepening a little on hover and focus. The default stays the hairline border on a lifted surface. Invalid still draws a destructive edge on either. The docs sidebar search uses it to filter nav items as you type, and `SidebarInput` defaults to filled.

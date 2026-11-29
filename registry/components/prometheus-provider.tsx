@@ -69,6 +69,9 @@ export function PrometheusProvider({
   return (
     <ThemeProvider
       attribute="class"
+      // Controls transition background-color; without this they fade between
+      // palettes while the page snaps, which reads as a flash on theme change.
+      disableTransitionOnChange
       defaultTheme={defaultTheme}
       enableSystem={enableSystem}
       forcedTheme={forcedTheme}
