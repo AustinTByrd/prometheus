@@ -1537,9 +1537,19 @@
     {
       "name": "empty",
       "title": "Empty",
-      "description": "Empty state with an icon slot, a title, one sentence, and actions.",
+      "description": "Empty views and composable fix-flow takeover states (idle, loading, syncing, success, and content reveal) with reduced-motion and screen-reader support.",
+      "dependencies": [
+        "@base-ui/react",
+        "@heroicons/react",
+        "motion"
+      ],
       "registryDependencies": [
         "utils",
+        "spinner",
+        "AustinTByrd/prometheus/button",
+        "AustinTByrd/prometheus/chart-palette",
+        "AustinTByrd/prometheus/elevated",
+        "AustinTByrd/prometheus/motion",
         "AustinTByrd/prometheus/typography",
         "AustinTByrd/prometheus/theme"
       ],

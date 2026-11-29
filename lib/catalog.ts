@@ -151,7 +151,7 @@ export const catalog: CatalogItem[] = [
     slug: "empty",
     title: "Empty",
     description:
-      "Empty state with an icon slot, a title, one sentence, and actions.",
+      "Static empty views and composable fix-flow takeovers that move from idle through loading, syncing, and success into the revealed content.",
     category: "Components",
   },
   {

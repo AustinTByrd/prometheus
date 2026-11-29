@@ -34,7 +34,7 @@ Bare names like `button` mean official shadcn. Prometheus items use `AustinTByrd
 | App providers, isMobile, surfaces | `PrometheusProvider` + `usePrometheus()` |
 | App frame (sidebar, top bar, main, footer) | `AppShell` from `@/components/ui/app-shell` |
 | Page loading | `Skeleton` from `@/components/ui/skeleton` (Skullet) |
-| Empty view | `Empty` from `@/components/ui/empty` |
+| Empty view & fix-flow takeover | `Empty`, `EmptyState` from `@/components/ui/empty` |
 | Failed view | `ErrorState` from `@/components/ui/error` |
 | Form submit, field errors, root error | `usePrometheusForm`, `Form`, `FormInput`, `FormTextarea`, `FormField`, `FormSubmit` |
 | Nested panels / elevation | `Elevated` (`offset={2}` menus, `offset={4}` dialogs) |
