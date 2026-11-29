@@ -35,6 +35,11 @@ export function useKitSettings() {
 
 function applyKitDom(settings: KitSettings, resolvedTheme: string | undefined) {
   const root = document.documentElement
+  if (settings.palette === "paper") {
+    root.dataset.palette = "paper"
+  } else {
+    delete root.dataset.palette
+  }
   root.dataset.kitAccent = settings.accent
   root.dataset.kitHeading = settings.headingFont
   root.dataset.kitRadius = settings.radius
@@ -47,21 +52,27 @@ function applyKitDom(settings: KitSettings, resolvedTheme: string | undefined) {
 
   const mode = resolvedTheme === "dark" ? "dark" : "light"
   const accent = kitAccentValues[settings.accent][mode]
-  root.style.setProperty("--kit-accent", accent)
-  root.style.setProperty("--primary", accent)
-  root.style.setProperty("--ring", accent)
-  root.style.setProperty("--sidebar-primary", accent)
-  root.style.setProperty("--sidebar-ring", accent)
-  root.style.setProperty("--chart-1", accent)
 
   if (settings.accent === "umber") {
-    // Restore button primary CSS vars from theme sheets by clearing overrides
+    // Let the active theme/palette stylesheet own default accent tokens.
+    root.style.removeProperty("--kit-accent")
+    root.style.removeProperty("--primary")
+    root.style.removeProperty("--ring")
+    root.style.removeProperty("--sidebar-primary")
+    root.style.removeProperty("--sidebar-ring")
+    root.style.removeProperty("--chart-1")
     root.style.removeProperty("--button-primary")
     root.style.removeProperty("--button-primary-foreground")
     root.style.removeProperty("--button-primary-border")
     root.style.removeProperty("--button-primary-gradient")
   } else {
     const fg = mode === "dark" ? "#1C1918" : "#FEF1DF"
+    root.style.setProperty("--kit-accent", accent)
+    root.style.setProperty("--primary", accent)
+    root.style.setProperty("--ring", accent)
+    root.style.setProperty("--sidebar-primary", accent)
+    root.style.setProperty("--sidebar-ring", accent)
+    root.style.setProperty("--chart-1", accent)
     root.style.setProperty("--button-primary", accent)
     root.style.setProperty("--button-primary-foreground", fg)
     root.style.setProperty("--button-primary-border", accent)
@@ -83,6 +94,7 @@ function KitDomSync({ settings }: { settings: KitSettings }) {
   React.useEffect(() => {
     return () => {
       const root = document.documentElement
+      delete root.dataset.palette
       delete root.dataset.kitAccent
       delete root.dataset.kitHeading
       delete root.dataset.kitRadius

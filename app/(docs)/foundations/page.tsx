@@ -9,6 +9,9 @@ import {
   FoundationsDropCap,
   FoundationsFocus,
   FoundationsForegrounds,
+  FoundationsPaperPreview,
+  FoundationsPaperSwatches,
+  FoundationsPaperTokenDiff,
   FoundationsProse,
   FoundationsRadius,
   FoundationsSpacing,
@@ -36,6 +39,7 @@ const toc = [
     items: [
       { id: "foreground", title: "Foreground" },
       { id: "accent", title: "Accent and boundaries" },
+      { id: "paper-palette", title: "Paper palette" },
     ],
   },
   {
@@ -88,6 +92,25 @@ export default function FoundationsPage() {
               and <code>--input</code> are subtle divisions. Use neutral fills
               for ordinary actions; reserve primary for emphasis.
             </DocsProse>
+          </DocsSubsection>
+
+          <DocsSubsection id="paper-palette" title="Paper palette">
+            <DocsProse>
+              An opt-in Kanso-inspired light mode preset ships with{" "}
+              <code>theme</code>. Default tokens stay unchanged; add{" "}
+              <code>data-palette=&quot;paper&quot;</code> on <code>&lt;html&gt;</code>{" "}
+              or a scoped container for warm archival paper surfaces, crisp sumi
+              ink foregrounds (AAA), and AA-verified muted copy. Dark mode stays
+              untouched.
+            </DocsProse>
+            <FoundationsPaperPreview />
+            <FoundationsPaperSwatches />
+            <FoundationsPaperTokenDiff />
+            <CodeBlock>{`<!-- App-wide opt-in (light mode only; dark mode stays unchanged) -->
+<html data-palette="paper">
+
+<!-- Or scoped to a single preview region -->
+<section data-palette="paper">…</section>`}</CodeBlock>
           </DocsSubsection>
         </div>
       </DocsSection>

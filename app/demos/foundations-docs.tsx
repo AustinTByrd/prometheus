@@ -2,14 +2,28 @@
 
 import * as React from "react"
 import type { CSSProperties } from "react"
+import { MagnifyingGlassIcon } from "@heroicons/react/16/solid"
+import { useTheme } from "next-themes"
 
+import { DocsTable } from "@/components/site/docs-article"
+import { useKitSettings } from "@/components/site/kit-settings-provider"
 import {
   PlaygroundFigure,
+  PlaygroundOptions,
   PlaygroundRow,
   PlaygroundStage,
 } from "@/components/site/playground"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Input } from "@/components/ui/input"
 import { Slider } from "@/components/ui/slider"
+import { Switch } from "@/components/ui/switch"
+import { Tabs, TabsItem } from "@/components/ui/tabs"
 import { breakpoints } from "@/lib/breakpoints"
+import { Elevated } from "@/lib/elevated"
+import { SurfaceProvider } from "@/lib/surface-context"
+import { type ThemePalette } from "@/lib/theme"
 import { dropCapClass, typeRamp, type TypeStep } from "@/lib/typography"
 import { cn } from "@/lib/utils"
 
@@ -141,6 +155,481 @@ export function FoundationsAccentBoundaries() {
         ))}
       </div>
     </PreviewWell>
+  )
+}
+
+const PALETTE_SWATCH_SPECIMENS = [
+  {
+    id: "default" as const,
+    name: "Default light",
+    selector: ":root",
+    summary: "6.1:1 AA ink · 4.2:1 muted",
+    canvas: "#f7f6f2",
+    card: "#ffffff",
+    muted: "#edece8",
+    border: "#e6e4de",
+    input: "#e0ddd6",
+    ink: "#73574a",
+    mutedInk: "#7e756c",
+    primary: "#73574a",
+    primaryFg: "#fef1df",
+    destructive: "#d92d20",
+    swatches: [
+      { label: "bg", hex: "#f7f6f2" },
+      { label: "s-2", hex: "#fbfbf9" },
+      { label: "card", hex: "#ffffff" },
+      { label: "muted", hex: "#edece8" },
+      { label: "border", hex: "#e6e4de" },
+      { label: "input", hex: "#e0ddd6" },
+      { label: "fg", hex: "#73574a" },
+      { label: "muted-fg", hex: "#7e756c" },
+      { label: "primary", hex: "#73574a" },
+      { label: "danger", hex: "#d92d20" },
+    ],
+  },
+  {
+    id: "paper" as const,
+    name: "Paper light",
+    selector: 'data-palette="paper"',
+    summary: "15.0:1 AAA ink · 6.2:1 AA muted",
+    canvas: "#f5f2eb",
+    card: "#fdfcf8",
+    muted: "#eae5dc",
+    border: "#ddd7cb",
+    input: "#cfc8ba",
+    ink: "#1f1d1a",
+    mutedInk: "#5f5950",
+    primary: "#2b2622",
+    primaryFg: "#fbf9f4",
+    destructive: "#b43427",
+    swatches: [
+      { label: "bg", hex: "#f5f2eb" },
+      { label: "s-2", hex: "#faf8f3" },
+      { label: "card", hex: "#fdfcf8" },
+      { label: "muted", hex: "#eae5dc" },
+      { label: "border", hex: "#ddd7cb" },
+      { label: "input", hex: "#cfc8ba" },
+      { label: "fg", hex: "#1f1d1a" },
+      { label: "muted-fg", hex: "#5f5950" },
+      { label: "primary", hex: "#2b2622" },
+      { label: "danger", hex: "#b43427" },
+    ],
+  },
+] as const
+
+const PAPER_TOKEN_DIFF: readonly {
+  token: string
+  defaultHex: string
+  defaultChip?: string
+  paperHex: string
+  paperChip?: string
+  note: string
+}[] = [
+  {
+    token: "--background / --surface-1 / --sidebar",
+    defaultHex: "#f7f6f2",
+    paperHex: "#f5f2eb",
+    note: "Warm unbleached archival paper canvas",
+  },
+  {
+    token: "--surface-2",
+    defaultHex: "#fbfbf9",
+    paperHex: "#faf8f3",
+    note: "Soft lifted paper (inputs resting on page)",
+  },
+  {
+    token: "--card / --popover / --surface-3",
+    defaultHex: "#ffffff",
+    paperHex: "#fdfcf8",
+    note: "Warm ivory sheet; surface-4..8 lift to #ffffff",
+  },
+  {
+    token: "--foreground (+ card/popover/secondary/accent/sidebar)",
+    defaultHex: "#73574a",
+    paperHex: "#1f1d1a",
+    note: "15.0:1 AAA on bg · 16.4:1 AAA on card · 8.2:1 AAA at /80",
+  },
+  {
+    token: "--muted-foreground",
+    defaultHex: "#7e756c",
+    paperHex: "#5f5950",
+    note: "6.2:1 AA on bg · 6.8:1 AA on card · 5.5:1 AA on muted",
+  },
+  {
+    token: "--secondary / --muted / --accent / --sidebar-accent",
+    defaultHex: "#edece8",
+    paperHex: "#eae5dc",
+    note: "Warm stone wash for pills, filled inputs, and active rows",
+  },
+  {
+    token: "--border / --sidebar-border",
+    defaultHex: "#e6e4de",
+    paperHex: "#ddd7cb",
+    note: "Warm hairline divider across paper and ivory cards",
+  },
+  {
+    token: "--input",
+    defaultHex: "#e0ddd6",
+    paperHex: "#cfc8ba",
+    note: "Crisper warm stone border for form controls",
+  },
+  {
+    token: "--primary / --ring / --sidebar-primary / --switch-checked",
+    defaultHex: "#73574a",
+    paperHex: "#2b2622",
+    note: "13.4:1 AAA on bg · 15.0:1 AAA switch track with white thumb",
+  },
+  {
+    token: "--primary-foreground / --sidebar-primary-foreground",
+    defaultHex: "#fef1df",
+    paperHex: "#fbf9f4",
+    note: "14.2:1 AAA on primary",
+  },
+  {
+    token: "--button-primary / --button-primary-foreground",
+    defaultHex: "#3b2a21 / #fef1df",
+    defaultChip: "#3b2a21",
+    paperHex: "#221f1c / #fbf9f4",
+    paperChip: "#221f1c",
+    note: "15.6:1 AAA tactile sumi primary button",
+  },
+  {
+    token: "--sidebar-ring",
+    defaultHex: "#7e756c",
+    paperHex: "#5f5950",
+    note: "6.2:1 AA sidebar focus ring",
+  },
+  {
+    token: "--destructive",
+    defaultHex: "oklch(0.577 0.245 27.325)",
+    defaultChip: "#d92d20",
+    paperHex: "#b43427",
+    note: "5.4:1 AA on bg · 5.9:1 AA on card · 5.1:1 AA on /10 tint",
+  },
+  {
+    token: "--shadow-color",
+    defaultHex: "#77777714",
+    defaultChip: "#777777",
+    paperHex: "rgb(31 29 26 / 0.08)",
+    paperChip: "#1f1d1a",
+    note: "Warm sumi-tinted elevation shadows",
+  },
+  {
+    token: "--hover / --hover-light / --active / --selected",
+    defaultHex: "8% / 4% / 12% / 16% of fg",
+    defaultChip: "#73574a",
+    paperHex: "8% / 4% / 12% / 16% of fg",
+    paperChip: "#1f1d1a",
+    note: "Recomputed against sumi ink and paper background",
+  },
+  {
+    token: "--chart-1 … --chart-5",
+    defaultHex: "#73574a #5b793f #5b5ddf #7e756c #9a918a",
+    defaultChip: "#5b793f",
+    paperHex: "#2b2622 #4a6741 #3e568a #8f5a38 #6f685e",
+    paperChip: "#4a6741",
+    note: "Mineral pigments, all ≥ 4.9:1 AA on paper and cards",
+  },
+]
+
+function SwatchDot({ color }: { color: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="inline-block size-3 shrink-0 rounded-full border border-foreground/20"
+      style={{ backgroundColor: color }}
+    />
+  )
+}
+
+export function FoundationsPaperSwatches() {
+  return (
+    <PreviewWell className="p-5">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {PALETTE_SWATCH_SPECIMENS.map((spec) => (
+          <div
+            className="flex min-w-0 flex-col gap-3 rounded-xl border border-border bg-surface-3 p-4"
+            key={spec.id}
+          >
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="text-sm font-medium text-foreground">
+                {spec.name}
+              </span>
+              <code className="font-mono text-xs text-muted-foreground">
+                {spec.selector}
+              </code>
+            </div>
+
+            <div
+              className="flex flex-col gap-2.5 rounded-lg border p-3.5"
+              style={{
+                backgroundColor: spec.canvas,
+                borderColor: spec.border,
+                color: spec.ink,
+              }}
+            >
+              <div
+                className="flex flex-col gap-2 rounded-md border p-3"
+                style={{
+                  backgroundColor: spec.card,
+                  borderColor: spec.border,
+                }}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-display text-base leading-tight">
+                    Paper and ink
+                  </span>
+                  <span
+                    className="rounded-full px-2 py-0.5 text-[11px] font-medium"
+                    style={{
+                      backgroundColor: spec.primary,
+                      color: spec.primaryFg,
+                    }}
+                  >
+                    Primary
+                  </span>
+                </div>
+                <p className="text-xs leading-relaxed" style={{ color: spec.mutedInk }}>
+                  Quiet surfaces let headings, controls, and hairlines stay calm
+                  across long reading sessions.
+                </p>
+                <div className="flex items-center gap-2 pt-0.5">
+                  <span
+                    className="rounded-xs px-2 py-0.5 text-[11px] font-medium"
+                    style={{
+                      backgroundColor: spec.muted,
+                      color: spec.ink,
+                    }}
+                  >
+                    Muted fill
+                  </span>
+                  <span
+                    className="rounded-xs border px-2 py-0.5 text-[11px]"
+                    style={{
+                      borderColor: spec.input,
+                      color: spec.mutedInk,
+                    }}
+                  >
+                    Input edge
+                  </span>
+                  <span
+                    className="ml-auto text-[11px] font-medium"
+                    style={{ color: spec.destructive }}
+                  >
+                    Error
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-5 gap-1.5">
+              {spec.swatches.map((swatch) => (
+                <div className="flex min-w-0 flex-col gap-1" key={swatch.label}>
+                  <div
+                    className="h-6 rounded-xs border border-black/10"
+                    style={{ backgroundColor: swatch.hex }}
+                    title={`${swatch.label}: ${swatch.hex}`}
+                  />
+                  <span className="truncate font-mono text-[10px] text-muted-foreground">
+                    {swatch.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <p className="font-mono text-xs text-muted-foreground">
+              {spec.summary}
+            </p>
+          </div>
+        ))}
+      </div>
+    </PreviewWell>
+  )
+}
+
+export function FoundationsPaperPreview() {
+  const { settings, update } = useKitSettings()
+  const { resolvedTheme } = useTheme()
+  const [mounted, setMounted] = React.useState(false)
+  const [previewPalette, setPreviewPalette] =
+    React.useState<ThemePalette>("paper")
+  const [tab, setTab] = React.useState(0)
+  const [warmEnabled, setWarmEnabled] = React.useState(true)
+  const [preserveDark, setPreserveDark] = React.useState(true)
+  const [query, setQuery] = React.useState("")
+
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  const isDark = mounted && resolvedTheme === "dark"
+  const appliedToPage = settings.palette === "paper"
+
+  return (
+    <PlaygroundFigure>
+      <PlaygroundStage className="p-0">
+        <div
+          className="w-full bg-background p-6 text-foreground transition-colors duration-(--duration-fast) ease-(--ease-standard)"
+          data-palette={previewPalette}
+        >
+          <SurfaceProvider value={1}>
+            <div className="flex flex-col gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-medium text-muted-foreground">
+                    {isDark
+                      ? "Dark mode active (palette preset applies in light mode)"
+                      : previewPalette === "paper"
+                        ? "Warm paper & ink (data-palette=\"paper\")"
+                        : "Default light palette"}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <Badge>Neutral</Badge>
+                  <Badge color="sage">AAA ink</Badge>
+                </div>
+              </div>
+
+              <Elevated className="flex flex-col gap-5 p-5" offset={2} shadowLevel={2}>
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4">
+                  <div className="flex flex-col gap-1">
+                    <h4 className="font-display text-xl text-foreground">
+                      Release notes
+                    </h4>
+                    <p className="text-sm text-muted-foreground">
+                      Opt-in warm archival surfaces with sumi charcoal ink and
+                      AA-verified muted text.
+                    </p>
+                  </div>
+                  <Tabs onSelect={setTab} selectedIndex={tab} size="sm">
+                    <TabsItem index={0} label="Overview" />
+                    <TabsItem index={1} label="Tokens" />
+                    <TabsItem index={2} label="Checks" />
+                  </Tabs>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <Input
+                    aria-label="Filter tokens"
+                    onChange={(event) => setQuery(event.currentTarget.value)}
+                    placeholder="Filter tokens..."
+                    start={<MagnifyingGlassIcon />}
+                    type="search"
+                    value={query}
+                  />
+                  <Input
+                    aria-label="Preset attribute"
+                    defaultValue='data-palette="paper"'
+                    readOnly
+                    variant="filled"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-1 rounded-lg bg-muted/60 px-3 py-1.5">
+                  <Switch
+                    checked={warmEnabled}
+                    label="Warm paper canvas and ivory cards"
+                    onToggle={() => setWarmEnabled((value) => !value)}
+                  />
+                  <label className="flex cursor-pointer items-center gap-2.5 px-1 py-1.5 text-sm text-foreground select-none">
+                    <Checkbox
+                      checked={preserveDark}
+                      onCheckedChange={setPreserveDark}
+                    />
+                    <span>Keep dark mode untouched when enabled</span>
+                  </label>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <Button variant="primary">Apply preset</Button>
+                  <Button variant="default">Save draft</Button>
+                  <Button variant="outlined">Compare</Button>
+                  <Button variant="ghost">Reset</Button>
+                  <Button variant="destructive">Discard</Button>
+                </div>
+              </Elevated>
+            </div>
+          </SurfaceProvider>
+        </div>
+      </PlaygroundStage>
+
+      <PlaygroundRow label="Preview">
+        <PlaygroundOptions
+          label="Light mode palette preview"
+          onValueChange={setPreviewPalette}
+          options={[
+            { value: "default", label: "Default" },
+            { value: "paper", label: "Paper" },
+          ]}
+          value={previewPalette}
+        />
+      </PlaygroundRow>
+
+      <PlaygroundRow className="flex-wrap justify-between">
+        {isDark ? (
+          <>
+            <span className="pl-1 text-xs text-muted-foreground">
+              Dark mode stays unchanged while <code>data-palette="paper"</code>{" "}
+              is set.
+            </span>
+            <Button
+              onClick={() => update("theme", "light")}
+              size="sm"
+              variant="outlined"
+            >
+              Switch to light
+            </Button>
+          </>
+        ) : (
+          <>
+            <span className="pl-1 text-xs text-muted-foreground">
+              {appliedToPage
+                ? "Warm paper palette is active across the docs."
+                : "Try the warm paper palette across the entire docs site."}
+            </span>
+            <Button
+              onClick={() =>
+                update("palette", appliedToPage ? "default" : "paper")
+              }
+              size="sm"
+              variant={appliedToPage ? "primary" : "outlined"}
+            >
+              {appliedToPage ? "Using paper on page" : "Apply to page"}
+            </Button>
+          </>
+        )}
+      </PlaygroundRow>
+    </PlaygroundFigure>
+  )
+}
+
+export function FoundationsPaperTokenDiff() {
+  return (
+    <DocsTable
+      headers={["Token", "Default light", "Paper light", "Contrast & role"]}
+      rows={PAPER_TOKEN_DIFF.map((row) => [
+        <code className="font-mono text-xs text-foreground" key="token">
+          {row.token}
+        </code>,
+        <span
+          className="inline-flex items-center gap-1.5 font-mono text-xs"
+          key="default"
+        >
+          <SwatchDot color={row.defaultChip ?? row.defaultHex} />
+          <span>{row.defaultHex}</span>
+        </span>,
+        <span
+          className="inline-flex items-center gap-1.5 font-mono text-xs text-foreground"
+          key="paper"
+        >
+          <SwatchDot color={row.paperChip ?? row.paperHex} />
+          <span>{row.paperHex}</span>
+        </span>,
+        <span className="text-xs text-muted-foreground" key="note">
+          {row.note}
+        </span>,
+      ])}
+    />
   )
 }
 
