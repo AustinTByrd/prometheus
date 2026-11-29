@@ -75,11 +75,11 @@ export default function HighlightPage() {
 
       <DocsSection id="wrapping" title="Multi-line wrapping">
         <DocsProse>
-          Inline padding clones across wrapped fragments via{" "}
-          <code>box-decoration-break: clone</code>, and each wrapped line
-          receives its own aligned SVG mark measured from the inline box
-          fragments. Drag the width slider to see the marks reflow across two
-          and three lines.
+          Marks add no padding, so the text keeps the exact same position and
+          wrapping whether or not it is highlighted. Each wrapped line receives
+          its own aligned SVG mark measured from the inline box fragments, and
+          the mark bleeds slightly past the text on either side. Drag the width
+          slider to see the marks reflow across two and three lines.
         </DocsProse>
         <HighlightMultilineDemo />
       </DocsSection>

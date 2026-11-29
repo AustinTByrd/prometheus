@@ -184,47 +184,59 @@ type HighlightSvgProps = {
   fragment?: LineFragment
 }
 
+// Horizontal bleed each mark extends past the text on both sides. The mark is
+// drawn outside the text box instead of padding it, so wrapping a word in a
+// Highlight never moves the text or the content around it.
+const BLEED_X: Record<HighlightVariant, string> = {
+  marker: "0.22em",
+  brush: "0.28em",
+  underline: "0.08em",
+  circle: "0.38em",
+}
+
 function fragmentBoxStyle(
   variant: HighlightVariant,
   fragment: LineFragment,
 ): CSSProperties {
+  const bleed = BLEED_X[variant]
+  const horizontal = {
+    left: `calc(${fragment.left}px - ${bleed})`,
+    width: `calc(${fragment.width}px + ${bleed} * 2)`,
+  }
+
   switch (variant) {
     case "marker":
       return {
-        left: `calc(${fragment.left}px - 0.04em)`,
+        ...horizontal,
         top: `calc(${fragment.top}px + 0.04em)`,
-        width: `calc(${fragment.width}px + 0.08em)`,
         height: `${fragment.height}px`,
       }
     case "brush":
       return {
-        left: `calc(${fragment.left}px - 0.06em)`,
+        ...horizontal,
         top: `calc(${fragment.top}px - 0.02em)`,
-        width: `calc(${fragment.width}px + 0.12em)`,
         height: `calc(${fragment.height}px + 0.06em)`,
       }
     case "underline":
       return {
-        left: `calc(${fragment.left}px - 0.04em)`,
+        ...horizontal,
         top: `calc(${fragment.top + fragment.height}px - 0.16em)`,
-        width: `calc(${fragment.width}px + 0.08em)`,
         height: "0.34em",
       }
     case "circle":
       return {
-        left: `calc(${fragment.left}px - 0.16em)`,
+        ...horizontal,
         top: `calc(${fragment.top}px - 0.18em)`,
-        width: `calc(${fragment.width}px + 0.32em)`,
         height: `calc(${fragment.height}px + 0.36em)`,
       }
   }
 }
 
 const SINGLE_LINE_POSITION: Record<HighlightVariant, string> = {
-  marker: "-inset-x-[0.04em] top-[0.04em] h-full w-[calc(100%+0.08em)]",
-  brush: "-inset-x-[0.06em] -top-[0.02em] h-[calc(100%+0.06em)] w-[calc(100%+0.12em)]",
-  underline: "-inset-x-[0.04em] -bottom-[0.14em] h-[0.34em] w-[calc(100%+0.08em)]",
-  circle: "-inset-x-[0.16em] -inset-y-[0.18em] h-[calc(100%+0.36em)] w-[calc(100%+0.32em)]",
+  marker: "-inset-x-[0.22em] top-[0.04em] h-full w-[calc(100%+0.44em)]",
+  brush: "-inset-x-[0.28em] -top-[0.02em] h-[calc(100%+0.06em)] w-[calc(100%+0.56em)]",
+  underline: "-inset-x-[0.08em] -bottom-[0.14em] h-[0.34em] w-[calc(100%+0.16em)]",
+  circle: "-inset-x-[0.38em] -inset-y-[0.18em] h-[calc(100%+0.36em)] w-[calc(100%+0.76em)]",
 }
 
 function transitionDelayFor(delayMs: number, lineIndex: number, extraMs = 0) {
@@ -444,12 +456,8 @@ function Highlight({
     <span
       className={cn(
         chartTokens,
-        "group/highlight relative isolate inline [box-decoration-break:clone] [-webkit-box-decoration-break:clone]",
+        "group/highlight relative isolate inline",
         isPalette && "dark:[--highlight-fill-mix:100%]",
-        variant === "marker" && "px-[0.18em]",
-        variant === "brush" && "px-[0.22em]",
-        variant === "underline" && "px-[0.04em]",
-        variant === "circle" && "px-[0.22em]",
         className,
       )}
       data-drawn={drawn ? "true" : "false"}
