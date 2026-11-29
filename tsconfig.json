@@ -74,6 +74,9 @@
       "@/lib/chart-palette": [
         "./registry/lib/chart-palette.ts"
       ],
+      "@/components/ui/accordion": [
+        "./registry/ui/accordion.tsx"
+      ],
       "@/components/ui/button": [
         "./registry/ui/button.tsx"
       ],
@@ -142,6 +145,9 @@
       ],
       "@/components/ui/error": [
         "./registry/ui/error.tsx"
+      ],
+      "@/components/ui/faq": [
+        "./registry/ui/faq.tsx"
       ],
       "@/components/ui/form": [
         "./registry/ui/form.tsx"

@@ -192,6 +192,8 @@
         "AustinTByrd/prometheus/badge",
         "AustinTByrd/prometheus/list",
         "AustinTByrd/prometheus/tabs",
+        "AustinTByrd/prometheus/accordion",
+        "AustinTByrd/prometheus/faq",
         "AustinTByrd/prometheus/agent",
         "AustinTByrd/prometheus/changelog"
       ],
@@ -364,6 +366,8 @@
         "AustinTByrd/prometheus/badge",
         "AustinTByrd/prometheus/list",
         "AustinTByrd/prometheus/tabs",
+        "AustinTByrd/prometheus/accordion",
+        "AustinTByrd/prometheus/faq",
         "AustinTByrd/prometheus/agent",
         "AustinTByrd/prometheus/changelog"
       ],
@@ -1560,6 +1564,50 @@
           "path": "registry/ui/tabs.tsx",
           "type": "registry:ui",
           "target": "components/ui/tabs.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "accordion",
+      "title": "Accordion",
+      "description": "Base UI accordion on Prometheus tokens with single or multi-expand, smooth height and indicator motion, reduced-motion snap, keyboard navigation, and hidden=\"until-found\" enabled by default so browser find-in-page opens matching answers.",
+      "dependencies": [
+        "@base-ui/react",
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/prometheus/elevated",
+        "AustinTByrd/prometheus/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/accordion.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/accordion.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "faq",
+      "title": "FAQ",
+      "description": "Composable Q/A FAQ block built on Prometheus Accordion with stacked and split layouts, hairline/contained/separated framing, category tabs or grouped sections, and find-in-page support via hidden=\"until-found\".",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/prometheus/accordion",
+        "AustinTByrd/prometheus/elevated",
+        "AustinTByrd/prometheus/tabs",
+        "AustinTByrd/prometheus/typography",
+        "AustinTByrd/prometheus/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/faq.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/faq.tsx"
         }
       ],
       "type": "registry:ui"

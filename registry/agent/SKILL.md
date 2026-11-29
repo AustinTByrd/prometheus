@@ -43,6 +43,8 @@ Bare names like `button` mean official shadcn. Prometheus items use `AustinTByrd
 | Portable hover / theme bridges | `AustinTByrd/prometheus/theme` (`bg-hover`, `bg-hover-light`) |
 | Hover that glides between items | `useFluidHover`, `FluidHoverHighlight` from `@/lib/fluid-hover` |
 | Rows of links (roles, posts) | `List`, `ListItem` from `@/components/ui/list` |
+| Collapsible disclosure rows | `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionPanel` from `@/components/ui/accordion` |
+| Question-and-answer FAQ section | `Faq`, `FaqHeader`, `FaqCategories`, `FaqList`, `FaqGroup`, `FaqItem` from `@/components/ui/faq` |
 | Type ramp, prose | `text-xs` through `text-5xl`. `font-display` from `text-xl`. Long-form uses `prose`. Drop caps use `drop-cap` |
 | Viewport widths | `breakpoints` from `@/lib/breakpoints`. The mobile split is `breakpoints.md` |
 | Charts | `@/components/ui/data-display` (`BarChart`, `LineChart`, `ChartKey`, `ChartGrid`) |
