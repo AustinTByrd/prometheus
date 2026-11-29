@@ -540,6 +540,56 @@ export const machines: Machine[] = [
     ],
   },
   {
+    id: "empty-fix-flow",
+    title: "Empty fix-flow",
+    summary:
+      "EmptyState turns an empty view into an inline fix-flow: the action spins in place, collapses to cede focus while nodes bridge and sync, pops a check on success, and dissolves straight into the populated content.",
+    source: "registry/ui/empty.tsx",
+    drivenBy: "status prop (idle, loading, syncing, success, revealed) and polite live announcements",
+    slugs: ["empty"],
+    initial: "idle",
+    states: [
+      {
+        id: "idle",
+        label: "Idle",
+        detail: "Disconnected bridge or icon, copy, and the primary action button.",
+        at: [0, 0],
+      },
+      {
+        id: "loading",
+        label: "Loading",
+        detail: "Action swaps in place to a centered Spinner with aria-busy while the handshake starts.",
+        at: [1, 0],
+      },
+      {
+        id: "syncing",
+        label: "Syncing",
+        detail: "Actions collapse away, nodes slide closer with a flowing stream, and copy pushes upward.",
+        at: [2, 0],
+      },
+      {
+        id: "success",
+        label: "Success",
+        detail: "Stream settles on a solid sage rail with a spring check badge and confirmation copy.",
+        at: [2, 1],
+      },
+      {
+        id: "revealed",
+        label: "Revealed",
+        detail: "The empty stage dissolves and populated content rises into place with focus handoff.",
+        at: [1, 1],
+      },
+    ],
+    transitions: [
+      { from: "idle", to: "loading", event: "START", detail: "Primary fix action triggered." },
+      { from: "loading", to: "syncing", event: "CONNECTED", detail: "Auth or setup handoff succeeded.", after: 650 },
+      { from: "loading", to: "idle", event: "CANCEL", detail: "Action canceled or dismissed." },
+      { from: "syncing", to: "success", event: "SYNCED", detail: "Initial data finished syncing.", after: 1800 },
+      { from: "success", to: "revealed", event: "REVEAL", detail: "Confirmation beat completes and content takes over.", after: 1000 },
+      { from: "revealed", to: "idle", event: "RESET", detail: "Integration disconnected or view cleared." },
+    ],
+  },
+  {
     id: "data-view",
     title: "Data view",
     summary:
