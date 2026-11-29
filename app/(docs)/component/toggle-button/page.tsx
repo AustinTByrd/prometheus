@@ -12,6 +12,7 @@ import {
   DocsSection,
   DocsTable,
 } from "@/components/site/docs-article"
+import { MachineSections, statesToc } from "@/components/site/machine-sections"
 import { getCatalogItem } from "@/lib/catalog"
 
 export const metadata: Metadata = {
@@ -33,7 +34,7 @@ export default function ToggleButtonPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={toc}>
+    <DocsArticle lede={item.description} title={item.title} toc={[...toc, ...statesToc("toggle-button")]}>
       <DocsSection id="state" title="Selected state">
         <DocsProse>
           Off, it is the default Button: a surface one short shadow above the
@@ -95,6 +96,7 @@ export default function ToggleButtonPage() {
           <code>multiple</code>, and <code>orientation</code>.
         </DocsProse>
       </DocsSection>
+      <MachineSections slug="toggle-button" />
     </DocsArticle>
   )
 }

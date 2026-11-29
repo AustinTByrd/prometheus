@@ -22,6 +22,7 @@ function llmsTxt() {
     "- [Design guidelines](/guidelines)",
     "- [Foundations](/foundations)",
     "- [Typography](/typography)",
+    "- [State machines](/state-machines)",
     "- [Registry index](/r/registry.json)",
     "",
     "## System",

@@ -7,6 +7,7 @@ import {
   DocsSection,
   DocsTable,
 } from "@/components/site/docs-article"
+import { MachineSections, statesToc } from "@/components/site/machine-sections"
 import { getCatalogItem } from "@/lib/catalog"
 
 export const metadata: Metadata = {
@@ -26,7 +27,7 @@ export default function MenuPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={toc}>
+    <DocsArticle lede={item.description} title={item.title} toc={[...toc, ...statesToc("menu")]}>
       <DocsSection id="usage" title="Usage">
         <DocsProse>
           The popup lifts two surface steps and uses Lisse corners. Prefer{" "}
@@ -57,6 +58,7 @@ export default function MenuPage() {
           ]}
         />
       </DocsSection>
+      <MachineSections slug="menu" />
     </DocsArticle>
   )
 }

@@ -7,6 +7,7 @@ import {
   DocsSection,
   DocsTable,
 } from "@/components/site/docs-article"
+import { MachineSections, statesToc } from "@/components/site/machine-sections"
 import { getCatalogItem } from "@/lib/catalog"
 
 export const metadata: Metadata = {
@@ -26,7 +27,7 @@ export default function SwitchPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={toc}>
+    <DocsArticle lede={item.description} title={item.title} toc={[...toc, ...statesToc("switch")]}>
       <DocsSection id="usage" title="Usage">
         <DocsProse>
           Off, the track is the accent surface. On, it fills with primary. The
@@ -50,6 +51,7 @@ export default function SwitchPage() {
           ]}
         />
       </DocsSection>
+      <MachineSections slug="switch" />
     </DocsArticle>
   )
 }

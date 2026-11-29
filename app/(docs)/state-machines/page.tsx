@@ -12,7 +12,7 @@ import { getCatalogItem } from "@/lib/catalog"
 import { machines } from "@/lib/state-machines"
 
 const lede =
-  "Every component that changes over time is a state machine, whether or not its code says so. These are the ones in Prometheus, each drawn from its source."
+  "Every interactive component is a state machine, whether or not its code says so. Inspect any state, its ARIA and DOM contract, its focus behavior, and the live component in that state."
 
 export const metadata: Metadata = {
   title: "State machines — Prometheus",
@@ -30,12 +30,13 @@ export default function StateMachinesPage() {
     <DocsArticle lede={lede} title="State machines" toc={toc}>
       <DocsSection id="inventory" title="Inventory">
         <DocsProse>
-          Each machine below runs the same transitions as the component. Where
-          a preview sits above the diagram, the real component drives it, and
-          the events move the real component. The rest step through by hand.
+          Each machine below runs the same transitions as the real component.
+          Interact with the preview above a diagram, click any state in the
+          grouped switcher or graph to inspect it directly, or copy a link to
+          point straight at a specific state.
         </DocsProse>
         <DocsTable
-          headers={["Machine", "Used by", "States", "Driven by"]}
+          headers={["Machine", "Used by", "States", "Transitions", "Driven by"]}
           rows={machines.map((machine) => [
             <a href={`#${machine.id}`} key="m">
               {machine.title}
@@ -48,6 +49,7 @@ export default function StateMachinesPage() {
               ))}
             </span>,
             machine.states.length,
+            machine.transitions.length,
             machine.drivenBy,
           ])}
         />
