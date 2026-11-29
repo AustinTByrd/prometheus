@@ -35,6 +35,9 @@
       "@/lib/smooth-corners": [
         "./registry/lib/smooth-corners.tsx"
       ],
+      "@/lib/concentric-radius": [
+        "./registry/lib/concentric-radius.ts"
+      ],
       "@/lib/motion": [
         "./registry/lib/motion.ts"
       ],
@@ -43,6 +46,9 @@
       ],
       "@/lib/fluid-hover": [
         "./registry/lib/fluid-hover.tsx"
+      ],
+      "@/lib/drag-handle": [
+        "./registry/lib/drag-handle.tsx"
       ],
       "@/lib/typography": [
         "./registry/lib/typography.ts"
@@ -110,6 +116,9 @@
       "@/components/ui/menu": [
         "./registry/ui/menu.tsx"
       ],
+      "@/components/ui/popover": [
+        "./registry/ui/popover.tsx"
+      ],
       "@/components/ui/slider": [
         "./registry/ui/slider.tsx"
       ],
@@ -163,6 +172,9 @@
       ],
       "@/components/ui/tabs": [
         "./registry/ui/tabs.tsx"
+      ],
+      "@/components/ui/highlight": [
+        "./registry/ui/highlight.tsx"
       ]
     }
   },

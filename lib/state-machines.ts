@@ -231,6 +231,110 @@ export const machines: Machine[] = [
     ],
   },
   {
+    id: "popover",
+    title: "Popover presence",
+    summary:
+      "Click or keyboard opens immediately and can move focus into the popup for links, inputs, and actions. When a trigger sets openOnHover (as PopoverSourceChip does), hover waits on delay and closes after closeDelay so the pointer can cross into the preview card without losing it.",
+    source: "registry/ui/popover.tsx",
+    drivenBy:
+      "Base UI Popover, Trigger openOnHover, delay, and closeDelay, createPopoverHandle, data-open and data-closed, onOpenChangeComplete",
+    slugs: ["popover"],
+    initial: "closed",
+    states: [
+      {
+        id: "closed",
+        label: "Closed",
+        detail: "Popup is unmounted. Focus and pointer rest on the page or the trigger.",
+        at: [0, 0],
+      },
+      {
+        id: "delayed",
+        label: "Delayed",
+        detail:
+          "Hover intent on an openOnHover trigger. The delay timer is running before the popup mounts.",
+        at: [1, 0],
+      },
+      {
+        id: "entering",
+        label: "Entering",
+        detail:
+          "Popup mounted with data-open. Fade and zoom over --duration-fast from the anchor edge.",
+        at: [2, 0],
+      },
+      {
+        id: "open",
+        label: "Open",
+        detail:
+          "Interactive beside the anchor. Holds links, filters, or forms. Click-opened popovers stay open until Escape, close press, or an outside press.",
+        at: [2, 1],
+      },
+      {
+        id: "exiting",
+        label: "Exiting",
+        detail: "data-closed. Exit transition over --duration-exit, then the portal unmounts.",
+        at: [1, 1],
+      },
+    ],
+    transitions: [
+      {
+        from: "closed",
+        to: "entering",
+        event: "PRESS",
+        detail: "Trigger clicked, tapped, or activated with Enter/Space. Opens immediately.",
+      },
+      {
+        from: "closed",
+        to: "delayed",
+        event: "HOVER",
+        guard: "openOnHover with delay",
+        detail: "Pointer entered a hover-enabled trigger such as PopoverSourceChip.",
+      },
+      {
+        from: "delayed",
+        to: "entering",
+        event: "DELAY_END",
+        detail: "Hover delay elapsed. The preview card mounts without stealing focus.",
+        after: 180,
+      },
+      {
+        from: "delayed",
+        to: "closed",
+        event: "UNHOVER",
+        detail: "Pointer left before the hover delay finished.",
+      },
+      {
+        from: "entering",
+        to: "open",
+        event: "ANIMATION_END",
+        detail: "onOpenChangeComplete(true).",
+        after: 160,
+      },
+      {
+        from: "open",
+        to: "exiting",
+        event: "UNHOVER",
+        guard: "opened by hover",
+        detail: "Pointer left both trigger and popup after closeDelay.",
+      },
+      { from: "open", to: "exiting", event: "ESCAPE", detail: "Escape key. Focus returns to the trigger." },
+      { from: "open", to: "exiting", event: "OUTSIDE_PRESS", detail: "Press outside the popup." },
+      { from: "open", to: "exiting", event: "CLOSE", detail: "PopoverClose press, trigger toggle, or open set to false." },
+      {
+        from: "exiting",
+        to: "closed",
+        event: "ANIMATION_END",
+        detail: "onOpenChangeComplete(false). The popup unmounts.",
+        after: 180,
+      },
+      {
+        from: "exiting",
+        to: "entering",
+        event: "OPEN",
+        detail: "Reopened during the exit transition.",
+      },
+    ],
+  },
+  {
     id: "drawer",
     title: "Drawer swipe",
     summary:
@@ -537,6 +641,56 @@ export const machines: Machine[] = [
       { from: "skeleton", to: "revealing", event: "LOADED", detail: "The data arrived." },
       { from: "revealing", to: "content", event: "REVEAL_END", detail: "The last piece lands.", after: 320 },
       { from: "content", to: "held", event: "LOADING", detail: "A refetch. The next skeleton is drawn from the data on screen." },
+    ],
+  },
+  {
+    id: "empty-fix-flow",
+    title: "Empty fix-flow",
+    summary:
+      "EmptyState turns an empty view into an inline fix-flow: the action spins in place, collapses to cede focus while nodes bridge and sync, pops a check on success, and dissolves straight into the populated content.",
+    source: "registry/ui/empty.tsx",
+    drivenBy: "status prop (idle, loading, syncing, success, revealed) and polite live announcements",
+    slugs: ["empty"],
+    initial: "idle",
+    states: [
+      {
+        id: "idle",
+        label: "Idle",
+        detail: "Disconnected bridge or icon, copy, and the primary action button.",
+        at: [0, 0],
+      },
+      {
+        id: "loading",
+        label: "Loading",
+        detail: "Action swaps in place to a centered Spinner with aria-busy while the handshake starts.",
+        at: [1, 0],
+      },
+      {
+        id: "syncing",
+        label: "Syncing",
+        detail: "Actions collapse away, nodes slide closer with a flowing stream, and copy pushes upward.",
+        at: [2, 0],
+      },
+      {
+        id: "success",
+        label: "Success",
+        detail: "Stream settles on a solid sage rail with a spring check badge and confirmation copy.",
+        at: [2, 1],
+      },
+      {
+        id: "revealed",
+        label: "Revealed",
+        detail: "The empty stage dissolves and populated content rises into place with focus handoff.",
+        at: [1, 1],
+      },
+    ],
+    transitions: [
+      { from: "idle", to: "loading", event: "START", detail: "Primary fix action triggered." },
+      { from: "loading", to: "syncing", event: "CONNECTED", detail: "Auth or setup handoff succeeded.", after: 650 },
+      { from: "loading", to: "idle", event: "CANCEL", detail: "Action canceled or dismissed." },
+      { from: "syncing", to: "success", event: "SYNCED", detail: "Initial data finished syncing.", after: 1800 },
+      { from: "success", to: "revealed", event: "REVEAL", detail: "Confirmation beat completes and content takes over.", after: 1000 },
+      { from: "revealed", to: "idle", event: "RESET", detail: "Integration disconnected or view cleared." },
     ],
   },
   {

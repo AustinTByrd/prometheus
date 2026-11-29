@@ -48,9 +48,11 @@ export const dedicatedSlugs = new Set([
   "empty",
   "error",
   "form",
+  "highlight",
   "tooltip",
   "lightbox",
   "menu",
+  "popover",
   "slider",
   "tabs",
   "bar-chart",
@@ -58,6 +60,7 @@ export const dedicatedSlugs = new Set([
   "badge",
   "avatar",
   "data-foundations",
+  "sheet",
   "sidebar",
 ])
 
@@ -157,7 +160,7 @@ export const catalog: CatalogItem[] = [
     slug: "empty",
     title: "Empty",
     description:
-      "Empty state with an icon slot, a title, one sentence, and actions.",
+      "Static empty views and composable fix-flow takeovers that move from idle through loading, syncing, and success into the revealed content.",
     category: "Components",
   },
   {
@@ -179,6 +182,13 @@ export const catalog: CatalogItem[] = [
     title: "Form",
     description:
       "react-hook-form and zod. Field errors, a root error, and a submit button that shows Spinner while pending.",
+    category: "Components",
+  },
+  {
+    slug: "highlight",
+    title: "Highlight",
+    description:
+      "Inline SVG text highlights behind prose or display copy: marker, brush, underline, and circle variants. Isolated stacking keeps marks above parent backgrounds, wraps across lines, and draws in while respecting reduced motion.",
     category: "Components",
   },
   {
@@ -210,6 +220,13 @@ export const catalog: CatalogItem[] = [
     category: "Components",
   },
   {
+    slug: "popover",
+    title: "Popover",
+    description:
+      "Base UI popover that lifts two surface steps off its substrate, with Lisse smooth corners, hover-or-click source-chip preview cards, and anchored interactive panels.",
+    category: "Components",
+  },
+  {
     slug: "radio-group",
     title: "Radio group",
     description:
@@ -227,7 +244,7 @@ export const catalog: CatalogItem[] = [
     slug: "sheet",
     title: "Sheet",
     description:
-      "Base UI sheet that lifts four surface steps off its substrate, inset 8px from the window edge with smooth corners all round.",
+      "Base UI sheet that lifts four surface steps off its substrate, inset 8px from the window edge with smooth corners all round and an optional cursor-following drag handle.",
     category: "Components",
   },
   {

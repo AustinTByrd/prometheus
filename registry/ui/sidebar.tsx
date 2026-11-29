@@ -7,6 +7,10 @@ import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 import {
+  DragHandleGrip,
+  useDragHandle,
+} from "@/lib/drag-handle"
+import {
   FluidHoverHighlight,
   fluidHoverTargetHasFill,
   useFluidHover,
@@ -72,6 +76,7 @@ type SidebarContextProps = {
   preferredWidth: number | null
   drag: SidebarResizeDrag | null
   startResize: (event: React.PointerEvent<HTMLElement>) => boolean
+  resizeTo: (width: number) => void
   resetResize: () => void
 }
 
@@ -256,6 +261,20 @@ function SidebarProvider({
     } catch {}
   }, [defaultWidth, storageKey])
 
+  const resizeTo = React.useCallback(
+    (next: number) => {
+      if (resize === "none") return
+      if (resize === "fixed") {
+        setOpen(next >= width / 2)
+        return
+      }
+      const clamped = Math.round(Math.min(Math.max(next, minWidth), maxWidth))
+      commitWidth(clamped)
+      setOpen(true)
+    },
+    [commitWidth, maxWidth, minWidth, resize, setOpen, width],
+  )
+
   const startResize = React.useCallback(
     (event: React.PointerEvent<HTMLElement>) => {
       if (resize === "none" || isMobile || event.button !== 0) return false
@@ -383,6 +402,7 @@ function SidebarProvider({
       preferredWidth,
       drag,
       startResize,
+      resizeTo,
       resetResize,
     }),
     [
@@ -401,6 +421,7 @@ function SidebarProvider({
       preferredWidth,
       drag,
       startResize,
+      resizeTo,
       resetResize,
     ],
   )
@@ -581,26 +602,128 @@ function SidebarRail({
   className,
   onClick,
   onPointerDown,
+  onPointerEnter,
+  onPointerMove,
+  onPointerLeave,
+  onFocus,
+  onBlur,
+  onKeyDown,
+  tabIndex,
+  ref: forwardedRef,
   ...props
 }: React.ComponentProps<"button">) {
-  const { toggleSidebar, resize, open, drag, startResize } = useSidebar()
+  const {
+    toggleSidebar,
+    resize,
+    open,
+    setOpen,
+    width,
+    minWidth,
+    maxWidth,
+    drag,
+    startResize,
+    resizeTo,
+  } = useSidebar()
   const travel = React.useRef(0)
+  const isResizable = resize !== "none"
+  const currentWidth = open ? Math.round(drag ? drag.width : width) : 0
+
+  const handle = useDragHandle<HTMLButtonElement>({
+    orientation: "vertical",
+    dragging: Boolean(drag),
+    restVisibility: "hover",
+    inset: 20,
+    gripLength: 36,
+    ref: forwardedRef,
+  })
 
   return (
     <button
+      ref={handle.ref}
+      type="button"
       data-sidebar="rail"
       data-slot="sidebar-rail"
-      data-resizable={resize === "none" ? undefined : ""}
-      data-dragging={drag ? "" : undefined}
+      data-resizable={isResizable ? "" : undefined}
       data-snapped={drag?.snapped ? "" : undefined}
-      aria-label={resize === "none" ? "Toggle Sidebar" : "Resize Sidebar"}
-      aria-expanded={open}
-      tabIndex={-1}
+      {...handle.dataAttributes}
+      role={isResizable ? "separator" : undefined}
+      aria-orientation={isResizable ? "vertical" : undefined}
+      aria-label={isResizable ? "Resize Sidebar" : "Toggle Sidebar"}
+      aria-expanded={isResizable ? undefined : open}
+      aria-valuenow={isResizable ? currentWidth : undefined}
+      aria-valuemin={
+        isResizable ? (resize === "fixed" ? 0 : minWidth) : undefined
+      }
+      aria-valuemax={
+        isResizable ? (resize === "fixed" ? width : maxWidth) : undefined
+      }
+      aria-valuetext={
+        isResizable
+          ? open
+            ? `${currentWidth} pixels`
+            : "Collapsed"
+          : undefined
+      }
+      tabIndex={tabIndex ?? (isResizable ? 0 : -1)}
+      onPointerEnter={(event) => {
+        onPointerEnter?.(event)
+        handle.handlers.onPointerEnter(event)
+      }}
+      onPointerMove={(event) => {
+        onPointerMove?.(event)
+        handle.handlers.onPointerMove(event)
+      }}
+      onPointerLeave={(event) => {
+        onPointerLeave?.(event)
+        handle.handlers.onPointerLeave(event)
+      }}
+      onFocus={(event) => {
+        onFocus?.(event)
+        handle.handlers.onFocus(event)
+      }}
+      onBlur={(event) => {
+        onBlur?.(event)
+        handle.handlers.onBlur()
+      }}
+      onKeyDown={(event) => {
+        onKeyDown?.(event)
+        if (event.defaultPrevented || !isResizable) return
+
+        const sidebar =
+          event.currentTarget.closest<HTMLElement>("[data-slot=sidebar]")
+        const direction = sidebar?.dataset.side === "right" ? -1 : 1
+        const step = event.shiftKey ? 8 : 16
+
+        if (resize === "fixed") {
+          if (event.key === "ArrowRight") {
+            event.preventDefault()
+            setOpen(direction === 1)
+          } else if (event.key === "ArrowLeft") {
+            event.preventDefault()
+            setOpen(direction === -1)
+          }
+          return
+        }
+
+        if (event.key === "ArrowRight") {
+          event.preventDefault()
+          resizeTo((open ? width : minWidth) + step * direction)
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault()
+          resizeTo((open ? width : minWidth) - step * direction)
+        } else if (event.key === "Home") {
+          event.preventDefault()
+          resizeTo(minWidth)
+        } else if (event.key === "End") {
+          event.preventDefault()
+          resizeTo(maxWidth)
+        }
+      }}
       onPointerDown={(event) => {
         onPointerDown?.(event)
         travel.current = 0
         if (event.defaultPrevented || !startResize(event)) return
-        const handle = event.currentTarget
+        const rail = event.currentTarget
         const startX = event.clientX
         const onMove = (moveEvent: PointerEvent) => {
           travel.current = Math.max(
@@ -608,10 +731,10 @@ function SidebarRail({
             Math.abs(moveEvent.clientX - startX),
           )
         }
-        handle.addEventListener("pointermove", onMove)
-        handle.addEventListener(
+        rail.addEventListener("pointermove", onMove)
+        rail.addEventListener(
           "lostpointercapture",
-          () => handle.removeEventListener("pointermove", onMove),
+          () => rail.removeEventListener("pointermove", onMove),
           { once: true },
         )
       }}
@@ -622,19 +745,25 @@ function SidebarRail({
         if (event.defaultPrevented || dragged) return
         toggleSidebar()
       }}
-      title={resize === "none" ? "Toggle Sidebar" : undefined}
+      title={isResizable ? undefined : "Toggle Sidebar"}
       className={cn(
-        "absolute inset-y-0 z-20 hidden w-4 transition-all ease-linear group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:start-1/2 after:w-[2px] after:transition-colors hover:after:bg-sidebar-border sm:flex ltr:-translate-x-1/2 rtl:-translate-x-1/2",
+        "absolute inset-y-0 z-20 hidden w-4 outline-none transition-colors ease-linear group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:start-1/2 after:w-px after:transition-colors hover:after:bg-sidebar-border sm:flex ltr:-translate-x-1/2 rtl:-translate-x-1/2",
         "in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize",
         "[[data-side=left][data-state=collapsed]_&]:cursor-e-resize [[data-side=right][data-state=collapsed]_&]:cursor-w-resize",
-        "data-resizable:cursor-ew-resize! data-dragging:after:bg-sidebar-border data-snapped:after:bg-sidebar-primary",
+        "data-resizable:cursor-ew-resize! data-resizable:touch-none data-dragging:after:bg-sidebar-border data-snapped:after:bg-sidebar-primary/60",
         "group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:left-full hover:group-data-[collapsible=offcanvas]:bg-sidebar",
         "[[data-side=left][data-collapsible=offcanvas]_&]:-right-2",
         "[[data-side=right][data-collapsible=offcanvas]_&]:-left-2",
         className,
       )}
       {...props}
-    />
+    >
+      <DragHandleGrip
+        handle={handle}
+        snapped={Boolean(drag?.snapped)}
+        className="[[data-side=left][data-collapsible=offcanvas]_&]:left-3/4 [[data-side=right][data-collapsible=offcanvas]_&]:left-1/4"
+      />
+    </button>
   )
 }
 

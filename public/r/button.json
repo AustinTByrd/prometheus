@@ -22,10 +22,10 @@
   ],
   "cssVars": {
     "light": {
-      "button-primary": "#3b2a21",
-      "button-primary-gradient": "linear-gradient(#665146 0%, #3b2a21 36.79% 60.86%, #503d33 100%)",
-      "button-primary-border": "rgb(31 18 12 / 0.68)",
-      "button-primary-foreground": "#fef1df"
+      "button-primary": "#221f1c",
+      "button-primary-gradient": "linear-gradient(#3f3a34 0%, #221f1c 36.79% 60.86%, #2f2b27 100%)",
+      "button-primary-border": "rgb(24 21 18 / 0.72)",
+      "button-primary-foreground": "#fbf9f4"
     },
     "dark": {
       "button-primary": "#f4e2c8",
