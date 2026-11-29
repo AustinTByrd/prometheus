@@ -28,7 +28,7 @@ const menuSlideClassName =
   "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2"
 
 const menuSurfaceClassName =
-  "relative max-h-(--available-height) w-max overflow-x-hidden overflow-y-auto p-1 text-foreground"
+  "relative max-h-(--available-height) w-max scroll-py-1 overflow-x-hidden overflow-y-auto p-1 text-foreground"
 
 function MenuPopup({
   className,

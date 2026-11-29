@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
-import { MenuDemo } from "@/app/demos/menu-docs"
+import { MenuDemo, ScrollableMenuDemo } from "@/app/demos/menu-docs"
 import {
   DocsArticle,
   DocsProse,
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
 const toc = [
   { id: "overview", title: "Overview" },
   { id: "usage", title: "Usage" },
+  { id: "scrolling", title: "Scrolling" },
   { id: "api", title: "API" },
 ]
 
@@ -36,6 +38,20 @@ export default function MenuPage() {
           when you want a Button.
         </DocsProse>
         <MenuDemo />
+      </DocsSection>
+      <DocsSection id="scrolling" title="Scrolling">
+        <DocsProse>
+          Long menus and submenus scroll inside the popup surface.{" "}
+          <code>MenuContent</code> and <code>MenuSubContent</code> set{" "}
+          <code>scroll-padding-block</code> (<code>scroll-py-1</code>) to match
+          their <code>p-1</code> padding, and{" "}
+          <Link href="/component/select">Select</Link> sets{" "}
+          <code>scroll-py-7</code> to clear its scroll arrows with the same{" "}
+          <code>p-1</code> inset, so keyboard navigation with <code>↑</code> and{" "}
+          <code>↓</code> keeps breathing room at the top and bottom edges
+          instead of gluing the active item to the scroll clip.
+        </DocsProse>
+        <ScrollableMenuDemo />
       </DocsSection>
       <DocsSection id="api" title="API">
         <DocsTable
