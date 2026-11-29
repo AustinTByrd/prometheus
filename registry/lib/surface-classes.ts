@@ -74,6 +74,7 @@ export const SURFACE_OFFSET = {
   menu: 2,
   popover: 2,
   tooltip: 2,
+  toast: 2,
   dialog: 4,
 } as const
 
@@ -82,5 +83,6 @@ export const SURFACE_SHADOW_LEVEL = {
   menu: 3,
   popover: 3,
   tooltip: 3,
+  toast: 3,
   dialog: 5,
 } as const

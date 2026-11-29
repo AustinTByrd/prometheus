@@ -182,6 +182,7 @@
         "AustinTByrd/prometheus/popover",
         "AustinTByrd/prometheus/slider",
         "AustinTByrd/prometheus/tooltip",
+        "AustinTByrd/prometheus/toast",
         "AustinTByrd/prometheus/lightbox",
         "AustinTByrd/prometheus/drawer",
         "AustinTByrd/prometheus/sheet",
@@ -360,6 +361,7 @@
         "AustinTByrd/prometheus/popover",
         "AustinTByrd/prometheus/slider",
         "AustinTByrd/prometheus/tooltip",
+        "AustinTByrd/prometheus/toast",
         "AustinTByrd/prometheus/lightbox",
         "AustinTByrd/prometheus/drawer",
         "AustinTByrd/prometheus/sheet",
@@ -1362,6 +1364,32 @@
           "path": "registry/ui/tooltip.tsx",
           "type": "registry:ui",
           "target": "components/ui/tooltip.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "toast",
+      "title": "Toast",
+      "description": "Base UI toast stack on the surface ladder: a collapsed deck that fans out on hover or focus, default, success, warning, and destructive variants, optional description, action, and dismiss, swipe to close, and a polite or urgent live region. Reduced motion fades instead of sliding.",
+      "dependencies": [
+        "@base-ui/react",
+        "@heroicons/react",
+        "@lisse/react",
+        "@lisse/core"
+      ],
+      "registryDependencies": [
+        "AustinTByrd/prometheus/button",
+        "AustinTByrd/prometheus/chart-palette",
+        "AustinTByrd/prometheus/elevated",
+        "AustinTByrd/prometheus/smooth-corners",
+        "AustinTByrd/prometheus/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/toast.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/toast.tsx"
         }
       ],
       "type": "registry:ui"

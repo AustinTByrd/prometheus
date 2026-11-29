@@ -57,6 +57,7 @@ Bare names like `button` mean official shadcn. Prometheus items use `AustinTByrd
 | Menu that lifts inside a dialog | `@/components/ui/select` |
 | Swipeable panel | `@/components/ui/drawer` |
 | Side panel | `@/components/ui/sheet` |
+| Transient notifications | `toast`, `ToastProvider`, `Toaster` from `@/components/ui/toast`. Mount one `ToastProvider` and `Toaster` at the root, then call `toast.success(...)` anywhere |
 
 ## Do not
 
