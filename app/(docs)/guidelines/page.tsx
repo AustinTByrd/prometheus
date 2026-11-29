@@ -201,6 +201,13 @@ export default function GuidelinesPage() {
               "Lisse squircles on Elevated and overlays. Prefer useCornerRef on popups; controls use CSS rounded-*. Pill and circle stay rounded-full.",
             ],
             [
+              "Data display",
+              <Link href="/data-display" key="data-display">
+                Data display
+              </Link>,
+              "Tabular numerals, KPI blocks, tables, charts, key-value lists, and container-driven reflow.",
+            ],
+            [
               "Focused task",
               <Link href="/component/dialog" key="dialog">
                 Dialog

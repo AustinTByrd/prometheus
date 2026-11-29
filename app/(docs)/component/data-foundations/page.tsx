@@ -106,11 +106,14 @@ export default function DataFoundationsPage() {
 
       <DocsSection id="usage" title="Usage">
         <DocsProse>
-          Leave <code>color</code> unset to follow the order. Set it to a
-          palette name to pin a series, or to any CSS color and the stroke,
-          hover, and tag shades mix from it. <code>chartPalette</code> exports
-          the order. Soft labels elsewhere use the same tags via{" "}
-          <Link href="/component/badge">Badge</Link>.
+          Leave           <code>color</code> unset to follow the order. Set it to a palette name
+          to pin a series, or to any CSS color and the stroke, hover, and tag
+          shades mix from it. <code>chartPalette</code> exports the order. Soft
+          labels elsewhere use the same tags via{" "}
+          <Link href="/component/badge">Badge</Link>. For tables, KPI blocks,
+          tabular numerals, and responsive layout patterns built on these
+          tokens, see the <Link href="/data-display">Data display</Link>{" "}
+          reference.
         </DocsProse>
         <CodeBlock>{usageSample}</CodeBlock>
       </DocsSection>

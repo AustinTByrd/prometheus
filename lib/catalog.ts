@@ -340,6 +340,7 @@ export function getDocsNav(): DocsNavItem[] {
         { title: "Design guidelines", url: "/guidelines" },
         { title: "Foundations", url: "/foundations" },
         { title: "Typography", url: "/typography" },
+        { title: "Data display", url: "/data-display" },
         { title: "State machines", url: "/state-machines" },
       ],
     },
