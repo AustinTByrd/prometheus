@@ -35,6 +35,9 @@
       "@/lib/smooth-corners": [
         "./registry/lib/smooth-corners.tsx"
       ],
+      "@/lib/concentric-radius": [
+        "./registry/lib/concentric-radius.ts"
+      ],
       "@/lib/motion": [
         "./registry/lib/motion.ts"
       ],
@@ -43,6 +46,9 @@
       ],
       "@/lib/fluid-hover": [
         "./registry/lib/fluid-hover.tsx"
+      ],
+      "@/lib/drag-handle": [
+        "./registry/lib/drag-handle.tsx"
       ],
       "@/lib/typography": [
         "./registry/lib/typography.ts"

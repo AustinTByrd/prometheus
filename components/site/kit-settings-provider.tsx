@@ -47,21 +47,26 @@ function applyKitDom(settings: KitSettings, resolvedTheme: string | undefined) {
 
   const mode = resolvedTheme === "dark" ? "dark" : "light"
   const accent = kitAccentValues[settings.accent][mode]
-  root.style.setProperty("--kit-accent", accent)
-  root.style.setProperty("--primary", accent)
-  root.style.setProperty("--ring", accent)
-  root.style.setProperty("--sidebar-primary", accent)
-  root.style.setProperty("--sidebar-ring", accent)
-  root.style.setProperty("--chart-1", accent)
 
-  if (settings.accent === "umber") {
-    // Restore button primary CSS vars from theme sheets by clearing overrides
+  if (settings.accent === "ink") {
+    root.style.removeProperty("--kit-accent")
+    root.style.removeProperty("--primary")
+    root.style.removeProperty("--ring")
+    root.style.removeProperty("--sidebar-primary")
+    root.style.removeProperty("--sidebar-ring")
+    root.style.removeProperty("--chart-1")
     root.style.removeProperty("--button-primary")
     root.style.removeProperty("--button-primary-foreground")
     root.style.removeProperty("--button-primary-border")
     root.style.removeProperty("--button-primary-gradient")
   } else {
-    const fg = mode === "dark" ? "#1C1918" : "#FEF1DF"
+    const fg = mode === "dark" ? "#1C1918" : "#FBF9F4"
+    root.style.setProperty("--kit-accent", accent)
+    root.style.setProperty("--primary", accent)
+    root.style.setProperty("--ring", accent)
+    root.style.setProperty("--sidebar-primary", accent)
+    root.style.setProperty("--sidebar-ring", accent)
+    root.style.setProperty("--chart-1", accent)
     root.style.setProperty("--button-primary", accent)
     root.style.setProperty("--button-primary-foreground", fg)
     root.style.setProperty("--button-primary-border", accent)
@@ -133,11 +138,17 @@ export function KitSettingsProvider({
     window.localStorage.setItem(KIT_STORAGE_KEY, JSON.stringify(settings))
   }, [ready, settings])
 
+  const { setTheme } = useTheme()
+
   const update = React.useCallback(
     <K extends keyof KitSettings>(key: K, value: KitSettings[K]) => {
+      // Apply theme straight to next-themes. Relying only on the settings
+      // effect no-ops when the stored kit theme already equals the target but
+      // next-themes has drifted (storage events, system changes, HMR).
+      if (key === "theme") setTheme(value as KitSettings["theme"])
       setSettings((current) => ({ ...current, [key]: value }))
     },
-    []
+    [setTheme]
   )
 
   const value = React.useMemo(

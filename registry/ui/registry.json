@@ -17,10 +17,10 @@
       ],
       "cssVars": {
         "light": {
-          "button-primary": "#3b2a21",
-          "button-primary-gradient": "linear-gradient(#665146 0%, #3b2a21 36.79% 60.86%, #503d33 100%)",
-          "button-primary-border": "rgb(31 18 12 / 0.68)",
-          "button-primary-foreground": "#fef1df"
+          "button-primary": "#221f1c",
+          "button-primary-gradient": "linear-gradient(#3f3a34 0%, #221f1c 36.79% 60.86%, #2f2b27 100%)",
+          "button-primary-border": "rgb(24 21 18 / 0.72)",
+          "button-primary-foreground": "#fbf9f4"
         },
         "dark": {
           "button-primary": "#f4e2c8",
@@ -368,12 +368,13 @@
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
-      "description": "Base UI drawer that lifts on the same surface ladder as Dialog, with Lisse smooth corners on the free edge.",
+      "description": "Base UI drawer that lifts on the same surface ladder as Dialog, with Lisse smooth corners on the free edge and a cursor-following swipe handle.",
       "dependencies": [
         "@lisse/react",
         "@lisse/core"
       ],
       "registryDependencies": [
+        "AustinTByrd/prometheus/drag-handle",
         "AustinTByrd/prometheus/elevated",
         "AustinTByrd/prometheus/smooth-corners",
         "AustinTByrd/prometheus/typography",
@@ -391,7 +392,7 @@
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
-      "description": "Base UI sheet that lifts four surface steps off its substrate, inset 8px from the window edge with Lisse smooth corners all round.",
+      "description": "Base UI sheet that lifts four surface steps off its substrate, inset 8px from the window edge with Lisse smooth corners all round and an optional cursor-following drag handle for resizing or dismissing.",
       "dependencies": [
         "@lisse/react",
         "@lisse/core",
@@ -399,6 +400,7 @@
       ],
       "registryDependencies": [
         "AustinTByrd/prometheus/button",
+        "AustinTByrd/prometheus/drag-handle",
         "AustinTByrd/prometheus/elevated",
         "AustinTByrd/prometheus/smooth-corners",
         "AustinTByrd/prometheus/typography",
@@ -453,6 +455,7 @@
         "AustinTByrd/prometheus/button",
         "AustinTByrd/prometheus/sheet",
         "AustinTByrd/prometheus/prometheus-provider",
+        "AustinTByrd/prometheus/drag-handle",
         "AustinTByrd/prometheus/fluid-hover",
         "AustinTByrd/prometheus/theme"
       ],

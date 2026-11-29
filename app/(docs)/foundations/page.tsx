@@ -5,10 +5,14 @@ import {
   FoundationsAccentBoundaries,
   FoundationsBackgrounds,
   FoundationsBreakpoints,
+  FoundationsConcentricRadius,
   FoundationsControlSizes,
   FoundationsDropCap,
   FoundationsFocus,
   FoundationsForegrounds,
+  FoundationsPaperPreview,
+  FoundationsPaperSwatches,
+  FoundationsPaperTokens,
   FoundationsProse,
   FoundationsRadius,
   FoundationsSpacing,
@@ -36,6 +40,7 @@ const toc = [
     items: [
       { id: "foreground", title: "Foreground" },
       { id: "accent", title: "Accent and boundaries" },
+      { id: "paper-palette", title: "Paper palette" },
     ],
   },
   {
@@ -54,6 +59,7 @@ const toc = [
       { id: "spacing", title: "Spacing" },
       { id: "controls", title: "Control sizes" },
       { id: "radius", title: "Radius" },
+      { id: "concentric-radius", title: "Concentric radius" },
       { id: "focus", title: "Focus" },
     ],
   },
@@ -69,9 +75,9 @@ export default function FoundationsPage() {
       <DocsSection id="color" title="Color">
         <DocsProse>
           Use semantic utilities for their role. <code>text-foreground</code>{" "}
-          marks important text; <code>bg-primary</code> is the umber accent fill
-          — not a page surface. Prefer token classes over raw colors. Light and
-          dark swap the same names. Nested panels use the{" "}
+          marks important text; <code>bg-primary</code> is the emphasis fill —
+          not a page surface. Light mode is a warm paper-and-ink palette, and
+          dark mode swaps the same token names onto warm charcoal and cream. Nested panels use the{" "}
           <Link href="/component/elevated">surface ladder</Link>.
         </DocsProse>
         <FoundationsBackgrounds />
@@ -83,11 +89,27 @@ export default function FoundationsPage() {
           <DocsSubsection id="accent" title="Accent and boundaries">
             <FoundationsAccentBoundaries />
             <DocsProse>
-              Umber <code>--primary</code> is the fixed accent.{" "}
-              <code>--ring</code> follows it for focus. <code>--border</code>{" "}
-              and <code>--input</code> are subtle divisions. Use neutral fills
-              for ordinary actions; reserve primary for emphasis.
+              <code>--primary</code> is the fixed emphasis token (sumi ink in
+              light mode, warm cream in dark mode). <code>--ring</code> follows
+              it for focus. <code>--border</code> and <code>--input</code> are
+              subtle divisions. Use neutral fills for ordinary actions; reserve
+              primary for emphasis.
             </DocsProse>
+          </DocsSubsection>
+
+          <DocsSubsection id="paper-palette" title="Paper palette">
+            <DocsProse>
+              Light mode is a single Kanso-inspired warm paper-and-ink
+              palette: archival paper surfaces (<code>#f5f2eb</code>), warm
+              ivory lifted cards (<code>#fdfcf8</code>), crisp sumi ink
+              foregrounds (<code>#1f1d1a</code>, 15.0:1 AAA), warm stone washes
+              and hairlines, and AA-verified muted copy (<code>#5f5950</code>,
+              6.2:1 AA). Dark mode keeps warm charcoal surfaces and cream
+              foregrounds.
+            </DocsProse>
+            <FoundationsPaperPreview />
+            <FoundationsPaperSwatches />
+            <FoundationsPaperTokens />
           </DocsSubsection>
         </div>
       </DocsSection>
@@ -181,6 +203,26 @@ export default function FoundationsPage() {
               presets (<code>lg</code> menus, <code>xl</code> dialogs).
             </DocsProse>
             <FoundationsRadius />
+          </DocsSubsection>
+
+          <DocsSubsection id="concentric-radius" title="Concentric radius">
+            <DocsProse>
+              Nested surfaces keep an even visual gap around every corner when{" "}
+              <code>inner = max(0px, outer − padding)</code>. Put{" "}
+              <code>concentric-radius-*</code> (matching any{" "}
+              <code>--radius-*</code> token or arbitrary length) and{" "}
+              <code>concentric-p-*</code> (or <code>concentric-inset-*</code>{" "}
+              with custom padding, plus <code>concentric-border-*</code> for
+              bordered containers) on the outer frame, then apply{" "}
+              <code>rounded-concentric</code> (or directional variants like{" "}
+              <code>rounded-t-concentric</code>) on nested cards, inputs, media,
+              and popover rows. <code>Elevated</code>, <code>Menu</code>,{" "}
+              <code>Select</code>, and <code>Dialog</code> publish their outer
+              radius automatically; dynamic layouts can also use{" "}
+              <code>concentricStyle</code> and <code>concentricRadius</code>{" "}
+              from <code>@/lib/concentric-radius</code>.
+            </DocsProse>
+            <FoundationsConcentricRadius />
           </DocsSubsection>
 
           <DocsSubsection id="focus" title="Focus">
