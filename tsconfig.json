@@ -47,6 +47,9 @@
       "@/lib/fluid-hover": [
         "./registry/lib/fluid-hover.tsx"
       ],
+      "@/lib/drag-handle": [
+        "./registry/lib/drag-handle.tsx"
+      ],
       "@/lib/typography": [
         "./registry/lib/typography.ts"
       ],
